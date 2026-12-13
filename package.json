@@ -1,7 +1,7 @@
 {
   "name": "heroes-race",
   "private": true,
-  "version": "1.3.0",
+  "version": "2.0.0",
   "description": "Heroes Race — Multiplatform Arcade Combat Racing Game (Windows PC, Android, Web)",
   "author": "Heroes Race Team",
   "main": "electron/main.cjs",
