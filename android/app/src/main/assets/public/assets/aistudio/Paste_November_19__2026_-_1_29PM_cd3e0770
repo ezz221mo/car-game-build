@@ -1,0 +1,927 @@
+# HEROES RACE — PROFESSIONAL LANDSCAPE RESPONSIVENESS, RACING VISIBILITY, VISUAL QUALITY & DYNAMIC POWER-UP SYSTEM
+
+## ROLE
+
+Act as a Senior Game Developer, Senior Frontend Game Engineer, Game Rendering Specialist, and Mobile Game UI/UX Engineer.
+
+You are working on the existing **Heroes Race** project locally through OpenCode.
+
+This is an existing Android racing game built with a web-based game architecture and Capacitor. The project already has an established visual identity, racing mechanics, vehicles, environments, cameras, and gameplay systems.
+
+Your task is to improve the existing implementation, not replace it.
+
+The work is divided into two mandatory phases:
+
+- **PHASE 1 — CRITICAL PRIORITY:** Responsive landscape optimization, screen composition, UI proportions, racing track visibility, camera visibility, and obstacle readability.
+- **PHASE 2 — MANDATORY IMPROVEMENTS:** Dynamic Turbo respawning, better Fuel/Turbo distribution, and higher visual quality across the existing game.
+
+Complete Phase 1 first, validate it, and then implement Phase 2.
+
+---
+
+# PHASE 0 — PROJECT AUDIT AND TECHNICAL RESEARCH
+
+Before modifying anything, inspect the complete project.
+
+## 0.1 Inspect the existing architecture
+
+Identify:
+
+- Current game engine or rendering framework.
+- Current rendering pipeline.
+- Whether the game uses Canvas, WebGL, DOM rendering, SVG, Three.js, PixiJS, Phaser, or a custom renderer.
+- Existing camera implementations.
+- Vehicle rendering and model dimensions.
+- Track geometry and road dimensions.
+- Obstacle spawning and visibility logic.
+- Existing pickup and power-up systems.
+- Current UI component architecture.
+- Responsive CSS implementation.
+- Existing design tokens and spacing system.
+- Capacitor configuration.
+- Existing performance optimizations.
+
+Inspect package.json and the installed dependencies before considering additional libraries.
+
+Do not assume that the project uses a particular rendering engine without verifying it.
+
+## 0.2 Research appropriate libraries and techniques
+
+Review official documentation and reputable technical resources related to:
+
+- Responsive landscape game interfaces.
+- Mobile and tablet viewport adaptation.
+- Canvas and WebGL resizing.
+- Game camera composition and forward visibility.
+- High-DPI rendering and mobile GPU performance.
+- 2D/2.5D/3D vehicle rendering, depending on the existing architecture.
+- Lighting, materials, shadows, and post-processing.
+- Responsive cards, controls, and touch interactions.
+- Racing-game pickup distribution and respawn systems.
+
+Evaluate relevant libraries based on the actual project architecture.
+
+Potential technologies to investigate, only if compatible and genuinely useful:
+
+- The existing rendering engine and its native scaling capabilities.
+- Three.js, if the project already uses or can genuinely benefit from its 3D rendering architecture.
+- PixiJS, if the existing renderer is based on 2D/WebGL rendering and PixiJS provides a clear advantage.
+- Phaser, if the project uses Phaser or its existing game architecture can benefit from its Scale Manager.
+- GSAP for interface transitions and animations, if it is not already installed and would provide measurable value.
+- Appropriate lightweight post-processing, texture, and asset optimization solutions.
+
+IMPORTANT:
+
+Do not install all these libraries.
+
+Do not introduce a second game engine simply to improve graphics.
+
+Do not replace the existing renderer without strong technical justification.
+
+Select the smallest compatible set of tools that solves the actual problems.
+
+Provide a short technical explanation of the selected approach before implementation.
+
+---
+
+# PHASE 1 — CRITICAL PRIORITY: COMPLETE LANDSCAPE RESPONSIVENESS AND RACING VISIBILITY
+
+This is the most important phase.
+
+The game already runs in landscape orientation. The problem is that its current proportions, spacing, button sizes, card layouts, camera composition, and racing track presentation are poorly balanced.
+
+I do not want another simple orientation adjustment.
+
+I want a complete responsive optimization of the existing landscape experience.
+
+## 1.1 Build a proper responsive device strategy
+
+The game must adapt naturally to different landscape phone and tablet screens.
+
+Do not use arbitrary physical screen sizes in inches as the primary responsive design system.
+
+Use actual viewport dimensions in CSS pixels, aspect ratios, device pixel ratios, and safe-area measurements.
+
+Create a practical device test matrix covering the following representative landscape viewports:
+
+| Device category | Representative viewport |
+|---|---|
+| Compact landscape phone | 568 × 320 CSS px |
+| Small landscape phone | 640 × 360 CSS px |
+| Standard landscape phone | 720 × 360 CSS px |
+| Modern landscape phone | 800 × 360 CSS px |
+| Large landscape phone | 854 × 393 CSS px |
+| Large landscape phone | 915 × 412 CSS px |
+| Wide landscape phone | 960 × 440 CSS px |
+| Compact landscape tablet | 1024 × 768 CSS px |
+| Standard landscape tablet | 1180 × 820 CSS px |
+| Large landscape tablet | 1366 × 1024 CSS px |
+
+These are representative testing viewports, not universal physical device specifications.
+
+Also test relevant aspect ratios:
+
+- 16:9.
+- 18:9.
+- 19.5:9.
+- 20:9.
+- 16:10.
+- 4:3.
+
+The game must remain usable across the supported range without distorted vehicles, clipped UI, or broken gameplay composition.
+
+If the existing game has a different minimum supported viewport, document the actual limitation rather than silently excluding smaller devices.
+
+## 1.2 Responsive layout architecture
+
+Implement a consistent responsive layout strategy.
+
+Use appropriate techniques based on the current architecture:
+
+- CSS Grid and Flexbox.
+- CSS `clamp()`, `min()`, and `max()`.
+- CSS container queries where useful.
+- Aspect-ratio-aware layouts.
+- Dynamic viewport units such as `dvh` and `dvw` where appropriate.
+- Safe-area insets.
+- Responsive spacing and typography tokens.
+- Resolution-independent layout dimensions.
+
+Avoid hardcoded pixel positions for major interface elements.
+
+Create reusable responsive design tokens for:
+
+- Small, medium, and large spacing.
+- Card dimensions.
+- Button dimensions.
+- Typography.
+- Border radii.
+- Icon sizes.
+- HUD positioning.
+- Panel widths.
+- Screen margins.
+
+The result should feel like one coherent interface system rather than a collection of unrelated screen-specific fixes.
+
+## 1.3 Improve every UI screen
+
+Inspect and optimize all existing screens, including:
+
+- Main menu.
+- Home screen.
+- Mode selection.
+- Vehicle selection.
+- Environment selection.
+- Settings.
+- Profile.
+- Multiplayer screens.
+- QR screens.
+- Lobby.
+- Gameplay HUD.
+- Pause screen.
+- Results screen.
+- Rewards.
+- Dialogs.
+- Loading screens.
+
+The main problem is inconsistent proportions.
+
+Some buttons are too small, some elements are pushed toward the edges, and the spacing does not feel balanced.
+
+Correct:
+
+- Button width and height.
+- Card width and height.
+- Horizontal and vertical spacing.
+- Alignment.
+- Margins.
+- Padding.
+- Typography hierarchy.
+- Icon proportions.
+- Vehicle preview dimensions.
+- Panel positioning.
+- Visual balance.
+
+Make the interface feel intentionally designed for landscape phones and tablets.
+
+### Important touch requirements
+
+The game is primarily designed for touchscreens.
+
+Do not make visible buttons excessively small just to fit more content.
+
+Use approximately 48 × 48 CSS-equivalent dp as the preferred minimum interactive touch-target size where practical, with adequate spacing between nearby controls.
+
+For frequently used gameplay controls, prioritize comfortable finger interaction.
+
+Ensure:
+
+- Buttons have visible pressed states.
+- Touch areas match the visible controls.
+- Controls do not overlap.
+- Important actions remain easy to reach.
+- The layout respects screen edges and safe areas.
+
+Do not confuse visual icon size with the actual clickable/touchable area.
+
+## 1.4 Improve vehicle selection cards
+
+Vehicle cards are a major part of the game's presentation.
+
+Improve them while preserving the existing vehicle models and identities.
+
+Requirements:
+
+- Consistent card proportions.
+- Correct image scaling.
+- No stretched or compressed vehicle previews.
+- Better spacing.
+- Improved text hierarchy.
+- Better alignment of vehicle information.
+- Clear locked/unlocked states.
+- Consistent button placement.
+- Better use of available horizontal space.
+
+Vehicle previews must remain large enough to recognize the actual car design.
+
+Do not make the cars artificially smaller simply to fit more cards.
+
+On wider tablets, use the available space intelligently without making individual cards unnecessarily huge.
+
+## 1.5 Improve all other cards and buttons
+
+Apply the same design logic to:
+
+- Game mode cards.
+- Environment cards.
+- Settings cards.
+- Multiplayer cards.
+- Result panels.
+- Reward cards.
+- Dialog buttons.
+- Navigation controls.
+
+All cards and buttons must share consistent proportions, spacing, alignment, and visual hierarchy.
+
+Do not redesign each component independently.
+
+Create a unified responsive component system.
+
+---
+
+# PHASE 1.6 — CRITICAL: FIX RACING TRACK SIZE AND GAMEPLAY VISIBILITY
+
+This is equally important within Phase 1.
+
+The current racing experience feels too small and compressed.
+
+Vehicles appear small, the usable road feels narrow, and obstacles are difficult to recognize in time.
+
+Because the cars can travel at high speeds, the player needs sufficient visual information to react before reaching an obstacle.
+
+I want the racing environment to feel larger, clearer, and more readable without changing the established visual style.
+
+## A. Increase the effective racing viewport
+
+Inspect the actual game rendering area and determine how much usable screen space is occupied by:
+
+- Racing world.
+- HUD.
+- Touch controls.
+- Speedometer.
+- Camera-related UI.
+- Other overlays.
+
+The racing viewport must receive sufficient space.
+
+Reduce unnecessary HUD occupation and reposition secondary information where appropriate.
+
+Do not shrink the actual game world to make the UI fit.
+
+Do not make the vehicle models smaller to solve layout problems.
+
+## B. Correct road and track proportions
+
+Inspect the current road dimensions and rendering scale.
+
+The road currently feels too small compared with the vehicle and surrounding environment.
+
+Improve the visual road width and its usable playable area.
+
+Requirements:
+
+- Vehicles must have appropriate proportions relative to the road.
+- Multiple vehicles must remain visually distinguishable.
+- There must be enough room to steer and overtake.
+- Road boundaries must remain visually clear.
+- Obstacles must not make the road feel excessively narrow.
+- Collision boundaries must match the actual visible road.
+
+Preserve the existing track design, route structure, environments, and established visual identity.
+
+Do not generate an entirely different track.
+
+Do not change the established race length or track-generation mechanics.
+
+## C. Improve vehicle visibility and proportions
+
+The vehicles currently look too small or compressed during gameplay.
+
+Correct the visual presentation.
+
+Inspect:
+
+- Vehicle rendering scale.
+- Width-to-height proportions.
+- Perspective.
+- Camera distance.
+- Camera field of view, if applicable.
+- Vehicle screen-space dimensions.
+- Relative scale between nearby and distant vehicles.
+
+Vehicles must remain recognizable at high speed.
+
+Do not distort their geometry.
+
+Do not change their underlying performance or handling statistics.
+
+## D. Improve obstacle visibility and reaction time
+
+This is a critical gameplay issue.
+
+At high speeds, obstacles appear too late or are too difficult to identify.
+
+The player must be able to recognize upcoming hazards and react appropriately.
+
+Improve the system so that obstacles become visually identifiable earlier.
+
+Inspect:
+
+- Camera forward visibility.
+- Camera look-ahead.
+- Perspective and projection.
+- Obstacle spawn distances.
+- Obstacle rendering distance.
+- Obstacle scale.
+- Environmental contrast.
+- Road and obstacle visual separation.
+- Occlusion caused by vehicles or roadside objects.
+
+Apply the appropriate technical solution based on the existing camera and rendering architecture.
+
+Do not simply increase every object's size.
+
+Do not simply zoom the camera out until everything becomes tiny.
+
+The target is a balanced composition where:
+
+1. The player's car is clearly visible.
+2. Nearby opponents are recognizable.
+3. Upcoming obstacles are visible early enough.
+4. Turbo and Fuel pickups are identifiable.
+5. The road ahead remains readable.
+6. The player has enough time to react at high speeds.
+
+## E. Camera-specific validation
+
+Test both existing camera modes:
+
+### Driver Perspective
+
+Improve the visible road ahead and obstacle readability.
+
+Ensure:
+
+- The road occupies a useful portion of the screen.
+- Obstacles are visible at a reasonable distance.
+- Nearby vehicles are distinguishable.
+- Pickups are recognizable.
+- The dashboard and HUD do not obstruct critical gameplay information.
+
+### Top-Down Camera
+
+Ensure:
+
+- The player's vehicle is large and recognizable.
+- Upcoming road sections remain visible.
+- Obstacles are not too small.
+- Pickups are easy to identify.
+- Other vehicles are distinguishable.
+- The camera does not create an excessively compressed racing view.
+
+Do not remove or replace either camera mode.
+
+Do not introduce unwanted camera movement or steering-related camera instability.
+
+## F. Preserve gameplay physics
+
+Visual improvements must not silently change:
+
+- Vehicle speed.
+- Acceleration.
+- Steering sensitivity.
+- Handling.
+- Collision behavior.
+- Vehicle progression.
+- Existing difficulty settings.
+
+If a gameplay change is technically necessary, explain it separately and keep it as small as possible.
+
+---
+
+# PHASE 1.7 — GRAPHICAL QUALITY IMPROVEMENT
+
+Improve the graphical quality while maintaining the existing Heroes Race visual identity.
+
+The goal is a more polished, premium-looking racing game.
+
+Do not change the established art direction.
+
+## Vehicle graphics
+
+Improve:
+
+- Model clarity.
+- Materials.
+- Surface details.
+- Reflections where appropriate.
+- Lighting.
+- Shading.
+- Wheel appearance.
+- Body details.
+- Visual depth.
+- Texture quality.
+- Edge quality.
+
+Vehicles must look clean and well-defined during actual gameplay, not only in selection previews.
+
+## Track graphics
+
+Improve:
+
+- Road surface quality.
+- Road markings.
+- Environmental textures.
+- Snow and ice details.
+- Desert surface details.
+- Forest and tree appearance.
+- Shadows.
+- Lighting.
+- Depth separation.
+- Environmental contrast.
+
+Maintain the existing environments and their visual identities.
+
+## UI graphics
+
+Improve:
+
+- Color palette.
+- Card backgrounds.
+- Button treatments.
+- Gradients.
+- Borders.
+- Shadows.
+- Icon quality.
+- Text contrast.
+- Vehicle card presentation.
+- Overall visual consistency.
+
+The current interface colors can be improved, but do not randomly replace the entire visual identity.
+
+## Performance constraints
+
+The game must remain playable on mid-range and lower-end Android devices.
+
+Avoid:
+
+- Excessive real-time shadows.
+- Expensive post-processing.
+- Unnecessary full-screen effects.
+- Excessive particle counts.
+- Oversized textures.
+- Unnecessary renderer changes.
+- Uncontrolled high-DPI rendering.
+
+Use adaptive quality settings where technically appropriate.
+
+If the rendering engine supports it, consider a capped rendering pixel ratio or adaptive resolution strategy.
+
+High visual quality must not come at the cost of severe frame drops or overheating.
+
+---
+
+# PHASE 2 — MANDATORY IMPROVEMENTS: DYNAMIC TURBO AND FUEL DISTRIBUTION
+
+## 2.1 Understand the existing pickup behavior first
+
+Inspect the current implementation of:
+
+- Turbo pickups.
+- Fuel pickups.
+- Pickup collision detection.
+- Pickup collection events.
+- Pickup rendering.
+- Pickup spawning.
+- Pickup lifecycle.
+- Track-distance calculations.
+- Multiplayer synchronization, if applicable.
+
+Preserve the existing Fuel behavior unless a direct correction is required.
+
+The key requested change is the Turbo pickup lifecycle.
+
+## 2.2 Current Turbo problem
+
+The current Turbo system creates an unfair situation:
+
+- Several Turbo pickups are placed along the track.
+- The leading vehicle reaches and collects them first.
+- Each collected Turbo disappears.
+- Vehicles behind may find that all available Turbo pickups have already been collected.
+- Some players may complete an entire race without receiving a Turbo opportunity.
+
+This reduces competition and makes the pickup system unfairly dependent on starting position.
+
+I want a dynamic system that continuously replenishes Turbo opportunities along the track.
+
+## 2.3 New Turbo lifecycle
+
+Implement a dynamic Turbo spawning and respawning system.
+
+The most important rule:
+
+**When one Turbo pickup is collected, that pickup disappears, and a new Turbo pickup must spawn at a different location further ahead on the track.**
+
+The replacement must not appear at the same location as the collected pickup.
+
+It must be a genuinely new pickup instance with a new track position.
+
+### Example behavior
+
+Assume the race begins with five Turbo pickups available.
+
+Initially:
+
+- Turbo 1.
+- Turbo 2.
+- Turbo 3.
+- Turbo 4.
+- Turbo 5.
+
+When a player collects Turbo 2:
+
+- Turbo 2 disappears immediately.
+- The system creates a replacement Turbo at a different future track location.
+- The total number of active Turbo opportunities returns to five.
+
+When another player collects Turbo 4:
+
+- Turbo 4 disappears.
+- Another replacement appears further ahead.
+- The system continues maintaining the configured number of active pickups.
+
+The 10% and 17% race-progress positions mentioned in this example are illustrative only.
+
+Do not hardcode those exact percentages.
+
+Calculate suitable positions dynamically according to:
+
+- Total track length.
+- Current race progress.
+- Existing active pickup positions.
+- Pickup spacing.
+- Upcoming track sections.
+- Player distribution.
+- Road layout.
+- Available lanes.
+
+## 2.4 Maintain an appropriate number of active Turbo pickups
+
+Do not limit the entire 10 km race to five Turbo pickups.
+
+The race is approximately 10,000 meters long, so the system must provide sufficient Turbo opportunities throughout the entire race.
+
+Implement a configurable pickup distribution system.
+
+The initial number of active pickups may be five as a starting configuration, but the total number of Turbo pickups generated throughout the race must be much higher because collected pickups are continuously replaced.
+
+Use track-length-aware configuration.
+
+The system should maintain a target number of active Turbo pickups while preventing excessive clustering.
+
+## 2.5 Multiple Turbo opportunities per wave
+
+In addition to individual replacements, create additional Turbo pickup waves.
+
+For example:
+
+- Three Turbo pickups can appear across different positions or lanes within a suitable upcoming track section.
+- Multiple vehicles can then have opportunities to collect Turbo.
+- After those pickups are consumed, the system can generate additional opportunities further along the route.
+
+This is an example of the desired behavior, not a fixed requirement that every wave must contain exactly three pickups.
+
+The spawning logic should determine appropriate quantities and positions based on track length and gameplay balance.
+
+Important:
+
+- Do not place all Turbo pickups in one lane.
+- Avoid overlapping pickups.
+- Avoid placing replacements too close to the collection point.
+- Avoid creating impossible or unsafe obstacle/pickup combinations.
+- Avoid repeatedly placing Turbo pickups directly in front of the leading player.
+- Avoid creating a situation where one player can monopolize every replacement.
+
+## 2.6 Improve fairness between leading and trailing players
+
+The objective is to give players behind a meaningful opportunity to collect Turbo pickups.
+
+Implement a fair track-distribution strategy.
+
+Consider:
+
+- Current positions of competing vehicles.
+- Race progress of the leading and trailing groups.
+- Upcoming track segments.
+- Available road lanes.
+- Previously collected pickups.
+- Recent pickup collection history.
+
+Choose future spawn positions that improve accessibility for different participants.
+
+Do not simply spawn every replacement immediately ahead of the player who collected the previous pickup.
+
+Do not implement excessive rubber-banding or teleport pickups directly to trailing vehicles.
+
+Do not manipulate vehicle physics or speed to create artificial fairness.
+
+The solution must remain a legitimate racing pickup system.
+
+## 2.7 Three-lane or multi-position Turbo opportunities
+
+Where the road geometry allows it, create groups of Turbo opportunities in different road positions.
+
+For example:
+
+- Left-side Turbo.
+- Center Turbo.
+- Right-side Turbo.
+
+This can allow multiple vehicles to collect different Turbo pickups within the same section.
+
+Do not force three-lane placement if the existing road does not support it.
+
+Adapt the placement to the actual road width and existing steering mechanics.
+
+## 2.8 Multiplayer synchronization
+
+If the game supports multiplayer races, all players must see the same shared Turbo pickup state.
+
+Use a consistent authoritative pickup lifecycle.
+
+Requirements:
+
+- A pickup can only be collected once globally.
+- Collection events must be synchronized.
+- The collected pickup disappears for all players.
+- The replacement appears at the same track position for all players.
+- Prevent duplicate collection events.
+- Prevent multiple replacement spawns for one collection event.
+- Handle simultaneous collection attempts safely.
+- Ensure clients cannot independently generate different shared pickup layouts.
+
+Use unique pickup IDs and deterministic or authoritative spawn events.
+
+Do not rely on independent client-side random spawning for shared multiplayer pickups.
+
+## 2.9 Preserve existing Turbo effects
+
+Do not change the actual Turbo boost duration, strength, vehicle physics, or visual effects unless the current implementation contains a confirmed bug.
+
+The requested change is primarily about pickup availability, distribution, and respawning.
+
+Keep the existing Turbo activation and collection experience.
+
+---
+
+# PHASE 2.10 — FUEL PICKUP DISTRIBUTION
+
+Improve the availability of Fuel pickups throughout the track.
+
+The 10 km race should have sufficient Fuel opportunities.
+
+Add or adjust multiple Fuel placements across the track.
+
+For example, several Fuel opportunities can be distributed through different sections rather than concentrated near the starting area.
+
+Use the same track-aware placement principles:
+
+- Suitable spacing.
+- Different track positions.
+- Appropriate lane distribution.
+- No overlapping pickups.
+- Clear visibility.
+- Safe placement relative to obstacles.
+- Consistent multiplayer visibility.
+
+Preserve the existing Fuel pickup lifecycle and collection behavior.
+
+IMPORTANT DISTINCTION:
+
+Fuel and Turbo must not be treated as identical systems.
+
+Fuel should retain its existing behavior.
+
+Turbo must use the newly requested global collection and replacement behavior.
+
+Do not accidentally make Fuel disappear globally when one player collects it.
+
+Do not accidentally allow a single Turbo instance to be collected by every player if the existing Turbo rule is global single-collection.
+
+---
+
+# PHASE 2.11 — PICKUP VISUAL PRESENTATION
+
+Improve the visual clarity of Turbo and Fuel pickups.
+
+Requirements:
+
+- Clearly distinguish Turbo from Fuel.
+- Use recognizable silhouettes.
+- Improve material quality.
+- Improve lighting and highlights.
+- Improve visual contrast against the track.
+- Add subtle animation where appropriate.
+- Make pickups recognizable from both existing camera modes.
+- Ensure pickups remain visible at racing speed.
+- Avoid excessive visual effects that obscure obstacles.
+
+The visual design must match the existing premium racing style.
+
+Do not replace the existing pickup identity with an unrelated design.
+
+---
+
+# PHASE 3 — TESTING AND VALIDATION
+
+Testing is mandatory.
+
+Do not stop after modifying CSS or generating code.
+
+## 3.1 Responsive device testing
+
+Test the representative viewport matrix from Phase 1.
+
+For each viewport, verify:
+
+- The entire interface fits.
+- No buttons are clipped.
+- No cards overflow.
+- No important content disappears.
+- Typography remains readable.
+- Vehicle cards remain correctly proportioned.
+- Touch targets remain usable.
+- Safe areas are respected.
+- Gameplay controls remain accessible.
+- The racing viewport remains sufficiently large.
+
+Test both phone and tablet landscape layouts.
+
+## 3.2 Gameplay visibility testing
+
+Test both Driver Perspective and Top-Down Camera.
+
+Verify:
+
+- The player's vehicle is recognizable.
+- Nearby vehicles are visible.
+- Upcoming obstacles are visible early enough.
+- Turbo pickups are identifiable.
+- Fuel pickups are identifiable.
+- Road boundaries are clear.
+- No important gameplay element is hidden by the HUD.
+
+Test at low, medium, and high vehicle speeds.
+
+Pay special attention to the highest existing vehicle speeds.
+
+## 3.3 Turbo lifecycle testing
+
+Test the following sequence:
+
+1. Start a race with the configured initial Turbo count.
+2. Collect one Turbo.
+3. Verify that the collected instance disappears.
+4. Verify that a replacement appears at a different future location.
+5. Collect another Turbo.
+6. Verify that the system creates another replacement.
+7. Continue through multiple track sections.
+8. Confirm that Turbo opportunities remain available throughout the race.
+9. Verify that the system does not spawn duplicate replacements.
+10. Verify that the system does not create excessive pickup clusters.
+
+Test different race progress positions.
+
+## 3.4 Fairness testing
+
+Test scenarios where:
+
+- One vehicle starts ahead of all others.
+- Several vehicles race closely together.
+- One vehicle remains far behind.
+- The leading player collects multiple Turbo pickups.
+- Different vehicles use different road positions.
+- Multiple pickups are collected in a short period.
+
+Verify that the replacement system provides meaningful opportunities to trailing participants without artificially manipulating vehicle speed.
+
+## 3.5 Fuel testing
+
+Verify that:
+
+- Fuel opportunities remain distributed across the race.
+- The existing Fuel lifecycle remains intact.
+- Turbo and Fuel collection logic do not interfere with each other.
+- Fuel pickups are visible in both camera modes.
+
+## 3.6 Performance testing
+
+Check:
+
+- Frame rate.
+- Rendering performance.
+- Memory consumption.
+- Texture usage.
+- CPU/GPU load where available.
+- Pickup spawning overhead.
+- Mobile responsiveness.
+- Long-race stability.
+
+Avoid introducing performance regressions.
+
+---
+
+# PHASE 4 — FINAL TECHNICAL REPORT
+
+After completing the work, provide a clear implementation report.
+
+Include:
+
+1. Existing architecture discovered.
+2. Rendering engine and relevant libraries.
+3. Responsive design strategy implemented.
+4. Supported viewport test matrix.
+5. UI screens and components improved.
+6. Track and camera changes.
+7. Vehicle and obstacle visibility improvements.
+8. Graphics improvements.
+9. Turbo lifecycle implementation.
+10. Turbo active-pickup configuration.
+11. Turbo replacement and fairness logic.
+12. Fuel distribution changes.
+13. Multiplayer synchronization changes, if applicable.
+14. Tests actually performed.
+15. Performance observations.
+16. Remaining limitations.
+
+Clearly distinguish between:
+
+- Implemented and verified.
+- Implemented but not tested on physical devices.
+- Not implemented.
+- Blocked by technical limitations.
+
+Never claim that a real-device test was completed if it was not.
+
+---
+
+# STRICT SCOPE AND PROTECTION RULES
+
+The following rules are mandatory:
+
+1. Work on the existing Heroes Race project.
+2. Do not rebuild the project from scratch.
+3. Do not replace the current game engine without strong technical justification.
+4. Do not add unnecessary libraries.
+5. Do not change the established art direction.
+6. Do not redesign the track into an unrelated layout.
+7. Do not change the existing race length.
+8. Do not change vehicle physics or speed progression.
+9. Do not remove existing camera modes.
+10. Do not remove or redesign One-Handed Mode.
+11. Do not remove existing controls.
+12. Do not break existing touch interactions.
+13. Do not change vehicle unlocking or progression.
+14. Do not modify unrelated multiplayer systems.
+15. Do not change the existing Fuel lifecycle.
+16. Do not change the Turbo boost strength or duration as part of this task.
+17. Do not shrink vehicle models to compensate for poor UI layout.
+18. Do not shrink the racing world to make room for oversized UI elements.
+19. Do not solve obstacle visibility by simply making every obstacle larger.
+20. Do not make the game responsive only on one screen size.
+21. Do not implement a visual fix without checking its impact on actual gameplay.
+
+**PHASE 1 MUST BE COMPLETED AND VALIDATED BEFORE PHASE 2 BEGINS.**
+
+The final result must feel like a properly engineered premium mobile racing game: responsive across landscape phones and tablets, visually balanced, easy to control, and readable at high racing speeds, with a dynamic Turbo system that gives competitors meaningful opportunities throughout the entire race.

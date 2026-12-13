@@ -1,0 +1,213 @@
+name: Android playtest
+on:
+  workflow_dispatch:
+    inputs:
+      apk_tag:
+        description: 'Release tag to fetch the APK from (empty = build a debug APK)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+
+jobs:
+  playtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      PKG: com.champions.carrace
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java JDK (v21)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure Android SDK
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > ./android/local.properties
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses 2>/dev/null || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" || true
+
+      - name: Build web + sync android
+        run: |
+          npm install --legacy-peer-deps
+          npm run build:android
+          chmod +x ./android/gradlew
+
+      - name: Build debug APK
+        working-directory: ./android
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Free disk space for the emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Write playtest script
+        run: |
+          mkdir -p ci-artifacts
+          cat > playtest.sh <<'SCRIPT'
+          #!/usr/bin/env bash
+          set +u
+          PKG=com.champions.carrace
+          OUT=ci-artifacts
+          mkdir -p "$OUT"
+          REPORT="$OUT/report.txt"
+          : > "$REPORT"
+          say() { echo "$*" | tee -a "$REPORT"; }
+
+          dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb shell cat /sdcard/ui.xml 2>/dev/null; }
+
+          shot() {
+            local name="$1"
+            adb exec-out screencap -p > "/tmp/$name.png" 2>/dev/null
+            if [ -s "/tmp/$name.png" ]; then
+              ffmpeg -y -loglevel error -i "/tmp/$name.png" -vf scale=560:-1 -q:v 6 "/tmp/$name.jpg" 2>/dev/null
+              base64 -w0 "/tmp/$name.jpg" > "$OUT/$name.b64"
+              say "shot $name ($(stat -c%s "/tmp/$name.jpg") bytes)"
+            else
+              say "shot $name FAILED"
+            fi
+          }
+
+          tap_text() {
+            local want="${1:-}" xy
+            xy=$(dump_ui | python3 -c '
+          import re,sys
+          want=sys.argv[1]
+          xml=sys.stdin.read()
+          for m in re.finditer(r"<node[^>]*>", xml):
+              tag=m.group(0)
+              t=re.search(r"text=\"([^\"]*)\"", tag); d=re.search(r"content-desc=\"([^\"]*)\"", tag)
+              val=(t.group(1) if t else "") or (d.group(1) if d else "")
+              if not val or want not in val: continue
+              b=re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", tag)
+              if not b: continue
+              x1,y1,x2,y2=map(int,b.groups())
+              if x2>x1 and y2>y1:
+                  print((x1+x2)//2,(y1+y2)//2); break
+          ' "$want")
+            if [ -n "$xy" ]; then adb shell input tap $xy; say "tap-text [$want] -> $xy"; sleep 1.4; return 0; fi
+            say "miss-text [$want]"; return 1
+          }
+
+          tap_xy() { adb shell input tap "$1" "$2"; say "tap-xy $1,$2 ($3)"; sleep 1.6; }
+
+          rec_start() { adb shell rm -f "/sdcard/$1.mp4" >/dev/null 2>&1; adb shell screenrecord --bit-rate 4000000 --time-limit 45 "/sdcard/$1.mp4" >/dev/null 2>&1 & sleep 2; }
+          rec_stop()  { adb shell pkill -2 screenrecord >/dev/null 2>&1; sleep 2; adb pull "/sdcard/$1.mp4" "$OUT/$1.mp4" >/dev/null 2>&1 && say "clip $1 ok" || say "clip $1 FAILED"; }
+
+          adb wait-for-device
+          # Landscape phone: 1920x1080
+          adb shell wm size 1920x1080
+          adb shell wm density 420
+          adb shell settings put system accelerometer_rotation 0
+          adb shell settings put system user_rotation 1
+          adb shell settings put global window_animation_scale 1
+          adb shell settings put global transition_animation_scale 1
+          adb shell settings put global animator_duration_scale 1
+          # Let the WebView expose its DOM to uiautomator
+          adb shell settings put secure accessibility_enabled 1 >/dev/null 2>&1 || true
+          sleep 2
+
+          APK=$(find . -path "*/outputs/apk/debug/*.apk" -name "*.apk" | head -1)
+          say "apk: $APK"
+          if [ -z "$APK" ]; then say "NO APK FOUND"; find . -name "*.apk" | head -5; exit 1; fi
+          adb install -r "$APK" || { say "INSTALL FAILED"; exit 1; }
+          adb shell am start -n "$PKG/com.getcapacitor.BridgeActivity" >/dev/null 2>&1 \
+            || adb shell monkey -p "$PKG" 1 >/dev/null 2>&1 || true
+          sleep 8
+          say "focus: $(adb shell dumpsys window | grep -E 'mCurrentFocus' | head -1)"
+          shot 00-menu
+          dump_ui > "$OUT/ui-menu.xml"
+          say "menu text: $(dump_ui | grep -o 'text="[^"]*"' | head -20 | tr '\n' ' ')"
+
+          # --- Normal race ---
+          rec_start clip-normal
+          tap_text "ابدأ السباق" || tap_xy 1560 802 "play"
+          shot 01-after-play
+          tap_text "اختيار السيارة" || tap_xy 960 1030 "choose car"
+          shot 02-car
+          tap_text "ابدأ السباق" || tap_xy 1830 60 "start"
+          shot 03-biome
+          tap_text "الغابة الخضراء" || tap_xy 1440 495 "forest"
+          sleep 6
+          shot 04-race-normal
+          rec_stop
+
+          # --- Time attack ---
+          adb shell am force-stop "$PKG"; sleep 2; adb shell am start -n "$PKG/com.getcapacitor.BridgeActivity" >/dev/null 2>&1; sleep 7
+          rec_start clip-time
+          tap_text "تحدي الوقت" || tap_xy 1560 502 "time mode"
+          tap_text "ابدأ السباق" || tap_xy 1560 802 "play"
+          tap_text "اختيار السيارة" || tap_xy 960 1030 "choose car"
+          tap_text "ابدأ السباق" || tap_xy 1830 60 "start"
+          tap_text "الغابة الخضراء" || tap_xy 1440 495 "forest"
+          sleep 7
+          shot 05-race-time
+          rec_stop
+
+          # --- Coin rush ---
+          adb shell am force-stop "$PKG"; sleep 2; adb shell am start -n "$PKG/com.getcapacitor.BridgeActivity" >/dev/null 2>&1; sleep 7
+          rec_start clip-coins
+          tap_text "سباق العملات" || tap_xy 1560 757 "coin mode"
+          tap_text "ابدأ السباق" || tap_xy 1560 802 "play"
+          tap_text "اختيار السيارة" || tap_xy 960 1030 "choose car"
+          tap_text "ابدأ السباق" || tap_xy 1830 60 "start"
+          tap_text "البركان" || tap_xy 960 495 "volcano"
+          sleep 7
+          shot 06-race-coins
+          rec_stop
+
+          # --- Pro league on a new biome ---
+          adb shell am force-stop "$PKG"; sleep 2; adb shell am start -n "$PKG/com.getcapacitor.BridgeActivity" >/dev/null 2>&1; sleep 7
+          rec_start clip-pro
+          tap_text "دوري المحترفين" || tap_xy 1560 630 "pro mode"
+          tap_text "ابدأ السباق" || tap_xy 1560 802 "play"
+          tap_text "اختيار السيارة" || tap_xy 960 1030 "choose car"
+          tap_text "ابدأ السباق" || tap_xy 1830 60 "start"
+          tap_text "مدينة النيون" || tap_xy 1440 495 "city"
+          sleep 7
+          shot 07-race-pro
+          rec_stop
+
+          say "done"
+          SCRIPT
+          chmod +x playtest.sh
+
+      - name: Run playtest on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash playtest.sh
+
+      - name: Commit playtest evidence
+        if: always()
+        run: |
+          git config user.name "ezz221mo"
+          git config user.email "ezz78356@gmail.com"
+          git add -f ci-artifacts || true
+          git commit -m "ci: android playtest evidence [skip ci]" || echo "nothing to commit"
+          git push || true
+          ls -la ci-artifacts || true

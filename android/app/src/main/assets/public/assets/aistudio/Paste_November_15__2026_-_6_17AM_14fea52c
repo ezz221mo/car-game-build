@@ -1,0 +1,947 @@
+# Comprehensive Game Update — New Game Modes, One-Handed Controls, Vehicle Performance, Coin Economy, AI Improvements & Mobile-First UI/UX
+
+Act as a **Senior Game Developer, Gameplay Systems Engineer, AI Programmer, and Senior Mobile UI/UX Designer**.
+
+Your task is to inspect, improve, and extend the existing **"سباق الأبطال" (Champions Race)** game by implementing the requirements below.
+
+This is an existing 2D Pixel Art racing game built with web technologies and packaged for Android using Capacitor.
+
+You must work with the existing project architecture and source code. Do not rebuild the game from scratch, replace its engine, or introduce unnecessary architectural changes.
+
+The goal is to improve gameplay depth, fairness, responsiveness, visual quality, and the overall mobile experience while preserving the existing game identity and working features.
+
+---
+
+# 1. Mandatory Project Inspection & Implementation Rules
+
+Before changing anything:
+
+1. Inspect the entire project structure.
+2. Identify the existing game engine, rendering system, game loop, physics, vehicle movement logic, AI system, collision detection, race management, UI components, and Android/Capacitor configuration.
+3. Understand how the current vehicle selection, race setup, results screen, main menu, and game settings work.
+4. Identify the existing data structures for vehicles, opponents, collectibles, and race progress.
+5. Review existing dependencies and determine whether additional libraries are genuinely necessary.
+6. Identify possible conflicts between the requested features and the current architecture.
+
+**Important implementation rules:**
+
+- Preserve the existing 2D Pixel Art art direction.
+- Do not convert the game into 3D.
+- Do not replace the existing game engine.
+- Do not remove existing features unless explicitly required.
+- Do not break existing camera modes, environments, obstacles, speed boosts, collisions, or race results.
+- Do not modify unrelated features.
+- Avoid unnecessary dependencies and large libraries.
+- Reuse existing systems wherever possible.
+- Keep gameplay logic separate from UI presentation.
+- Keep the code modular, maintainable, and easy to extend.
+- Do not use fake UI controls or simulated functionality that does not actually work.
+- Do not claim that a feature is complete unless it has been implemented and tested.
+
+If an implementation requires a significant architectural change, explain the reason and choose the least disruptive solution.
+
+---
+
+# 2. New Game Mode: Local Multiplayer — Play With a Friend
+
+Add a new game mode called:
+
+**"أنت وصاحبك" — Play With a Friend**
+
+The preferred implementation is a fully offline, local multiplayer experience between two Android devices.
+
+## 2.1 Technical feasibility and networking architecture
+
+Investigate the possibility of using Google's **Nearby Connections API** for Android peer-to-peer communication.
+
+Official documentation:
+https://developers.google.com/nearby/connections/overview
+
+This API supports nearby device discovery and communication without requiring an internet connection. It can use Bluetooth, BLE, and Wi-Fi technologies.
+
+Since the current game uses Capacitor, inspect whether an existing compatible Capacitor plugin is suitable.
+
+If necessary, implement a small native Android Capacitor plugin using Kotlin to expose the required Nearby Connections functionality to the existing web game.
+
+Do not assume that a standard Web Bluetooth library is sufficient for this feature.
+
+The implementation must account for:
+
+- Android permissions and runtime permission requests.
+- Bluetooth and nearby-device requirements.
+- Device discovery.
+- Advertising and joining sessions.
+- Connection authentication.
+- Connection lifecycle events.
+- Connection loss and recovery.
+- Device compatibility.
+- Capacitor-to-native communication.
+- Proper cleanup when leaving a multiplayer session.
+
+Do not require an internet connection for the local multiplayer mode.
+
+## 2.2 QR Code invitation system
+
+Implement two ways to connect:
+
+**Option A — Create a Room**
+
+The first player selects "Create Room".
+
+The game should:
+
+1. Initialize local peer discovery.
+2. Start advertising the room.
+3. Generate a unique session invitation.
+4. Display a QR Code containing a versioned invitation payload and a secure, short-lived room/session identifier.
+5. Display a clear waiting screen.
+6. Show when another player has successfully connected.
+
+**Option B — Join a Room**
+
+The second player selects "Join Room".
+
+The game should:
+
+1. Request camera permission only when needed.
+2. Open a QR scanning interface.
+3. Scan the host's invitation QR Code.
+4. Validate the invitation data.
+5. Discover the intended nearby device.
+6. Establish a Nearby Connections session.
+7. Authenticate the connection.
+8. Join the correct room.
+9. Display the connection status.
+
+The QR Code must not be treated as the actual networking connection. It is an invitation and pairing mechanism; the actual data communication must happen through the native peer-to-peer connection.
+
+Both players must explicitly approve the connection.
+
+## 2.3 Multiplayer race synchronization
+
+After successful connection:
+
+- Both players select their vehicles.
+- Both players see the same race configuration.
+- Both players start the same race.
+- Both players compete on the same track.
+- Both players see the opponent's actual vehicle movement.
+- Both players receive synchronized race progress.
+- Both players see collisions and relevant race events consistently.
+- Both players receive the correct final results.
+
+Use a reliable host-authoritative or otherwise well-defined synchronization architecture.
+
+Do not transmit unnecessary rendering data every frame.
+
+Synchronize the minimum required gameplay state, including:
+
+- Player position.
+- Lane or steering position.
+- Speed.
+- Acceleration state.
+- Collision events.
+- Boost activation.
+- Collectible pickups.
+- Race progress.
+- Race start and finish state.
+
+Use interpolation or smoothing to prevent visible network jitter.
+
+Implement reasonable connection timeouts, disconnect handling, and a clear message when the other player leaves.
+
+The game must not pretend that multiplayer works when the devices are not actually connected.
+
+## 2.4 Conditional implementation requirement
+
+Before implementing this feature, verify that the required Android native integration is compatible with the current project and Capacitor version.
+
+If reliable offline multiplayer cannot be implemented in the current environment:
+
+- Do not create a fake multiplayer screen.
+- Do not add a nonfunctional QR scanner.
+- Do not create a fake connection animation.
+- Do not silently replace offline networking with an online server.
+- Explain exactly what technical requirement prevents implementation.
+- Preserve the existing game and continue with the other requested features.
+
+Do not implement online matchmaking, public player searches, or an internet-based multiplayer backend as part of this task.
+
+---
+
+# 3. New Game Mode: One-Handed Gameplay
+
+Add a separate game mode called:
+
+**"اللعب بيد واحدة" — One-Handed Mode**
+
+This mode must be accessible through a dedicated button on the appropriate game-mode selection screen.
+
+Do not mix it with the existing camera toggle.
+
+## 3.1 One-handed mode setup
+
+After selecting this mode, allow the player to configure:
+
+- Race format: 1v1 or Full Race.
+- Vehicle selection.
+- Environment selection.
+- Other existing race configuration options.
+
+Reuse the existing selection and race setup systems wherever possible.
+
+After configuration, the player starts the race using a dedicated one-handed control layout.
+
+## 3.2 One-handed control layout
+
+Create a compact, comfortable control cluster positioned around the **lower-center area of the screen**, not directly in the center of the entire display.
+
+The controls must be grouped together so that a player can operate the game using one thumb.
+
+Use the following arrangement:
+
+- Top button: Accelerate.
+- Left button: Steer left.
+- Right button: Steer right.
+- Bottom position: A speedometer display instead of a brake button.
+
+There should be no brake button in this mode.
+
+The speedometer must display the current speed in km/h and remain visually integrated into the control cluster.
+
+## 3.3 Touch interaction
+
+Implement proper touch-based behavior:
+
+- Holding the acceleration button should continuously accelerate.
+- Releasing it should stop the acceleration input.
+- Holding the left button should steer left.
+- Holding the right button should steer right.
+- Releasing either steering button should smoothly return the steering input toward neutral.
+- Prevent accidental repeated clicks and unwanted touch behavior.
+- Support simultaneous touch interactions where needed.
+- Ensure touch events do not become stuck if the player lifts their finger outside the original button.
+- Handle touch cancellation and interruptions safely.
+
+The player must not need to stretch their thumb across the entire screen.
+
+## 3.4 Gameplay improvements for one-handed mode
+
+Make steering smoother and less demanding than the standard mode, without removing meaningful player control.
+
+Consider:
+
+- Slightly smoother steering interpolation.
+- Controlled steering sensitivity.
+- More forgiving steering transitions.
+- Clear visual feedback when steering.
+- A slightly more forgiving collision response if needed for usability.
+- Proper acceleration response.
+- Readable speedometer placement.
+
+These adjustments should improve accessibility without making the game automatically play itself.
+
+## 3.5 Responsive layout
+
+The one-handed controls must adapt to:
+
+- Different Android screen sizes.
+- Different aspect ratios.
+- Short and tall screens.
+- Devices with notches and rounded corners.
+- Different display densities.
+
+Keep the controls inside safe screen boundaries.
+
+Do not allow the control cluster to cover important obstacles, collectibles, or the player's vehicle.
+
+---
+
+# 4. Vehicle Performance System — Different Speed Classes
+
+Implement a proper vehicle performance system for all 12 selectable vehicles.
+
+The purpose is to make vehicle selection meaningful and ensure that each vehicle has a distinct performance identity.
+
+## 4.1 Twelve vehicles with different maximum speeds
+
+Each of the 12 vehicles must have its own configured performance profile.
+
+Use the following general speed progression:
+
+- The first vehicle starts at approximately 200 km/h.
+- Vehicle performance increases progressively.
+- The final vehicle can reach approximately 500 km/h.
+- The remaining vehicles must have balanced intermediate speed values.
+
+These numbers are initial design targets. Adjust them if necessary to fit the actual physics and pacing of the existing game.
+
+Do not assign the same speed to all vehicles.
+
+## 4.2 Vehicle performance data
+
+Each vehicle should have its own data configuration, including:
+
+- Unique vehicle ID.
+- Vehicle name.
+- Base maximum speed.
+- Acceleration.
+- Steering responsiveness.
+- Handling characteristics.
+- Optional boost efficiency.
+- Other performance attributes supported by the current game.
+
+Keep this data centralized rather than scattering hardcoded vehicle values across different files.
+
+## 4.3 Speed must create a noticeable gameplay difference
+
+The player must genuinely feel the difference between vehicles.
+
+For example:
+
+- A 200 km/h vehicle should feel slower than a 350 km/h vehicle.
+- A 350 km/h vehicle should feel slower than a 500 km/h vehicle.
+- Acceleration and maximum speed must affect actual gameplay.
+- Speedometer values must reflect the real gameplay speed.
+- Higher-performance vehicles should have appropriately tuned handling.
+
+Do not simply change the displayed speed number while keeping the actual movement identical.
+
+Implement the performance differences in the real movement and physics calculations.
+
+## 4.4 Fair AI opponent balancing
+
+This is a critical requirement.
+
+The player must have a reasonable and fair chance of winning regardless of which vehicle they select.
+
+The selected vehicle's performance should influence the AI opponents' performance.
+
+For example:
+
+- When the player selects a 200 km/h vehicle, AI opponents should use vehicles in a comparable performance range.
+- When the player selects a 350 km/h vehicle, AI opponents should also use comparable vehicles.
+- When the player selects a 500 km/h vehicle, AI opponents should not all be significantly slower.
+- AI opponents should not all be significantly faster either.
+
+Use the player's selected vehicle as the baseline for opponent performance.
+
+The AI vehicles should have comparable maximum speeds or a controlled variation around the player's performance level.
+
+Do not force the player to win.
+
+Do not force the player to lose.
+
+Do not make the player automatically faster than everyone else.
+
+Do not make the AI automatically faster than the player.
+
+The target is a balanced race where the player has a meaningful chance to win or lose based on driving performance, obstacle avoidance, pickups, and decisions.
+
+Use controlled difficulty variation rather than arbitrary speed manipulation.
+
+If a dynamic difficulty adjustment system is necessary, keep it subtle, transparent in its design, and consistent with vehicle physics.
+
+The AI must not visibly teleport, suddenly accelerate unrealistically, or change speed without a gameplay reason.
+
+---
+
+# 5. Vehicle Selection Cards — Show Names and Performance
+
+Update the vehicle selection interface to display meaningful vehicle information.
+
+Each of the 12 vehicle cards must show:
+
+- Vehicle name.
+- Vehicle appearance.
+- Maximum speed in km/h.
+- A clear indication of the selected vehicle.
+
+Example:
+
+**Formula X**
+200 km/h
+
+**Turbo Racer**
+230 km/h
+
+**Velocity Pro**
+270 km/h
+
+Use unique names for all vehicles.
+
+Do not use generic names that make the vehicles difficult to distinguish.
+
+The displayed maximum speed must come from the actual vehicle configuration.
+
+When the player selects a vehicle, the game must use that vehicle's real performance profile during the race.
+
+The vehicle selection interface must remain consistent with the existing visual identity.
+
+---
+
+# 6. Coin Collection System
+
+Introduce a proper coin collection system that works throughout the entire race.
+
+## 6.1 Coin placement
+
+Distribute coins along the track.
+
+The target is approximately 20–50 collectible coins available throughout a full race, depending on race length and difficulty.
+
+Coins should appear in different sections of the track.
+
+Examples:
+
+- Groups of 3 coins.
+- Groups of 5 coins.
+- Occasional individual coins.
+- Different collectible arrangements in different track sections.
+
+Do not place all coins in one area.
+
+Do not make the track excessively crowded with coins.
+
+Coins should be distributed naturally and strategically.
+
+Some coins can require the player to change lanes or make a small steering decision.
+
+However, do not place coins in impossible positions or force the player into unavoidable collisions.
+
+## 6.2 Coin collection behavior
+
+When the player's vehicle collects a coin:
+
+- Detect the pickup accurately.
+- Remove the coin from the active track.
+- Increase the current race coin count.
+- Update the UI immediately.
+- Play a short collection animation.
+- Play a suitable collection sound effect.
+- Prevent the same coin from being collected more than once.
+
+Make the pickup visually clear.
+
+## 6.3 Persistent coin balance
+
+Create a persistent total coin balance for the player.
+
+The system must distinguish between:
+
+1. Coins collected during the current race.
+2. Total coins accumulated across previous races.
+
+At the end of each race:
+
+- Display the number of coins collected in that race.
+- Add the collected coins to the player's total balance.
+- Update the persistent balance safely.
+- Prevent accidental duplicate rewards if the results screen is reopened.
+
+Store the total balance using the project's existing persistent storage approach.
+
+Do not reset the player's accumulated coins when starting a new race or closing the application.
+
+## 6.4 Main menu coin display
+
+Add a clear coin balance indicator to the main menu.
+
+It should show the player's total accumulated coins.
+
+Keep it visually integrated with the existing UI.
+
+Do not make it excessively large or distracting.
+
+## 6.5 Race results coin summary
+
+The final results screen must display:
+
+- Player's final position.
+- Total race time.
+- Number of coins collected during that race.
+- Updated total coin balance.
+- Existing race statistics.
+
+Make the coin reward visually understandable without overcrowding the results screen.
+
+---
+
+# 7. Improve AI Opponent Driving Behavior
+
+The current AI vehicles sometimes move left and right randomly, especially during the race start.
+
+This behavior must be replaced with a more intentional racing AI system.
+
+AI opponents should make decisions based on their environment and racing objectives.
+
+## 7.1 Controlled race start
+
+At the beginning of a race:
+
+- Position all vehicles correctly on the starting grid.
+- Use a consistent starting formation.
+- Prevent vehicles from moving randomly before the race starts.
+- Ensure that all vehicles receive the start signal correctly.
+- Avoid overlapping vehicles.
+- Avoid sudden lane changes during the countdown.
+
+When the countdown finishes, all vehicles should begin racing smoothly.
+
+AI vehicles should not all make an uncontrolled movement at the same time.
+
+## 7.2 Intelligent lane selection
+
+AI vehicles must choose lanes based on actual gameplay conditions.
+
+Their decisions should consider:
+
+- Current lane.
+- Current speed.
+- Nearby vehicles.
+- Obstacles ahead.
+- Collectible coins.
+- Speed boost pickups.
+- Available space.
+- Distance to the next obstacle.
+- Collision risk.
+- Race position.
+
+Do not use uncontrolled random left/right movement.
+
+Randomness can be used sparingly for variation, but the primary decisions must be based on gameplay conditions.
+
+## 7.3 Obstacle avoidance
+
+AI vehicles must detect obstacles ahead and attempt to avoid them.
+
+Implement a basic obstacle detection and lane-planning system.
+
+The AI should:
+
+1. Detect an obstacle within a reasonable forward distance.
+2. Evaluate available alternative lanes.
+3. Check whether those lanes are occupied.
+4. Choose a safe lane when possible.
+5. Perform a smooth lane transition.
+6. Avoid unnecessary last-second movements.
+
+AI vehicles should not repeatedly crash into obstacles without attempting to avoid them.
+
+## 7.4 Collecting coins and speed boosts
+
+AI vehicles must also understand the value of collectibles.
+
+They should:
+
+- Attempt to collect coins when reasonably safe.
+- Attempt to collect speed boosts when useful.
+- Avoid dangerous pickup paths.
+- Avoid unnecessary lane changes just to collect a low-value item.
+- Consider their current speed and nearby traffic.
+
+A coin or speed boost should not cause an AI vehicle to make an obviously irrational movement.
+
+## 7.5 Collision behavior
+
+AI vehicles must interact with other vehicles through the existing collision system.
+
+When two vehicles collide:
+
+- Apply the appropriate collision response.
+- Avoid unrealistic overlapping.
+- Avoid sudden teleportation.
+- Apply a small backward displacement or temporary speed reduction where appropriate.
+- Keep the race fair.
+
+The AI should not deliberately crash into the player as its primary strategy.
+
+## 7.6 AI difficulty and variation
+
+Create controlled differences between AI opponents.
+
+Some may:
+
+- Prefer safer driving.
+- Collect more coins.
+- Take more calculated risks.
+- React slightly faster.
+- Make occasional mistakes.
+
+These variations should create believable competition without making opponents behave randomly.
+
+Use a clear and maintainable AI decision system, such as a lightweight state machine or behavior-based decision architecture, depending on the existing game engine.
+
+Do not introduce an unnecessarily complex AI framework.
+
+---
+
+# 8. Mobile-First UI/UX Redesign and Responsive Design System
+
+Act as a senior mobile game UI/UX designer.
+
+The existing interface has some spacing and layout inconsistencies on mobile devices.
+
+Improve the entire experience using a consistent design system.
+
+This is not an instruction to redesign the game's identity or replace its visual style.
+
+The objective is to make the existing interface cleaner, more consistent, more professional, and easier to use.
+
+## 8.1 Mobile-first design
+
+Design for Android mobile screens first.
+
+Then adapt the interface to larger screens.
+
+Do not design a desktop layout and simply shrink it to fit a phone.
+
+Use flexible layouts that adapt to different screen dimensions and aspect ratios.
+
+Consider:
+
+- Small Android phones.
+- Tall mobile displays.
+- Short mobile displays.
+- Different aspect ratios.
+- Different pixel densities.
+- Rounded screen corners.
+- System navigation areas.
+- Fullscreen gameplay.
+
+## 8.2 Establish a spacing system
+
+This is one of the most important requirements.
+
+Create a consistent spacing scale and use it throughout the interface.
+
+For example, establish a reusable spacing system based on a 4px or 8px base unit.
+
+Possible scale:
+
+- 4px: very small internal spacing.
+- 8px: compact spacing.
+- 12px: small component spacing.
+- 16px: standard component spacing.
+- 24px: section spacing.
+- 32px: large section spacing.
+- 40px or 48px: major separation.
+
+These are design references, not rigid values that must be applied everywhere.
+
+Use consistent spacing for:
+
+- Screen padding.
+- Card padding.
+- Button spacing.
+- Text-to-icon spacing.
+- Section separation.
+- Vehicle selection cards.
+- Menu items.
+- Settings screens.
+- Results screens.
+- Game-mode selection.
+- One-handed controls.
+
+Avoid arbitrary margins and inconsistent gaps.
+
+Do not allow cards, text, and buttons to appear cramped or excessively separated.
+
+## 8.3 Responsive layout rules
+
+Use a coherent layout system.
+
+Prefer:
+
+- Flexible containers.
+- Relative sizing.
+- CSS Grid and Flexbox where appropriate.
+- Responsive typography.
+- Proper aspect-ratio handling.
+- Reusable component spacing.
+- Safe-area-aware positioning.
+
+Avoid:
+
+- Excessive fixed pixel positioning.
+- Hardcoded screen coordinates for ordinary UI components.
+- Text overflowing cards.
+- Buttons extending beyond screen boundaries.
+- Unintentional horizontal scrolling.
+- Overlapping UI elements.
+- Inconsistent card dimensions.
+
+Preserve intentional horizontal scrolling where it is part of the vehicle-selection experience.
+
+## 8.4 Touch targets and ergonomics
+
+Ensure that important interactive controls are comfortable to use.
+
+Use sufficiently large touch targets and appropriate spacing between controls.
+
+As a reference, follow Android's recommended 48dp touch-target guidance where practical.
+
+Do not make controls too small simply to fit more elements on screen.
+
+Provide visible feedback for:
+
+- Normal state.
+- Pressed state.
+- Selected state.
+- Disabled state.
+- Loading state.
+- Error state.
+
+## 8.5 Visual hierarchy
+
+Improve the hierarchy between:
+
+- Main titles.
+- Section headings.
+- Supporting descriptions.
+- Vehicle names.
+- Speed indicators.
+- Primary actions.
+- Secondary actions.
+- Status information.
+
+The most important action on each screen must be visually obvious.
+
+Keep typography readable on small screens.
+
+Do not use excessive decorative elements that reduce clarity.
+
+## 8.6 Reusable design tokens
+
+Create or improve a centralized design system containing:
+
+- Colors.
+- Typography sizes.
+- Font weights.
+- Spacing tokens.
+- Border radii.
+- Card styles.
+- Button styles.
+- Icon sizes.
+- Shadows.
+- Touch-target dimensions.
+- Responsive breakpoints.
+
+Avoid duplicating styling values across unrelated components.
+
+Any global UI improvement must preserve the game's Pixel Art identity and existing visual language.
+
+---
+
+# 9. Performance, Stability, and Gameplay Quality
+
+The additional systems must not make the game noticeably slower.
+
+Inspect the game loop and rendering pipeline.
+
+Optimize:
+
+- Vehicle movement updates.
+- AI decision updates.
+- Collision checks.
+- Collectible detection.
+- UI updates.
+- Multiplayer synchronization if implemented.
+
+Avoid unnecessary calculations every frame.
+
+Use appropriate update intervals for AI decisions when possible.
+
+Do not update the entire UI tree on every gameplay frame if only a small value has changed.
+
+Ensure that:
+
+- The game does not freeze when opening or closing menus.
+- Touch controls remain responsive.
+- The race does not continue unexpectedly in the background.
+- Restarting a race resets the correct race-specific state.
+- Persistent coins remain intact.
+- AI opponents are initialized correctly for every race.
+- Vehicle performance is applied consistently.
+- Multiplayer cleanup does not affect single-player gameplay.
+
+Preserve stable performance on modest Android devices.
+
+---
+
+# 10. Recommended Technical References and Libraries
+
+Before installing any dependency, inspect the current stack and versions.
+
+Use existing functionality whenever possible.
+
+Consider the following technical references:
+
+### Offline local multiplayer
+
+Google Nearby Connections:
+https://developers.google.com/nearby/connections/overview
+
+Android connection management:
+https://developers.google.com/nearby/connections/android/manage-connections
+
+Android Wi-Fi Direct:
+https://developer.android.com/develop/connectivity/wifip2p
+
+Capacitor native plugin development:
+https://capacitorjs.com/docs/plugins/android
+
+A community Capacitor Nearby Connections implementation can be investigated as a starting point:
+https://github.com/trancee/capacitor-nearby-connections
+
+Do not blindly install or trust an unverified package. Check its maintenance, compatibility, API surface, and Android requirements before using it.
+
+### Touch and mobile game UI
+
+Android game control recommendations:
+https://developer.android.com/games/sdk/game-controller/recommended-practices
+
+Responsive game UI and safe-area design:
+https://developer.apple.com/videos/play/wwdc2024/10085/
+
+Use these principles to improve control ergonomics, layout adaptation, and screen safety.
+
+### Racing AI
+
+Use established game AI principles such as:
+
+- Finite State Machines.
+- Behavior-based decisions.
+- Obstacle detection.
+- Lane selection.
+- Predictive collision avoidance.
+- Controlled difficulty balancing.
+
+A useful technical reference:
+https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter38_An_Architecture_Overview_for_AI_in_Racing_Games.pdf
+
+These references are guidance, not instructions to introduce unnecessary libraries.
+
+For the existing 2D game, lightweight custom gameplay systems may be better than large third-party frameworks.
+
+---
+
+# 11. Final Implementation and Testing Checklist
+
+After implementing all features, perform a complete verification pass.
+
+Do not stop after writing the code.
+
+Run the available tests and build commands.
+
+Inspect the actual behavior of the game wherever possible.
+
+Use the following checklist:
+
+## A. Game modes
+
+- [ ] Existing single-player mode still works.
+- [ ] The new One-Handed Mode is accessible.
+- [ ] One-Handed Mode has its own setup flow.
+- [ ] 1v1 selection works.
+- [ ] Full Race selection works.
+- [ ] The offline friend mode has been implemented only if real native peer-to-peer communication is supported.
+- [ ] QR invitation generation works.
+- [ ] QR scanning and room joining work if multiplayer is implemented.
+- [ ] Multiplayer does not falsely report a successful connection.
+
+## B. One-handed controls
+
+- [ ] Acceleration button works correctly.
+- [ ] Left steering works correctly.
+- [ ] Right steering works correctly.
+- [ ] No brake button is displayed.
+- [ ] Speedometer occupies the bottom control position.
+- [ ] Controls are grouped in the lower-center area.
+- [ ] Holding and releasing touch controls works correctly.
+- [ ] Controls remain usable on different mobile screen sizes.
+
+## C. Vehicle performance
+
+- [ ] Exactly 12 selectable vehicles are available.
+- [ ] Every vehicle has a unique configuration.
+- [ ] Every vehicle has a distinct name.
+- [ ] Vehicle cards display maximum speed.
+- [ ] Vehicle speed differences affect actual gameplay.
+- [ ] Acceleration and handling are applied correctly.
+- [ ] AI vehicle performance is balanced around the selected player's vehicle.
+- [ ] No vehicle selection creates an automatic or guaranteed win.
+
+## D. Coin system
+
+- [ ] Coins are distributed throughout the race.
+- [ ] Coins appear in reasonable groups.
+- [ ] Coins can be collected correctly.
+- [ ] A coin cannot be collected more than once.
+- [ ] Current race coin count updates correctly.
+- [ ] Race rewards are added exactly once.
+- [ ] Total coin balance persists after closing and reopening the game.
+- [ ] Main menu displays the correct total coin balance.
+- [ ] Results screen displays the correct race coin count and total balance.
+
+## E. AI opponents
+
+- [ ] All AI vehicles start in the correct formation.
+- [ ] AI vehicles do not move randomly before the start signal.
+- [ ] AI vehicles use controlled lane changes.
+- [ ] AI vehicles detect and avoid obstacles.
+- [ ] AI vehicles attempt to collect coins.
+- [ ] AI vehicles attempt to collect speed boosts when appropriate.
+- [ ] AI vehicles interact correctly with other vehicles.
+- [ ] AI behavior is believable and not excessively random.
+- [ ] Opponent behavior remains fair across different vehicle selections.
+
+## F. UI/UX and responsiveness
+
+- [ ] Main menu spacing is consistent.
+- [ ] Vehicle selection layout is responsive.
+- [ ] Vehicle cards are readable.
+- [ ] Game-mode selection layout is responsive.
+- [ ] One-handed control layout is responsive.
+- [ ] Results screen spacing is consistent.
+- [ ] Text does not overflow.
+- [ ] Buttons are not clipped.
+- [ ] Touch targets are comfortable.
+- [ ] Safe areas are respected.
+- [ ] Different mobile aspect ratios are handled correctly.
+- [ ] No accidental horizontal overflow exists outside intentional scrolling.
+- [ ] The design system is reusable and consistent.
+
+## G. Stability and build
+
+- [ ] No critical runtime errors.
+- [ ] No broken imports or missing dependencies.
+- [ ] No duplicate race rewards.
+- [ ] No unexpected state resets.
+- [ ] No significant performance regression.
+- [ ] Existing gameplay features still work.
+- [ ] Android/Capacitor synchronization succeeds.
+- [ ] The Android build completes successfully.
+- [ ] The final APK is generated and verified if the build environment supports it.
+
+---
+
+# 12. Final Delivery Report
+
+When all work is complete, provide a final report containing:
+
+1. **Implemented Features:** List every feature that was actually implemented.
+2. **Modified Files:** List the important files that were changed or created.
+3. **Dependencies:** List any new dependencies and explain why they were needed.
+4. **Multiplayer Status:** Clearly state whether offline multiplayer works on real devices, or explain the exact blocker.
+5. **Testing Results:** Report which checklist items passed and which failed.
+6. **Build Status:** State whether the Android build succeeded.
+7. **Known Limitations:** Clearly document anything that remains incomplete.
+
+Do not mark unimplemented features as completed.
+
+Do not hide errors or failed tests.
+
+Do not provide a success report based only on code generation.
+
+**Final objective:** Deliver a stable, polished, mobile-first racing game with meaningful vehicle performance differences, intelligent opponents, collectible coins, an accessible one-handed gameplay mode, and genuine offline local multiplayer if technically supported by the existing Android/Capacitor architecture.

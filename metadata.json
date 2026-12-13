@@ -1,0 +1,6 @@
+{
+  "name": "سباق الأبطال - Pixel Car Racing",
+  "description": "لعبة سباق سيارات ثنائية الأبعاد كلاسيكية بنمط بكسل آرت. تسابق بسيارتك الحمراء ضد سيارتين منافستين في مضمار مستقيم وحقق المركز الأول!",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

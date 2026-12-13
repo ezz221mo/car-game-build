@@ -1,0 +1,1380 @@
+# HEROES RACE — COMPLETE PC-FIRST MULTI-PLATFORM DEVELOPMENT, WINDOWS RELEASE, ANDROID APK AUTOMATION & WEB PORTABILITY
+
+## ROLE AND EXPECTED LEVEL
+
+Act as a Senior Game Developer, Game Engine Architect, Desktop Application Engineer, Android Build Engineer, and Multi-Platform Release Engineer.
+
+You are responsible for transforming the existing Heroes Race project into a professionally structured, PC-first multi-platform racing game while preserving its existing gameplay systems, project identity, and working functionality.
+
+This is an existing game project. You must work with its actual architecture and source code.
+
+**Do not rebuild the game from scratch. Do not replace its technology stack without technical justification. Do not assume that Electron, Tauri, Capacitor, or any other technology is automatically the correct solution.**
+
+Your work must be based on a complete inspection of the actual repository.
+
+---
+
+# 1. PRODUCT VISION AND PLATFORM PRIORITIES
+
+Heroes Race will become a multi-platform game with three target editions.
+
+The platform priorities are:
+
+1. Windows PC Edition — PRIMARY PRODUCT.
+2. Android Edition — SECONDARY PRODUCT.
+3. Web Edition — ADDITIONAL DISTRIBUTION CHANNEL, NOT THE CURRENT RELEASE PRIORITY.
+
+## A. Windows PC Edition
+
+This is the main and most important edition.
+
+It should provide the best overall Heroes Race experience, including:
+
+- The highest practical graphics quality supported by the existing rendering technology.
+- Dedicated PC user interface and layouts.
+- Keyboard controls.
+- Gamepad/controller support where technically feasible.
+- Configurable controls.
+- Graphics quality settings.
+- Resolution support.
+- Stable performance.
+- Full access to the existing game modes and gameplay systems.
+- Windows-native packaging and release distribution.
+
+The PC edition must feel like a properly developed desktop racing game, not simply an Android interface enlarged inside a Windows window.
+
+## B. Android Edition
+
+Keep the Android version operational.
+
+It must continue to provide:
+
+- Android APK output.
+- Touch-based controls.
+- Mobile-optimized layouts.
+- Landscape gameplay.
+- Graphics settings suitable for mobile hardware.
+- Existing gameplay systems and features.
+- Compatibility with existing installed versions.
+
+The Android edition is no longer the primary development target, but it must remain a supported product.
+
+## C. Web Edition
+
+Prepare the project for a future browser-based release.
+
+The objective is to determine how the existing game can run as an HTML5/WebGL/browser game and potentially be distributed through browser gaming platforms.
+
+Web development must not delay the Windows or Android releases.
+
+Prioritize:
+- Web compatibility analysis.
+- Build configuration.
+- Asset and loading optimization.
+- Browser input support.
+- Identification of required changes.
+- A small technical prototype or production-ready web build only if the existing architecture supports it without compromising the primary releases.
+
+Do not implement advertising SDKs or platform-specific monetization integrations prematurely.
+
+---
+
+# 2. STRICT PROJECT INSPECTION BEFORE IMPLEMENTATION
+
+Before modifying any files, inspect the complete repository.
+
+Identify:
+
+1. Actual programming languages and frameworks.
+2. Rendering engine and graphics pipeline.
+3. Whether the game uses Canvas, WebGL, Three.js, Phaser, Unity, or another technology.
+4. Physics and collision architecture.
+5. Camera implementation.
+6. Vehicle and track systems.
+7. Audio system.
+8. Input and control architecture.
+9. UI and styling architecture.
+10. Asset loading and storage.
+11. Existing Android and Capacitor integration.
+12. Existing build scripts.
+13. Existing GitHub Actions workflows.
+14. Android Gradle configuration.
+15. Existing package identity and signing configuration.
+16. Multiplayer communication architecture.
+17. Offline functionality and external service dependencies.
+18. Existing uncommitted Git changes.
+19. Current release configuration and output locations.
+
+Inspect the actual code and configuration rather than relying on README descriptions alone.
+
+## Required audit deliverable
+
+Create a technical audit document named:
+
+`MULTIPLATFORM_TECHNICAL_AUDIT.md`
+
+It must contain:
+
+- Current architecture.
+- Current platform support.
+- Existing build pipeline.
+- Rendering and performance characteristics.
+- Android dependencies.
+- Windows compatibility.
+- Browser compatibility.
+- Multiplayer compatibility.
+- Identified technical limitations.
+- Recommended desktop packaging technology.
+- Recommended Windows release process.
+- Recommended Android release process.
+- Recommended Web distribution approach.
+- Risks and migration requirements.
+
+Do not start a large-scale platform migration before understanding these dependencies.
+
+---
+
+# 3. CHOOSE THE CORRECT WINDOWS TECHNOLOGY
+
+The Windows implementation must be selected based on the actual game architecture.
+
+Evaluate the following options where applicable:
+
+## Option A — Existing game engine's native Windows export
+
+If the current engine supports a reliable Windows export, evaluate it first.
+
+Consider:
+- Rendering performance.
+- Input support.
+- Audio.
+- File access.
+- Multiplayer.
+- Packaging.
+- Build reproducibility.
+
+## Option B — Electron
+
+Consider Electron if the project is fundamentally a web application and Electron offers the most reliable compatibility with its current rendering and runtime dependencies.
+
+Evaluate:
+- Chromium compatibility.
+- WebGL support.
+- GPU acceleration.
+- Memory usage.
+- Native desktop integration.
+- Keyboard and controller input.
+- Windows packaging.
+
+## Option C — Tauri
+
+Consider Tauri if the current game can run reliably in its WebView environment.
+
+Evaluate:
+- WebView compatibility.
+- WebGL support.
+- Graphics performance.
+- Native APIs.
+- Packaging requirements.
+- Memory footprint.
+- Controller support.
+
+## Technology selection rules
+
+Do not select a technology based only on its popularity or smaller application size.
+
+The final choice must prioritize:
+
+1. Correct rendering.
+2. Stable gameplay.
+3. Compatibility with existing code.
+4. Reliable keyboard and Gamepad input.
+5. Performance.
+6. Build reliability.
+7. Maintainability.
+8. Ease of distributing Windows releases.
+
+Document why the chosen technology is more appropriate than the alternatives.
+
+Do not rewrite the game engine simply to use a preferred desktop framework.
+
+---
+
+# 4. WINDOWS PC EDITION — COMPLETE IMPLEMENTATION
+
+The Windows version is the primary product and must receive the highest development priority.
+
+## A. Native Windows application
+
+Create a properly packaged Windows application.
+
+The user must be able to download the release, install or extract it, and launch the game without manually setting up the development environment.
+
+The final distribution must include:
+
+- A Windows release build.
+- A usable `.exe` application or launcher.
+- A proper installer `.exe` where supported by the chosen packaging technology.
+- All required runtime assets and dependencies.
+- Appropriate application name.
+- Application icon.
+- Version information.
+- Correct application metadata.
+- A predictable release folder.
+
+If the chosen packaging technology generates an installer and a separate game executable, provide both when useful.
+
+Do not confuse the development executable with the final distributable application.
+
+## B. Release build
+
+The final Windows application must be built in production/release mode.
+
+Do not deliver only:
+- Development mode.
+- Debug builds.
+- Temporary test executables.
+- A development server.
+- A browser window that requires a local development server.
+
+The application must launch independently on a supported Windows installation.
+
+## C. Windows compatibility
+
+Test:
+
+- Application startup.
+- Main menu navigation.
+- Game initialization.
+- Rendering.
+- Audio.
+- Keyboard input.
+- Gamepad input where supported.
+- Window resizing.
+- Fullscreen mode where supported.
+- Resolution changes.
+- Save/load behavior.
+- Offline gameplay.
+- Multiplayer behavior where supported.
+- Application closing and restarting.
+
+Document any operating system or hardware requirements that remain.
+
+---
+
+# 5. PC-FIRST USER INTERFACE AND RESPONSIVE DESIGN
+
+The PC edition must have a dedicated desktop interface.
+
+Do not simply scale the Android UI.
+
+Review and adapt:
+
+- Main Menu.
+- Garage.
+- Vehicle Selection.
+- Game Mode Selection.
+- Environment Selection.
+- Settings.
+- Profile.
+- Multiplayer.
+- Lobby.
+- QR and connection interfaces.
+- Race HUD.
+- Pause Menu.
+- Results.
+- Rewards.
+- Loading screens.
+
+Use the available desktop screen space effectively.
+
+## PC interface requirements
+
+- Clear visual hierarchy.
+- Properly sized cards.
+- Consistent spacing.
+- High-quality typography.
+- Readable buttons.
+- Balanced layouts.
+- Proper alignment.
+- Clear selection states.
+- Smooth but efficient transitions.
+- No clipped or overlapping elements.
+
+The interface must support different desktop window sizes and aspect ratios.
+
+Test common resolutions such as:
+
+- 1280 × 720.
+- 1366 × 768.
+- 1600 × 900.
+- 1920 × 1080.
+- 2560 × 1440.
+
+These are representative test resolutions, not exclusive hardware requirements.
+
+Support resizing where the selected desktop technology allows it.
+
+## Android UI must remain separate
+
+Do not force the PC interface onto Android.
+
+Keep Android touch controls and mobile-specific layout behavior.
+
+Maintain shared visual identity and reusable UI components wherever practical.
+
+---
+
+# 6. PC INPUT SYSTEM — KEYBOARD, GAMEPAD AND CONFIGURABLE CONTROLS
+
+The PC edition must support a complete keyboard control system.
+
+## Default keyboard mapping
+
+Use the following as initial defaults, subject to the existing gameplay architecture:
+
+| Action | Default key |
+|---|---|
+| Steer Left | A |
+| Steer Right | D |
+| Accelerate | W |
+| Brake | S |
+| Fire Weapon | Space |
+| Normal Protection Shield | Q |
+| Electric Shield | E |
+| Turbo | Left Shift |
+| Pause | Escape |
+
+If the game contains additional required actions, preserve them and provide appropriate mappings.
+
+Do not create duplicate or conflicting key bindings.
+
+## A. Configurable key bindings
+
+Create a Controls Settings screen.
+
+The player must be able to:
+
+- View all assigned keys.
+- Change individual key bindings.
+- Restore defaults.
+- Detect conflicting bindings.
+- Save control preferences.
+- Load saved preferences on subsequent launches.
+
+## B. Gamepad support
+
+Implement controller support if the existing rendering and input architecture allows it.
+
+Support common controller inputs:
+
+- Left analog stick for steering.
+- Right trigger for acceleration.
+- Left trigger for braking.
+- Face buttons for weapons and other actions.
+- Shoulder buttons for shields and turbo where appropriate.
+- Start/Menu for pause.
+
+Provide sensible default mappings.
+
+Allow the player to use keyboard or controller without restarting the application when technically possible.
+
+Do not claim Gamepad support is complete until it has been tested with a real controller or a reliable automated input test.
+
+## C. Input separation
+
+Create a platform-aware input architecture.
+
+Separate:
+- PC keyboard input.
+- PC Gamepad input.
+- Android touch input.
+- Browser keyboard input.
+
+The underlying gameplay actions should be shared where possible.
+
+Do not duplicate vehicle physics or gameplay logic simply because the input device differs.
+
+---
+
+# 7. PC GRAPHICS — PREMIUM QUALITY EDITION
+
+The PC edition must offer the best practical visual quality supported by the existing game engine.
+
+This is not a request to simply increase rendering resolution.
+
+Inspect and improve the complete graphics pipeline.
+
+Focus on:
+
+1. Vehicle models.
+2. Vehicle materials.
+3. Road and track quality.
+4. Environmental assets.
+5. Lighting.
+6. Shadows.
+7. Reflections.
+8. Mirrors.
+9. Particle effects.
+10. Weapon and shield effects.
+11. Environmental atmosphere.
+12. UI rendering.
+
+## A. Graphics settings
+
+Provide configurable quality levels where supported:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+Include appropriate settings for:
+
+- Texture quality.
+- Shadow quality.
+- Reflection quality.
+- Mirror quality.
+- Anti-aliasing.
+- Effects quality.
+- Rendering resolution.
+- Frame rate limits.
+
+Do not expose settings that the rendering engine cannot actually control.
+
+## B. Mirrors
+
+Mirrors require special attention.
+
+Improve:
+- Reflection clarity.
+- Reflected vehicle detail.
+- Resolution.
+- Contrast.
+- Lighting.
+- Distance visibility.
+- LOD transitions.
+- Rendering efficiency.
+
+Opponents must look like actual vehicles, not generic blue or red spheres.
+
+Investigate whether the current issue comes from placeholder models, incorrect scaling, LOD transitions, render targets, materials, or camera configuration.
+
+## C. Vehicle presentation
+
+Preserve all existing vehicle identities and differences.
+
+Improve their visual quality without turning different vehicles into identical models.
+
+Preserve existing vehicle statistics and gameplay characteristics unless a separate requirement explicitly changes them.
+
+## D. Performance
+
+Do not make Ultra settings mandatory.
+
+Use appropriate LOD, texture optimization, shadow management, and rendering techniques.
+
+Prioritize stable gameplay over unnecessary visual effects.
+
+Test low, medium, and high performance configurations.
+
+---
+
+# 8. GRAPHICS CONFIGURATION PER PLATFORM
+
+Create separate platform-aware graphics profiles.
+
+## PC
+
+The highest practical graphics settings.
+
+Support adjustable quality levels and resolution.
+
+## Android
+
+Balanced graphics settings suitable for mobile hardware.
+
+Preserve touch controls and mobile performance.
+
+## Web
+
+Optimized loading and rendering settings suitable for browser execution.
+
+Avoid loading unnecessarily large assets before gameplay begins.
+
+Use shared assets when practical, but do not force the same rendering configuration on every platform.
+
+---
+
+# 9. PRESERVE AND VERIFY EXISTING HEROES RACE GAMEPLAY
+
+The platform migration must not destroy or simplify the existing game.
+
+Inspect and preserve all existing features, including:
+
+- Existing vehicle collection.
+- Vehicle progression and upgrades.
+- Existing environments.
+- Existing race modes.
+- Driver Perspective camera.
+- Existing weapons and ammunition.
+- Normal Protection Shield.
+- Electric Shield.
+- Turbo.
+- Fuel.
+- Coins.
+- Collectibles.
+- Obstacles.
+- AI competitors.
+- Existing race progression.
+- Multiplayer.
+- Team Racing.
+- Free-for-All.
+- QR-based connection functionality.
+- Existing offline capabilities.
+- Existing profile and settings.
+- Existing results and rewards.
+
+Preserve the current gameplay behavior unless a specific agreed requirement below changes it.
+
+## A. Driver-only camera
+
+Use Driver Perspective as the only accessible gameplay camera.
+
+Do not expose Top-Down or external camera switching during gameplay.
+
+Preserve the existing control design for Android.
+
+Do not confuse camera selection with input redesign.
+
+## B. Track distance
+
+The agreed target race distance is 25 kilometers.
+
+Verify that:
+- Actual race distance is 25 km.
+- Progress calculations are correct.
+- Finish-line conditions are correct.
+- Distance-based events are distributed correctly.
+- Multiplayer uses the same race distance.
+
+## C. Three-route layout
+
+Preserve the three distinct routes:
+
+- Shortcut.
+- Medium.
+- Long.
+
+The route structure must not use unwanted internal barriers that force the vehicle toward another direction.
+
+The left, center, and right directions must feel like open, naturally connected road paths.
+
+Preserve the unique gameplay identity of each route.
+
+## D. Floating brown sphere
+
+Investigate the unexplained floating brown spherical object.
+
+If it is unused, decorative clutter, or an accidental placeholder, remove it.
+
+If it is essential to gameplay, identify its purpose and preserve the required functionality.
+
+Do not delete unknown gameplay dependencies blindly.
+
+## E. Vehicle selection screen
+
+Keep the Start Game button fully visible.
+
+The agreed layout places it near the upper-right area with sufficient safe spacing.
+
+Adapt the PC layout to desktop while retaining the improved Android layout.
+
+---
+
+# 10. MULTIPLAYER — CROSS-PLATFORM TECHNICAL ASSESSMENT
+
+Multiplayer is an important existing feature and must be handled carefully.
+
+The current Android implementation may rely on Nearby Connections or other Android-specific APIs.
+
+Do not assume those APIs work on Windows or in browsers.
+
+Inspect the actual communication implementation.
+
+Determine the compatibility of:
+
+- Android to Android.
+- Windows to Windows.
+- Windows to Android.
+- Windows to Web.
+- Android to Web.
+
+## Required assessment
+
+Evaluate appropriate transport options based on the existing architecture:
+
+- Local network communication.
+- LAN-based connections.
+- WebRTC.
+- A dedicated lightweight signaling service where necessary.
+- Other suitable peer-to-peer or local networking technologies.
+
+Do not introduce a permanent paid server dependency without documenting the need and obtaining approval.
+
+Preserve the existing Android multiplayer functionality.
+
+Do not replace a working Android multiplayer system with an untested cross-platform implementation.
+
+## Multiplayer correctness
+
+Preserve:
+- Player identity.
+- Lobby functionality.
+- Ready status.
+- Host behavior.
+- Vehicle selection.
+- Team assignment.
+- Race synchronization.
+- Pickup synchronization.
+- Collision and combat state.
+- Results calculation.
+
+Test race state synchronization and prevent duplicate collectible collection or inconsistent game state.
+
+If full cross-platform multiplayer cannot be safely completed in the current implementation, document exactly what works and what remains unsupported.
+
+Do not falsely claim cross-platform multiplayer compatibility.
+
+---
+
+# 11. ANDROID BUILD PIPELINE — GITHUB ACTIONS APK RELEASE
+
+This is a mandatory deliverable.
+
+The Android version must continue to build through GitHub Actions.
+
+Inspect the existing workflow and repair or improve it as necessary.
+
+## A. GitHub Actions workflow
+
+Create or update an appropriate workflow for Android release builds.
+
+The workflow must:
+
+1. Check out the repository.
+2. Set up the required JDK.
+3. Set up the required Android SDK.
+4. Install dependencies.
+5. Build the Android application.
+6. Execute available tests.
+7. Generate the APK.
+8. Verify that the APK exists.
+9. Upload the APK as a downloadable GitHub Actions artifact.
+
+Use the existing Gradle configuration and build commands where appropriate.
+
+Do not invent build tasks without inspecting the project.
+
+## B. Release APK
+
+Generate a production/release APK when the existing signing configuration permits it.
+
+Also maintain a debug APK build for development and testing where useful.
+
+The expected output must be clearly named, for example:
+
+`HeroesRace-Android-Release.apk`
+
+The APK must be downloadable from the GitHub Actions workflow artifacts.
+
+## C. Preserve Android application identity
+
+This requirement is critical.
+
+For updates to existing installed Android versions:
+
+- Preserve the existing applicationId/package name.
+- Preserve the exact signing identity and key required by the currently installed application.
+- Never generate a replacement signing key for an existing release identity.
+- Never silently change the package name.
+- Increase versionCode for new releases.
+- Update versionName appropriately.
+- Ensure that the resulting APK can update the installed version without uninstalling it.
+
+Inspect the existing signing configuration before modifying it.
+
+If the signing key is stored in GitHub Secrets, reuse the existing secret names and configuration.
+
+Never print passwords or keystore contents in logs.
+
+If the correct release signing key is unavailable, report that limitation clearly.
+
+Do not generate a replacement key and claim that the APK is an in-place update.
+
+## D. GitHub Secrets
+
+Document the required secret names and expected values.
+
+Do not expose secret values.
+
+Do not commit:
+- Keystore files.
+- Signing passwords.
+- Private keys.
+- Credentials.
+- API secrets.
+
+Do not modify or replace the existing keystore unless explicitly authorized and technically necessary.
+
+## E. Release workflow reliability
+
+The workflow must fail clearly when:
+- Dependencies cannot be installed.
+- Compilation fails.
+- Tests fail.
+- Signing configuration is invalid.
+- APK output is missing.
+
+Do not upload an empty or invalid APK.
+
+Verify the produced APK artifact and its metadata.
+
+---
+
+# 12. WINDOWS RELEASE BUILD AND DISTRIBUTION
+
+This is the other mandatory deliverable.
+
+The final result must include a real Windows release that can be downloaded and used.
+
+## A. Release configuration
+
+Create a reproducible production build.
+
+The build must not depend on:
+- A development server.
+- A local development-only configuration.
+- Missing source files.
+- Temporary paths on the developer's machine.
+
+Bundle all required assets and runtime dependencies.
+
+## B. Windows output
+
+Produce:
+
+1. Windows release application.
+2. A usable `.exe` launcher or main application executable.
+3. A Windows installer `.exe` if supported by the selected technology.
+4. Required assets and runtime files.
+5. Release metadata.
+6. A clear version number.
+
+Suggested release names:
+
+`HeroesRace-Windows-Setup.exe`
+
+and, where applicable:
+
+`HeroesRace-Windows-Portable.exe`
+
+Do not create misleading filenames if the actual packaging format differs.
+
+## C. Release folder
+
+Create a predictable output location, such as:
+
+`dist/windows/`
+
+The final release should be easy to locate.
+
+Document the exact generated filenames and their paths.
+
+## D. Windows GitHub Actions
+
+Where feasible, create or update a Windows GitHub Actions workflow that:
+
+1. Runs on a Windows runner.
+2. Installs required dependencies.
+3. Builds the production application.
+4. Runs available tests.
+5. Packages the application.
+6. Generates the installer executable.
+7. Verifies the output files.
+8. Uploads the Windows release artifacts.
+
+The Windows release should be reproducible from the repository.
+
+Do not claim that a Windows build succeeded unless the workflow actually completed successfully.
+
+---
+
+# 13. WEB EDITION — FUTURE DISTRIBUTION PREPARATION
+
+The Web Edition is important for future distribution but is not the current priority.
+
+Inspect whether the existing project can produce a browser-compatible release.
+
+Evaluate:
+- HTML5 compatibility.
+- WebGL support.
+- Browser input.
+- Audio restrictions.
+- Local storage.
+- Asset sizes.
+- Loading time.
+- Performance.
+- Browser fullscreen.
+- Multiplayer limitations.
+
+Prepare a separate Web build configuration if feasible.
+
+The Web edition should eventually support:
+- Keyboard controls.
+- Browser-compatible UI.
+- Optimized asset loading.
+- Appropriate graphics settings.
+- Browser save functionality where supported.
+
+## Browser gaming platform preparation
+
+Investigate the technical and publishing requirements of platforms such as:
+
+- CrazyGames.
+- GameDistribution.
+- itch.io browser games.
+
+Do not assume that uploading an EXE is equivalent to publishing an HTML5 game.
+
+A browser edition must be packaged in the format required by the target platform.
+
+## Monetization integrations
+
+Prepare the architecture so that future advertising integrations can be added without modifying the core racing logic.
+
+Do not:
+- Add random advertising scripts.
+- Insert unapproved advertising SDKs.
+- Hardcode platform credentials.
+- Violate platform policies.
+- Display advertisements in the paid Windows edition without explicit approval.
+
+Document the future integration requirements for each distribution platform.
+
+The Web edition must not block Windows or Android release delivery.
+
+---
+
+# 14. COMMERCIAL DISTRIBUTION AND MONETIZATION READINESS
+
+Prepare the game for future commercial distribution.
+
+Do not assume that publishing automatically generates revenue.
+
+Create a document named:
+
+`DISTRIBUTION_AND_MONETIZATION_PLAN.md`
+
+It should cover:
+
+## A. itch.io
+
+Evaluate publishing:
+- Windows EXE.
+- Free Demo.
+- Paid full edition.
+- Optional browser build.
+- Store page assets.
+- Screenshots.
+- Description.
+- System requirements.
+- Version updates.
+
+## B. Steam
+
+Prepare for a possible future Steam release.
+
+Document:
+- Steam Direct requirements.
+- Store page requirements.
+- Game build requirements.
+- Supported operating systems.
+- Achievements and save integration possibilities.
+- Controller compatibility.
+- Store assets.
+- Release preparation.
+
+Do not integrate Steamworks or purchase Steam Direct access unless explicitly authorized.
+
+## C. CrazyGames and browser platforms
+
+Document:
+- HTML5 requirements.
+- SDK integration requirements.
+- Basic and full launch requirements where applicable.
+- Advertising restrictions.
+- Game performance expectations.
+- Asset-size requirements.
+- Review and approval process.
+
+## D. Commercial readiness
+
+Inspect third-party assets and licensing.
+
+Verify that models, textures, audio, fonts, and other included assets permit commercial distribution.
+
+Identify any missing licenses.
+
+Do not claim that the project is commercially ready if its asset licenses or required publishing conditions have not been verified.
+
+---
+
+# 15. SHARED CODEBASE AND PLATFORM ARCHITECTURE
+
+Where compatible with the existing project, separate shared game logic from platform-specific functionality.
+
+Potential architectural boundaries include:
+
+- Shared racing logic.
+- Shared physics.
+- Shared vehicles.
+- Shared tracks.
+- Shared weapons.
+- Shared shields.
+- Shared collectibles.
+- Shared AI.
+- Shared race progression.
+- Shared gameplay state.
+- Platform-specific input.
+- Platform-specific UI.
+- Platform-specific graphics configuration.
+- Platform-specific storage.
+- Platform-specific networking.
+- Platform-specific packaging.
+
+This is an architectural target, not permission to reorganize the entire repository unnecessarily.
+
+Preserve existing architecture when it is already clean and reliable.
+
+Avoid:
+- Duplicating gameplay logic.
+- Introducing unnecessary abstraction.
+- Creating complex architecture without a practical need.
+- Breaking existing Android builds.
+- Rewriting working systems.
+
+All platform builds should be traceable to the same source repository.
+
+---
+
+# 16. PERFORMANCE, MEMORY AND HARDWARE COMPATIBILITY
+
+The PC edition should scale across low-end, mid-range, and high-end systems.
+
+Do not optimize only for powerful gaming computers.
+
+Evaluate:
+- CPU usage.
+- GPU usage.
+- RAM usage.
+- Rendering performance.
+- Frame-time consistency.
+- Loading time.
+- Asset memory.
+- Audio processing.
+- Mirror rendering.
+- Multiplayer overhead.
+
+The current development environment may have limited hardware resources.
+
+Avoid requiring local high-end AI models or heavy local compilation tools as a development prerequisite.
+
+Use cloud-based build services such as GitHub Actions when appropriate.
+
+For Web and Android, retain their own performance budgets.
+
+Document tested configurations and known limitations.
+
+---
+
+# 17. TESTING STRATEGY
+
+Testing must cover the actual game, not merely successful compilation.
+
+## A. PC testing
+
+Verify:
+- Windows application startup.
+- Main menu.
+- Vehicle selection.
+- Game mode selection.
+- Track selection.
+- Gameplay initialization.
+- Driver camera.
+- Keyboard controls.
+- Key remapping.
+- Gamepad controls where available.
+- Audio.
+- Graphics settings.
+- Resolution changes.
+- Fullscreen behavior.
+- Save/load.
+- Race completion.
+- Results.
+- Restart.
+- Multiplayer where supported.
+- Application closing and restarting.
+
+## B. Android testing
+
+Verify:
+- Existing application identity.
+- APK generation.
+- Signing.
+- Installation.
+- In-place update compatibility.
+- Touch controls.
+- Landscape orientation.
+- Gameplay.
+- Navigation.
+- Multiplayer.
+- Performance.
+- Save/load.
+
+## C. Web testing
+
+Where a browser build is produced, verify:
+- Loading.
+- Rendering.
+- Keyboard controls.
+- Audio.
+- Fullscreen.
+- Browser compatibility.
+- Asset loading.
+- Performance.
+
+## D. Regression testing
+
+Confirm that existing gameplay features still work.
+
+Pay particular attention to:
+- Weapons.
+- Ammunition.
+- Shields.
+- Turbo.
+- Fuel.
+- Collectibles.
+- Vehicle progression.
+- AI.
+- Routes.
+- Multiplayer.
+- Results and rewards.
+
+## E. Do not fake test results
+
+Clearly distinguish:
+- Tests passed.
+- Tests failed.
+- Tests not executed.
+- Tests requiring physical hardware.
+- Tests requiring credentials or signing secrets.
+- Features not yet implemented.
+
+A successful build does not prove that the game works correctly.
+
+---
+
+# 18. BUILD AUTOMATION AND RELEASE DELIVERABLES
+
+The final result must provide a repeatable release process.
+
+## Mandatory deliverable 1 — Windows Release
+
+A production-ready Windows application.
+
+Expected:
+- `.exe` application/launcher.
+- Installer `.exe` where supported.
+- Required runtime files.
+- Release version.
+- Clear output path.
+- Downloadable artifact.
+
+## Mandatory deliverable 2 — Android Release APK
+
+A successfully generated Android APK through GitHub Actions.
+
+Expected:
+- Release APK when valid signing credentials are available.
+- Debug APK where useful.
+- Workflow artifact upload.
+- Preserved package identity.
+- Preserved existing signing identity.
+- Correct versionCode/versionName.
+
+## Additional deliverable 3 — Web Edition
+
+At minimum:
+- Web compatibility assessment.
+- Build configuration recommendation.
+- Documented browser limitations.
+- Prototype or build if feasible without compromising the two mandatory releases.
+
+## Recommended repository documentation
+
+Create or update:
+
+- `MULTIPLATFORM_TECHNICAL_AUDIT.md`
+- `DISTRIBUTION_AND_MONETIZATION_PLAN.md`
+- `BUILD_WINDOWS.md`
+- `BUILD_ANDROID.md`
+- `BUILD_WEB.md` if applicable
+- `RELEASE_NOTES.md`
+
+Keep documentation accurate and aligned with the actual implementation.
+
+---
+
+# 19. IMPLEMENTATION ORDER AND EXECUTION RULES
+
+Follow this execution order.
+
+## Phase 1 — Inspection
+
+Inspect the repository, existing changes, build scripts, dependencies, and platform architecture.
+
+Produce the technical audit.
+
+## Phase 2 — Technology decision
+
+Choose the appropriate Windows packaging technology.
+
+Document the reasoning.
+
+Confirm the Android build pipeline and Web feasibility.
+
+## Phase 3 — Windows proof of concept
+
+Before migrating the complete game, build a small Windows prototype using the existing game.
+
+It must demonstrate:
+- Application startup.
+- Main menu.
+- Game rendering.
+- Basic gameplay.
+- Keyboard input.
+- Audio.
+- Asset loading.
+
+Produce a test Windows executable.
+
+## Phase 4 — Windows production implementation
+
+Implement the complete PC edition.
+
+Prioritize:
+- Input.
+- UI.
+- Rendering.
+- Graphics settings.
+- Performance.
+- Save/load.
+- Windows packaging.
+
+## Phase 5 — Android build pipeline
+
+Ensure the existing Android version builds correctly.
+
+Repair GitHub Actions and verify APK artifact generation.
+
+Preserve the existing application identity and signing key.
+
+## Phase 6 — Web preparation
+
+Implement the Web build path where feasible.
+
+Do not let Web work block mandatory release outputs.
+
+## Phase 7 — Cross-platform regression testing
+
+Test the game on all available platforms.
+
+Fix regressions introduced by the migration.
+
+## Phase 8 — Production releases
+
+Generate:
+- Windows Release EXE and installer where supported.
+- Android APK through GitHub Actions.
+- Web build or a documented Web prototype where feasible.
+
+## Phase 9 — Final verification and reporting
+
+Verify every release artifact.
+
+Report exact file paths, build results, and remaining limitations.
+
+---
+
+# 20. STRICT SAFETY AND GIT RULES
+
+1. Inspect existing uncommitted changes before modifying files.
+2. Preserve the user's work.
+3. Do not overwrite unrelated modifications.
+4. Do not run destructive Git operations across the project.
+5. Do not use `git reset --hard`.
+6. Do not use `git checkout` or `git restore` to discard project changes.
+7. Do not replace the existing Android signing key.
+8. Do not expose secrets or passwords.
+9. Do not delete existing features simply because they are difficult to migrate.
+10. Do not introduce new paid dependencies without documenting them.
+11. Do not change the game identity or repository identity.
+12. Do not claim a release exists until its artifact has been generated and verified.
+
+If a technical obstacle prevents completion, explain it precisely and implement the remaining independent work.
+
+---
+
+# 21. FINAL ACCEPTANCE CRITERIA
+
+The task is not complete until the following are verified.
+
+## Windows
+
+- A Windows production build exists.
+- A usable `.exe` is generated.
+- An installer `.exe` is generated where supported.
+- The game launches without a development server.
+- Main gameplay works.
+- Keyboard controls work.
+- Graphics settings work where implemented.
+- Assets load correctly.
+- Audio works.
+- No critical crashes occur.
+- The output is downloadable and clearly documented.
+
+## Android
+
+- Existing Android project remains functional.
+- GitHub Actions builds the APK.
+- APK is uploaded as a workflow artifact.
+- Existing package identity is preserved.
+- Existing signing identity is preserved.
+- In-place update compatibility is maintained when the required signing key is available.
+- No signing secrets are exposed.
+
+## Web
+
+- Browser compatibility is assessed.
+- A feasible build path is documented.
+- A prototype or build is produced if practical.
+- Web work does not block PC or Android releases.
+
+## Existing game
+
+- Existing vehicles remain.
+- Existing gameplay systems remain.
+- Driver-only camera remains.
+- Race distance is 25 km.
+- The three-route system remains functional.
+- The requested route layout is preserved.
+- The unexplained brown sphere is investigated.
+- Multiplayer limitations are documented accurately.
+- No unrelated features are removed.
+
+---
+
+# 22. FINAL REPORT — REQUIRED FORMAT
+
+At the end, provide a detailed implementation report using the following structure.
+
+## 1. Project Audit
+- Actual technology stack.
+- Existing architecture.
+- Identified limitations.
+
+## 2. Technology Decisions
+- Selected Windows technology.
+- Why it was selected.
+- Alternatives evaluated.
+- Web compatibility decision.
+
+## 3. Windows PC Edition
+- Features implemented.
+- Input system.
+- Graphics improvements.
+- Desktop UI.
+- Packaging method.
+
+## 4. Android Edition
+- Build changes.
+- Signing configuration.
+- GitHub Actions workflow.
+- APK output.
+
+## 5. Web Edition
+- Compatibility findings.
+- Build configuration.
+- Remaining work.
+
+## 6. Multiplayer
+- Existing implementation.
+- Cross-platform compatibility.
+- Tested scenarios.
+- Limitations.
+
+## 7. Commercial Distribution
+- itch.io readiness.
+- Steam readiness.
+- Browser-platform readiness.
+- Licensing issues.
+
+## 8. Testing
+- Tests actually executed.
+- Results.
+- Hardware used.
+- Unverified features.
+
+## 9. Final Build Artifacts
+
+List the exact paths of the generated files.
+
+For example:
+
+`dist/windows/HeroesRace-Windows-Setup.exe`
+
+`dist/windows/HeroesRace.exe`
+
+`GitHub Actions → Android Release APK Artifact`
+
+`dist/web/` where applicable.
+
+Do not invent paths. List only files that actually exist.
+
+## 10. Remaining Work
+
+List anything incomplete and explain exactly why.
+
+---
+
+# FINAL PRODUCT GOAL
+
+Deliver Heroes Race as a PC-first multi-platform racing game.
+
+The Windows edition must be the primary, most polished, and most feature-rich experience.
+
+The Android edition must remain functional and reliably produce an APK through GitHub Actions.
+
+The Web edition should be technically prepared as an additional distribution and monetization channel without delaying the primary releases.
+
+**The two mandatory final deliverables are:**
+
+1. A verified, downloadable Windows Release application with a usable `.exe` and installer where supported.
+2. A verified Android APK generated through GitHub Actions, preserving the existing application identity and signing configuration.
+
+Do not stop at architectural recommendations or documentation.
+
+Inspect, implement, build, test, verify, and report the actual results.
+
+A plan is not a completed release. The final deliverables must exist and their build status must be verified.

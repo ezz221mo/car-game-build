@@ -1,0 +1,915 @@
+# Comprehensive Racing Game Upgrade — Visual Clarity, Driving Controls, Track Design, Competitive AI, Vehicle Graphics & Offline QR Multiplayer
+
+Act as a senior game developer, gameplay programmer, mobile game UX engineer, and Android multiplayer engineer.
+
+Your task is to improve the existing **"سباق الأبطال" (Heroes Race)** game inside the current `car-game` project.
+
+This is an enhancement of an existing game, NOT a new project. Before making any changes, inspect the complete project structure, identify the current game engine/rendering approach, gameplay systems, camera implementations, vehicle physics, collision logic, track generation, AI, touch controls, game modes, coin economy, and Android/Capacitor integration.
+
+Understand how the current systems work before modifying them.
+
+## 1. Critical implementation rules
+
+- Preserve the existing project architecture and working functionality wherever possible.
+- Do not rebuild the game from scratch.
+- Do not replace existing systems with unrelated implementations.
+- Do not remove existing game modes or features unless a requirement below explicitly changes them.
+- Avoid unrelated UI, gameplay, asset, or styling modifications.
+- Do not introduce unnecessary dependencies. Research compatibility before adding any library or native plugin.
+- Reuse existing components, assets, systems, and utilities when appropriate.
+- Keep all gameplay modes consistent with the same underlying vehicle, track, collision, and progression systems wherever possible.
+- Implement functional features, not decorative interfaces or simulated functionality.
+- If a feature cannot be implemented reliably within the existing architecture, explain the technical limitation instead of pretending it works.
+- Maintain mobile performance, particularly on mid-range Android devices.
+- Keep the game's existing identity and Pixel Art direction, while improving visual quality as specified below.
+
+---
+
+# 2. Redesign the in-race HUD — make the gameplay visible
+
+**This is one of the highest-priority changes.**
+
+The current racing screen is excessively crowded. UI elements occupy too much visual space and make it difficult to see:
+
+- The player's car.
+- Opponent cars.
+- Road obstacles.
+- Fuel/boost pickups and other collectibles.
+- Coins.
+- Upcoming turns and road boundaries.
+
+The problem becomes particularly noticeable when using the faster vehicles and the driver-perspective camera.
+
+Redesign the entire in-race HUD to prioritize the actual racing environment.
+
+### Required HUD layout
+
+**A. Top edge — race progress only**
+
+- Place the starting-line and finish-line progress indicator at the very top of the screen.
+- Keep it compact, readable, and visually separated from the driving area.
+- It should clearly communicate race progress.
+- Do not place unrelated controls or large information panels at the top.
+- Avoid oversized headers, banners, or decorative elements that reduce the visible road area.
+
+**B. Camera selector**
+
+- Place the camera-switching control around the vertical middle of the screen, close to either the left or right edge.
+- Keep it away from the central driving view.
+- Make it compact and easy to reach.
+- Allow switching between the available camera perspectives without interrupting the race.
+- Do not force the player to use the driver-perspective camera.
+
+**C. Sound control**
+
+- Place the sound control on the right side, in the middle-to-lower portion of the screen.
+- Position it in the same general control area as the camera button, while keeping the two controls visually distinct and separated.
+- Do not place the sound button at the top.
+
+**D. Speed display**
+
+- Keep the speedometer in the lower part of the screen.
+- Display speed in km/h.
+- Make the current speed easy to read without occupying excessive space.
+- Ensure that the speedometer does not cover important road objects or interfere with driving controls.
+
+**E. Remaining information**
+
+- Display only essential race information.
+- Integrate coins and boost information into compact HUD elements.
+- Remove unnecessary decorative elements and oversized panels.
+- Avoid overlapping controls, progress indicators, or gameplay objects.
+
+### Visual acceptance criteria
+
+The player must be able to clearly see the road, nearby vehicles, obstacles, and pickups.
+
+The gameplay area must receive substantially more visual space than it currently does.
+
+The HUD must adapt to different phone aspect ratios, screen sizes, and safe areas.
+
+Do not simply move every existing element to a new position. Reconsider the hierarchy, scale, spacing, and visibility of the entire HUD.
+
+---
+
+# 3. Improve the driver-perspective camera
+
+The driver-perspective camera currently has serious visibility and spatial-perception problems.
+
+The player sometimes sees an obstacle directly ahead, but the obstacle's actual collision position is offset and it passes beside the car instead of behaving as its visible position suggests.
+
+This must be corrected at the gameplay and rendering levels.
+
+### A. Camera geometry and perspective
+
+Inspect the current projection, camera position, field of view, road perspective, object scaling, and world-to-screen coordinate mapping.
+
+Correct the relationship between:
+
+- The player's vehicle position.
+- The road's projected boundaries.
+- Opponent vehicle positions.
+- Obstacle positions.
+- Collectible positions.
+- Collision hitboxes.
+- The visible horizon and vanishing point.
+
+Objects must appear where their actual gameplay positions indicate.
+
+An obstacle visually aligned with the player's path must have a corresponding collision position. Do not allow major discrepancies between visual placement and collision geometry.
+
+### B. Depth and distance perception
+
+Improve perspective scaling so that:
+
+- Distant objects appear smaller.
+- Approaching objects grow progressively and smoothly.
+- Objects reach the player's collision area at the correct moment.
+- The apparent distance between the player's car and an obstacle corresponds to its actual distance.
+- Vehicles and obstacles do not suddenly shift sideways when they approach the player.
+- Objects do not appear to be directly in front of the player when their actual paths are beside the car.
+
+Use consistent projection and lane/world-coordinate calculations rather than unrelated visual positioning formulas.
+
+### C. Road visibility
+
+Adjust the camera angle, vertical position, field of view, and visible road area so the player can anticipate obstacles and turns earlier.
+
+Do not make the camera so low or zoomed-in that it hides approaching hazards.
+
+Do not make the camera so far away that the driver perspective loses its intended feeling.
+
+Find a practical balance between immersion and visibility.
+
+### D. Rear-view mirror
+
+Add a functional rear-view mirror at the top of the screen **only in driver-perspective mode**.
+
+The mirror must:
+
+- Show the road and vehicles behind the player's car.
+- Update continuously during the race.
+- Reflect the actual positions and relative movement of nearby vehicles.
+- Be visually compact and not obstruct the forward driving view.
+- Use a lightweight rendering or representation approach suitable for mobile performance.
+
+Do not display this mirror in other camera modes.
+
+### E. Preserve camera choice
+
+The player must be able to choose another camera perspective at any time.
+
+Do not automatically force the driver camera when starting a race.
+
+---
+
+# 4. Improve driving controls and steering-wheel graphics
+
+**This is another critical gameplay requirement.**
+
+The existing touch controls are too small and difficult to operate comfortably.
+
+Increase the size of the main driving controls, including:
+
+- Left steering button.
+- Right steering button.
+- Brake button, wherever it exists in the applicable mode.
+- Virtual steering wheel in driver-perspective mode.
+
+### A. Button sizing
+
+Increase the actual visual size of the buttons by a noticeable but controlled amount.
+
+As an initial implementation target, consider increasing their current dimensions by approximately 10–12 logical pixels, then adjust according to the existing design scale and actual device testing.
+
+Do not blindly add 10–12 pixels if the current implementation uses a different scaling system.
+
+The goal is to make the controls noticeably larger, clearer, and easier for an adult player's thumb to operate.
+
+Requirements:
+
+- Maintain sufficient spacing between controls.
+- Prevent accidental simultaneous presses.
+- Preserve comfortable touch areas.
+- Respect screen edges and Android safe areas.
+- Do not enlarge the camera and sound buttons as part of this change.
+- Do not let the controls cover important gameplay objects.
+
+### B. Improve steering-wheel appearance
+
+The virtual steering wheel currently looks excessively pixelated and lacks visual clarity.
+
+Redesign or refine its graphics so it looks more like a recognizable racing steering wheel.
+
+Requirements:
+
+- Improve the shape and definition of the wheel.
+- Use cleaner edges and more detailed visual elements.
+- Reduce excessive pixelation.
+- Preserve compatibility with the game's visual identity.
+- Make it visually clearer without unnecessarily increasing its overall size.
+- Keep its visual position and interaction area aligned.
+
+### C. Fix steering responsiveness and directional stability
+
+The current steering behavior is unacceptable.
+
+For example, when the player moves their finger to the right, the car initially turns right, then unexpectedly returns toward the center or moves left.
+
+This can cause collisions even when the player is giving the correct directional input.
+
+Fix the underlying input-processing and steering logic.
+
+Required behavior:
+
+1. A right input must produce rightward steering.
+2. A left input must produce leftward steering.
+3. Releasing the control must return the steering toward neutral smoothly and predictably.
+4. The steering must never automatically reverse direction.
+5. The car must not oscillate between left and right without player input.
+6. Continuous input must remain stable while the player holds the control.
+7. Direction changes must feel responsive, not delayed or unpredictable.
+
+Inspect touch event handling, pointer/touch identifiers, steering state, input normalization, steering interpolation, and vehicle movement calculations.
+
+Use a suitable combination of:
+
+- Stable directional input.
+- Appropriate deadzone handling where applicable.
+- Frame-rate-independent steering updates.
+- Controlled steering sensitivity.
+- Smooth return-to-center behavior.
+- Appropriate steering acceleration and damping.
+- Proper touch-down, touch-move, and touch-release handling.
+
+Do not introduce excessive smoothing that makes the vehicle feel unresponsive.
+
+The gameplay response should be immediate, while the vehicle's physical movement remains smooth.
+
+If the steering wheel supports dragging, ensure that the player's finger position maps consistently to the steering direction and that releasing the finger cannot create an opposite steering input.
+
+---
+
+# 5. Improve vehicle graphics and visual quality
+
+The player and opponent cars need a visual upgrade.
+
+The existing vehicles appear excessively pixelated, and some details are difficult to distinguish during gameplay.
+
+Improve the graphics of all existing vehicles.
+
+Requirements:
+
+- Make vehicle silhouettes clearer and more recognizable.
+- Improve bodywork, headlights, windshields, tires, spoilers, and other racing details where appropriate.
+- Reduce excessive pixelation and improve visual definition.
+- Preserve the existing vehicle identities and their visual differences.
+- Make the cars look more like racing vehicles rather than simple colored pixel blocks.
+- Improve the visual readability of vehicles from both the external camera and driver-perspective camera.
+- Ensure vehicle graphics remain recognizable at different distances and speeds.
+- Avoid making the cars unnecessarily large or obstructing the road.
+- Maintain consistent visual quality across the full vehicle roster.
+
+The goal is **cleaner, sharper, more detailed racing-car graphics**, not abandoning the game's art direction.
+
+Do not simply enlarge low-resolution images. Improve the actual visual assets or rendering approach where necessary.
+
+---
+
+# 6. Expand and redesign the racing track
+
+The current track length is approximately 4,600 meters.
+
+Increase the total race distance to approximately:
+
+**10,000 meters (10 km).**
+
+The longer track must introduce more meaningful driving decisions.
+
+### A. Curved road layout
+
+The track must no longer be one long, straight road.
+
+Introduce a combination of:
+
+- Left turns.
+- Right turns.
+- Long sweeping curves.
+- Shorter directional changes.
+- Straight sections between curves.
+- Different road sections that require the player to adjust steering.
+
+The track should feel like a continuous racing route rather than a straight corridor.
+
+### B. Proper road generation
+
+Use the project's existing track system if possible.
+
+If the current system is procedural, improve its generation logic.
+
+If the current system uses predefined sections, extend and connect those sections consistently.
+
+The track must:
+
+- Maintain a continuous road surface.
+- Preserve consistent road width.
+- Avoid sudden, impossible direction changes.
+- Avoid sharp visual jumps between track sections.
+- Keep road boundaries and vehicle positions synchronized.
+- Ensure curves affect the actual movement and positioning of cars, not just the background graphics.
+
+### C. Obstacle distribution
+
+Increase the number and variety of obstacles to suit the longer track.
+
+Distribute obstacles across different parts of the road, including the left, center, and right sides.
+
+Important:
+
+- Do not leave one side of the road permanently safe.
+- Do not create unavoidable obstacle walls.
+- Do not place obstacles so close together that collisions become inevitable.
+- Provide reasonable reaction time based on the player's speed.
+- Account for vehicle width, collision hitboxes, road curvature, and obstacle spacing.
+- Keep obstacles consistent with the selected environment.
+
+The player must sometimes choose between different paths to avoid obstacles.
+
+### D. Fair obstacle generation
+
+Obstacle placement must consider the player's actual available driving space.
+
+Avoid impossible situations in which every possible path is blocked simultaneously.
+
+Generate meaningful challenges with multiple possible responses, rather than random obstacle spam.
+
+---
+
+# 7. Improve race competition and opponent AI
+
+The game must provide genuine competition.
+
+There are two important requirements that must both be respected:
+
+**First:** Opponents are allowed to be faster than the player.
+
+**Second:** The player must still have a realistic opportunity to compete, improve their position, collect coins, and sometimes win.
+
+Do not confuse fair competition with making the player's vehicle automatically faster than everyone else.
+
+### A. Respect vehicle performance differences
+
+The existing vehicle performance system includes speeds ranging approximately from 200 km/h to 500 km/h.
+
+Preserve meaningful differences between vehicles.
+
+Examples:
+
+- A 200 km/h vehicle may be significantly slower than a 230 km/h opponent.
+- A 200 km/h vehicle must not be artificially transformed into a 500 km/h vehicle.
+- Faster opponents are allowed to overtake the player.
+- The player is allowed to lose.
+- A faster opponent is allowed to win.
+
+Vehicle performance must affect actual gameplay, including acceleration, maximum speed, movement, and handling.
+
+Do not merely change the displayed speedometer number.
+
+### B. Fair competition without forced victories
+
+In the 12-player full-race mode, the player competes against 11 AI opponents.
+
+When the player selects a slower vehicle, it is acceptable for all 11 opponents to have higher maximum speeds.
+
+However, the race must still provide meaningful opportunities to compete.
+
+Implement a fair competitive system using appropriate combinations of:
+
+- Track layout.
+- Curves and driving decisions.
+- Obstacle avoidance.
+- Opponent mistakes.
+- Different acceleration and handling characteristics.
+- Overtaking opportunities.
+- Reasonable initial grid positions.
+- Coin and boost placement.
+- Opponent driving skill differences.
+
+Do not secretly give the player unrealistic speed advantages.
+
+Do not make opponents deliberately stop or slow down just to guarantee a player victory.
+
+Do not force the player to win.
+
+The result must emerge from vehicle performance, driving skill, track conditions, and opponent behavior.
+
+### C. Avoid excessive race separation
+
+The player should not be placed in a situation where all opponents immediately disappear hundreds or thousands of meters ahead and the remaining race becomes meaningless.
+
+Use sensible race-start spacing, track design, acceleration profiles, and opponent performance simulation.
+
+Opponents with higher top speeds should be able to build a lead progressively, rather than creating an absurd initial distance advantage.
+
+Preserve the possibility of catching up through legitimate gameplay opportunities, such as taking better racing lines, avoiding obstacles, and using boosts.
+
+Do not use obvious rubber-banding to manufacture a predetermined result.
+
+### D. Opponent intelligence
+
+Improve the AI so opponents:
+
+- Follow the track correctly.
+- React to upcoming turns.
+- Avoid obstacles intelligently.
+- Do not move randomly from side to side.
+- Do not repeatedly collide with one another without reason.
+- Attempt to collect coins when a reasonable opportunity exists.
+- Attempt to collect speed boosts when doing so is tactically useful.
+- Maintain stable movement.
+- Make occasional mistakes according to their individual skill levels.
+- Display believable differences in driving behavior.
+
+Opponent AI must make decisions based on the actual track, road boundaries, nearby cars, obstacles, and collectibles.
+
+### E. Randomized starting positions
+
+In 12-player full-race mode, vary the player's starting grid position between races.
+
+For example:
+
+- First race: position 6.
+- Second race: position 3.
+- Third race: position 1.
+- Fourth race: position 11.
+
+These are examples, not a fixed sequence.
+
+Randomize starting positions fairly between races while maintaining valid grid placement and safe spacing.
+
+The player's position must not always be the same.
+
+Also vary opponent grid positions without creating overlapping vehicles or invalid starting arrangements.
+
+---
+
+# 8. Improve the 1v1 car-versus-car mode
+
+The 1v1 mode must have more variation.
+
+When the player selects a vehicle, do not always assign the exact same opponent vehicle or performance level.
+
+Examples:
+
+- If the player selects a 200 km/h car, the opponent may use a 225, 250, 300, or even 500 km/h car.
+- If the player selects a 500 km/h car, the opponent may use a 400 km/h or another suitable vehicle.
+- Opponent vehicle selection should vary between races.
+
+The opponent's vehicle must be selected dynamically from the existing vehicle roster.
+
+Requirements:
+
+- Randomize opponent vehicle selection between races.
+- Do not always select the same opponent.
+- Do not always mirror the player's selected vehicle.
+- Preserve real performance differences.
+- Make the opponent's actual vehicle and speed visible where the game currently displays opponent information.
+- Ensure the selected opponent can genuinely win or lose according to the race simulation.
+
+Randomness must be controlled and based on valid vehicle data, not arbitrary numbers disconnected from actual vehicle performance.
+
+---
+
+# 9. Coins and collectibles across the extended track
+
+Preserve and improve the existing coin economy.
+
+The longer 10 km track must contain meaningful coin-collection opportunities.
+
+### A. Coin distribution
+
+For a full race, target approximately **20–50 collectible coins** across the complete track.
+
+Distribute them in groups such as:
+
+- 3 coins.
+- 5 coins.
+- Other reasonable group sizes.
+
+Place coin groups in different road positions, including left and right sides.
+
+Do not concentrate all coins in one area.
+
+Do not create excessive coin density or visually clutter the road.
+
+### B. Collection behavior
+
+- Each coin must be collectible only once.
+- A collected coin must disappear or visibly change state.
+- A coin must not be counted repeatedly because of overlapping collision events.
+- Collection must work correctly at different vehicle speeds.
+- Coin collision positions must match their visible positions.
+- Coins must be reachable through reasonable driving decisions.
+
+### C. Race and account balances
+
+Display the number of coins collected during the current race.
+
+At the end of the race:
+
+- Show the number of coins collected in that race.
+- Add those coins to the player's persistent account balance exactly once.
+- Show the updated total balance.
+- Prevent duplicate rewards if the results screen is reopened or the application resumes.
+
+The main menu must clearly display the player's total coin balance.
+
+The results screen must distinguish between:
+
+1. Coins collected in the current race.
+2. The player's total account balance.
+
+Use persistent local storage consistent with the existing project architecture.
+
+Do not reset the player's accumulated balance when starting a new race.
+
+---
+
+# 10. Speed boosts and collectible placement
+
+Preserve the existing speed-boost mechanic and make it work properly with the longer track.
+
+- Distribute speed-boost pickups across the 10 km track.
+- Avoid placing too many boosts close together.
+- Make their positions visible and consistent with the road perspective.
+- Ensure they can be collected through actual gameplay.
+- Preserve the existing boost duration and stacking behavior where already implemented.
+- If multiple boosts are collected, their speed effect must follow the existing intended stacking rules.
+- Avoid unrealistic or uncontrolled speed values.
+- Make sure boosts do not cause opponents or the player to behave incorrectly when approaching turns or obstacles.
+
+---
+
+# 11. One-Handed Mode — preserve its existing layout
+
+The game already has a One-Handed Mode with a specific control arrangement.
+
+**For this update, do not redesign the One-Handed Mode layout or change its control logic unnecessarily.**
+
+The requested change in this mode is primarily to increase the size and clarity of the existing touch controls.
+
+- Enlarge the existing control buttons moderately.
+- Improve their visual clarity.
+- Make them easier to press with one thumb.
+- Preserve their existing relative positions and intended functionality.
+- Avoid introducing extra buttons.
+- Do not change the existing game-mode selection flow.
+
+The previously established One-Handed Mode flow must remain:
+
+1. Select One-Handed Mode.
+2. Select the race type: 1v1 or Full Race.
+3. Select a vehicle.
+4. Select an environment.
+5. Start the race.
+
+Keep the existing one-handed control arrangement unless a specific issue prevents it from working correctly.
+
+---
+
+# 12. Implement real offline QR-code multiplayer
+
+**This feature was previously requested but was not implemented. It must now be properly investigated and implemented.**
+
+Add a functional local multiplayer mode that allows two nearby players to race against each other without requiring an internet connection.
+
+### A. Multiplayer entry screen
+
+Add a proper multiplayer entry point to the existing game-mode selection screen.
+
+Provide two clear actions:
+
+1. Create Offline Room.
+2. Join Offline Room.
+
+Do not create a decorative multiplayer button that does nothing.
+
+### B. Host creates a room
+
+When the first player selects Create Offline Room:
+
+- Generate a unique room/session identifier.
+- Initialize the host's local multiplayer session.
+- Generate a QR code containing the required invitation/session information.
+- Display the QR code clearly.
+- Display a waiting-for-player state.
+- Allow the host to cancel the room.
+- Allow the host to see when the second player connects.
+
+### C. Second player scans the QR code
+
+When the second player selects Join Offline Room:
+
+- Open the QR scanner using a compatible and properly implemented Android solution.
+- Scan the host's QR code.
+- Validate the room/session information.
+- Attempt to discover and connect to the host's device.
+- Show clear connection and permission states.
+- Display useful error messages if the QR code is invalid, expired, or the host is unavailable.
+
+After a successful connection, both devices must enter the same multiplayer lobby.
+
+### D. Actual offline communication
+
+Use a suitable native Android peer-to-peer communication solution.
+
+**Investigate Google Nearby Connections as the preferred implementation option.**
+
+Official documentation:
+
+https://developers.google.com/nearby/connections/overview
+
+https://developers.google.com/nearby/connections/android/get-started
+
+https://developers.google.com/nearby/connections/android/manage-connections
+
+Nearby Connections supports discovering nearby devices and exchanging data without requiring internet connectivity.
+
+Important architecture requirements:
+
+- This project uses web technologies wrapped for Android through Capacitor.
+- Do not assume ordinary browser-based Web Bluetooth is sufficient.
+- If required, implement a proper Capacitor Android native plugin that exposes the necessary Nearby Connections functionality to the existing web game.
+- Verify the plugin and dependency versions against the actual Capacitor version in this project.
+- Do not install an abandoned or incompatible library without checking its maintenance status and compatibility.
+- Handle the Android permissions required by the actual target SDK and Nearby Connections implementation.
+- Request permissions at runtime where required.
+- Handle permission denial and connection failures gracefully.
+
+The QR code is the invitation and room-joining mechanism. It is not itself the multiplayer networking transport.
+
+Use the native peer-to-peer connection for actual gameplay communication.
+
+### E. Multiplayer race synchronization
+
+Implement real synchronized gameplay.
+
+Both devices must agree on:
+
+- The race session.
+- The selected environment.
+- The race start.
+- Player identities.
+- Vehicle selections.
+- Player positions.
+- Vehicle speeds and movement.
+- Race progress.
+- Collisions where relevant.
+- Coin collection and reward ownership.
+- Finish-line crossing.
+- Final race results.
+
+Use a clear host-authoritative or otherwise reliable synchronization model.
+
+Avoid allowing both devices to independently calculate conflicting race results.
+
+The game must handle:
+
+- Connection interruptions.
+- Player disconnection.
+- Reconnection where technically feasible.
+- Race cancellation.
+- Invalid or stale room invitations.
+- Excessive network latency.
+- Duplicate coin rewards.
+- Simultaneous finish events.
+
+Synchronize only the necessary gameplay state at an appropriate update rate.
+
+Do not continuously transmit unnecessary large graphical assets or complete game objects.
+
+### F. Multiplayer lobby
+
+Before starting the race, show:
+
+- Host player.
+- Guest player.
+- Connection status.
+- Selected vehicles.
+- Selected environment.
+- Ready status for each player.
+- A clear start-race action controlled by the host.
+
+Both players must enter the race together after the required readiness conditions are met.
+
+### G. Important limitation
+
+If the current architecture or Android integration makes Nearby Connections impossible to implement reliably, do not build a fake multiplayer interface.
+
+Instead, identify the exact blocker, explain what native integration is missing, and provide the actual implementation steps required.
+
+Do not claim that offline multiplayer works unless two real Android devices have successfully connected and completed a synchronized test race.
+
+---
+
+# 13. Mobile-first responsive design and visual consistency
+
+Review the entire in-race interface and the relevant game screens.
+
+Requirements:
+
+- Support different Android screen sizes and aspect ratios.
+- Use consistent spacing and sizing rules.
+- Respect system safe areas.
+- Prevent controls from overlapping.
+- Prevent UI elements from extending beyond the screen.
+- Keep important touch controls within comfortable thumb reach.
+- Maintain readability in portrait and landscape layouts wherever the game supports them.
+- Avoid unnecessary UI animations during active gameplay.
+- Keep the game responsive and performant.
+
+Use the existing design system if one exists.
+
+If there is no consistent spacing system, establish one using a practical scale such as:
+
+4, 8, 12, 16, 24, 32, 40, and 48 logical pixels.
+
+Use responsive sizing rather than fixed dimensions that only work on one device.
+
+Keep the game's visual identity consistent while making the HUD cleaner and more professional.
+
+---
+
+# 14. Performance and technical quality
+
+All improvements must work together without introducing instability.
+
+Pay particular attention to:
+
+- Frame-rate stability.
+- Touch input latency.
+- Camera rendering performance.
+- Vehicle movement calculations.
+- Collision detection.
+- Track generation.
+- AI update frequency.
+- Coin and boost detection.
+- Native multiplayer communication.
+- Memory usage.
+- Android lifecycle handling.
+
+Use frame-rate-independent calculations for movement and steering.
+
+Avoid unnecessary per-frame allocations.
+
+Avoid rendering multiple expensive camera views when a lightweight rendering strategy is sufficient.
+
+The rear-view mirror must not cause a major performance drop.
+
+The 10 km track must not require loading the entire track and all its objects into memory simultaneously if the current engine can support chunking, pooling, or controlled object activation.
+
+If track sections are generated or activated dynamically, ensure transitions are seamless and that collision and collectible data remain consistent.
+
+---
+
+# 15. Required implementation and testing workflow
+
+Follow this execution order.
+
+## Phase 1 — Inspect the existing project
+
+Before editing:
+
+1. Inspect the project directory and important files.
+2. Identify the game engine and rendering approach.
+3. Identify the existing camera systems.
+4. Inspect vehicle movement and steering logic.
+5. Inspect collision detection and object positioning.
+6. Inspect the track representation and race-distance calculation.
+7. Inspect AI behavior and opponent performance.
+8. Inspect the coin and boost systems.
+9. Inspect all game modes, especially One-Handed Mode and 1v1.
+10. Inspect the Android/Capacitor configuration and current build workflow.
+
+Create or update a concise implementation plan based on the real project.
+
+## Phase 2 — Implement visual and control improvements
+
+Implement:
+
+- New clean in-race HUD.
+- Better camera-selector placement.
+- Better sound-control placement.
+- Lower speedometer placement.
+- Improved driver-camera geometry.
+- Functional rear-view mirror in driver mode only.
+- Larger touch controls.
+- Improved steering-wheel graphics.
+- Stable and responsive steering.
+- Clearer racing-car graphics.
+
+## Phase 3 — Implement track and competition improvements
+
+Implement:
+
+- 10,000-meter race distance.
+- Curved left/right road sections.
+- Better road and object projection.
+- Increased but fair obstacle distribution.
+- More meaningful coin placement.
+- Better AI driving.
+- Randomized starting grid positions.
+- More varied 1v1 opponent selection.
+- Fair competition based on actual vehicle performance.
+
+## Phase 4 — Verify economy and game modes
+
+Verify:
+
+- Coins are collected once.
+- Coin totals are persistent.
+- Results rewards are applied once.
+- Existing One-Handed Mode still works.
+- Existing Full Race and 1v1 modes remain functional.
+- Vehicle performance remains meaningful.
+- Speed boosts still work correctly.
+
+## Phase 5 — Implement offline multiplayer
+
+Implement the QR invitation flow, native connection integration, lobby, synchronized race state, and results handling.
+
+Test using two actual Android devices.
+
+Do not treat a successful QR scan as proof of a successful multiplayer connection.
+
+## Phase 6 — Final testing
+
+Test the following scenarios:
+
+1. Full Race with a 200 km/h vehicle.
+2. Full Race with a 500 km/h vehicle.
+3. Different randomized starting positions.
+4. 1v1 with a slower opponent.
+5. 1v1 with a faster opponent.
+6. Left and right turns throughout the 10 km track.
+7. Obstacles on both sides and in the center.
+8. Coin collection from different road positions.
+9. Speed-boost collection.
+10. Driver-perspective steering.
+11. Driver-perspective rear-view mirror.
+12. Switching between camera perspectives.
+13. One-Handed Mode with enlarged controls.
+14. Small-screen and larger-screen layouts.
+15. Race completion and coin reward persistence.
+16. Two-device QR multiplayer connection.
+17. Two-device synchronized race start and completion.
+18. Connection loss and invalid QR-code handling.
+
+If a real device test cannot be performed, clearly distinguish automated/code-level verification from real-device verification.
+
+---
+
+# 16. Final acceptance criteria
+
+The update is not complete until the following conditions are satisfied:
+
+- The racing screen is visibly less crowded.
+- The player can clearly see cars, obstacles, coins, and boosts.
+- The top of the screen is reserved primarily for race progress.
+- Camera and sound controls are positioned away from the top.
+- The speedometer is in the lower area.
+- The driver camera has accurate object positioning and a functional rear-view mirror.
+- Steering is stable, responsive, and never unexpectedly reverses direction.
+- Driving controls are noticeably larger and easier to use.
+- Steering-wheel and vehicle graphics are clearer and less excessively pixelated.
+- The race distance is approximately 10 km.
+- The road contains real left and right turns.
+- Obstacles are distributed across the road fairly.
+- Faster opponents can genuinely beat the player.
+- Slower vehicles still have legitimate competitive opportunities.
+- Starting positions vary between full races.
+- 1v1 opponents vary between races.
+- Coin collection and persistent balances work correctly.
+- Existing One-Handed Mode remains intact apart from the requested control-size improvements.
+- QR-based offline multiplayer is actually implemented and verified on two Android devices, or its exact technical blocker is documented without pretending it works.
+
+## 17. Final report
+
+After implementation, provide a concise but detailed report containing:
+
+1. What was changed.
+2. Which files were modified.
+3. Which new files were added.
+4. Which dependencies or native plugins were introduced and why.
+5. Which existing systems were preserved.
+6. Which tests were completed and their results.
+7. Any remaining bugs or limitations.
+8. Whether offline multiplayer was successfully verified on two real devices.
+9. Whether the Android build succeeded.
+10. The exact APK output location if a new APK was successfully generated.
+
+Do not report a feature as completed merely because its interface exists.
+
+Do not claim a successful APK build without checking the actual build result.
+
+**Final instruction:** Prioritize correctness, gameplay visibility, stable controls, fair competition, and real functionality over adding visual effects or unnecessary complexity. Inspect first, implement carefully, test each system, and preserve the existing game.

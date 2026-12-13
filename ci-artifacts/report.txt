@@ -1,0 +1,50 @@
+apk: ./android/app/build/outputs/apk/debug/car.apk
+TotalTime: 10674
+WaitTime: 10788
+Complete
+focus:   mCurrentFocus=Window{ef7db77 u0 com.champions.carrace/com.champions.carrace.MainActivity}
+ui: 
+shot 00-menu retry 1
+shot 00-menu retry 2
+shot 00-menu retry 3
+shot 00-menu FAILED
+tap 1560,802 (play)
+shot 01-mode-picker retry 1
+shot 01-mode-picker retry 2
+shot 01-mode-picker retry 3
+shot 01-mode-picker FAILED
+tap 960,1030 (choose car)
+shot 02-car retry 1
+shot 02-car retry 2
+shot 02-car retry 3
+shot 02-car FAILED
+tap 1830,60 (start)
+shot 03-biome retry 1
+shot 03-biome retry 2
+shot 03-biome retry 3
+shot 03-biome FAILED
+tap 1440,495 (forest)
+ui-race: 
+shot 04-race-normal retry 1
+shot 04-race-normal retry 2
+shot 04-race-normal retry 3
+shot 04-race-normal FAILED
+tap 1560,502 (time mode)
+tap 1560,802 (play)
+tap 960,1030 (choose car)
+tap 1830,60 (start)
+tap 1440,495 (forest)
+shot 05-race-time retry 1
+shot 05-race-time retry 2
+shot 05-race-time retry 3
+shot 05-race-time FAILED
+tap 1560,757 (coin mode)
+tap 1560,802 (play)
+tap 960,1030 (choose car)
+tap 1830,60 (start)
+tap 960,495 (volcano)
+shot 06-race-coins retry 1
+shot 06-race-coins retry 2
+shot 06-race-coins retry 3
+shot 06-race-coins FAILED
+console log:

@@ -1,0 +1,103 @@
+name: Build Windows PC Edition
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref/SHA to build (empty = this branch)'
+        required: false
+        default: ''
+      tag:
+        description: 'Release tag to publish to (empty = v<package version>)'
+        required: false
+        default: ''
+      asset:
+        description: 'Asset file name override (APK only)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows x64 Installer & Portable EXE
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Python (for icon verification/generation)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Node dependencies
+        run: |
+          Remove-Item package-lock.json -ErrorAction SilentlyContinue
+          npm install --legacy-peer-deps
+
+      - name: Ensure Windows Icons Exist
+        run: |
+          python scripts/generate-icon.py
+
+      - name: TypeScript & Multiplatform Regression Tests
+        run: |
+          npx tsc --noEmit
+          npm run test:multiplatform
+
+      - name: Build Windows Installer & Portable Executable
+        run: |
+          npm run build:windows -- --publish never
+
+      - name: Verify Windows Build Outputs
+        shell: pwsh
+        run: |
+          $setup = "dist/windows/HeroesRace-Windows-Setup.exe"
+          $portable = "dist/windows/HeroesRace-Windows-Portable.exe"
+          if (-not (Test-Path $setup)) { throw "Missing $setup" }
+          if (-not (Test-Path $portable)) { throw "Missing $portable" }
+          if ((Get-Item $setup).Length -lt 1048576) { throw "$setup is unexpectedly small" }
+          if ((Get-Item $portable).Length -lt 1048576) { throw "$portable is unexpectedly small" }
+          Get-ChildItem dist/windows/*.exe | Format-Table Name, Length
+
+      - name: Upload Windows Release Executables
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroes-race-windows-pc
+          path: |
+            dist/windows/HeroesRace-Windows-Setup.exe
+            dist/windows/HeroesRace-Windows-Portable.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach to private GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="v$VER"
+            cp dist/windows/HeroesRace-Windows-Setup.exe "dist/windows/HeroesRace-v$VER-Windows-Setup.exe"
+            cp dist/windows/HeroesRace-Windows-Portable.exe "dist/windows/HeroesRace-v$VER-Windows-Portable.exe"
+            FILES="dist/windows/HeroesRace-v$VER-Windows-Setup.exe dist/windows/HeroesRace-v$VER-Windows-Portable.exe"
+          else
+            FILES="dist/windows/HeroesRace-Windows-Setup.exe dist/windows/HeroesRace-Windows-Portable.exe"
+          fi
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Heroes Race $TAG" --notes "Private build ($TAG)" --target "${{ github.sha }}" || true
+          gh release upload "$TAG" $FILES --clobber

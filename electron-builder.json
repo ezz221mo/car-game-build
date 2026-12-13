@@ -1,0 +1,45 @@
+{
+  "appId": "com.champions.heroesrace.pc",
+  "productName": "Heroes Race",
+  "copyright": "Copyright © 2026 Heroes Race",
+  "directories": {
+    "output": "dist/windows",
+    "buildResources": "build"
+  },
+  "npmRebuild": false,
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "build/icon.*",
+    "package.json",
+    "!node_modules/**/*",
+    "!dist/windows/**/*",
+    "!dist/web/**/*",
+    "!dist/assets/aistudio/**/*"
+  ],
+  "asar": true,
+  "win": {
+    "icon": "build/icon.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "artifactName": "HeroesRace-Windows-Setup.exe",
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Heroes Race"
+  },
+  "portable": {
+    "artifactName": "HeroesRace-Windows-Portable.exe"
+  }
+}

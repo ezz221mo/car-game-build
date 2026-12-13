@@ -1,0 +1,890 @@
+# HEROES RACE — DRIVER PERSPECTIVE REFINEMENT, STEERING WHEEL STANDARDIZATION, GRAPHICS ENHANCEMENT, HUD REPOSITIONING & COLLISION RESTORATION
+
+## ROLE
+
+Act as a senior multidisciplinary development team consisting of:
+
+- Senior Game Developer specializing in racing games, vehicle physics, camera systems, and gameplay mechanics.
+- Senior Web/Game Developer specializing in rendering, frontend architecture, mobile performance, and interactive game systems.
+- Senior UI/UX Designer specializing in professional racing-game interfaces, mobile HUD design, and responsive landscape layouts.
+- Senior Graphics and Rendering Engineer specializing in vehicle models, environments, materials, lighting, and visual optimization for Android devices.
+
+You are working on the existing Heroes Race project.
+
+Your task is to refine the driving experience, improve visual quality, standardize steering-wheel controls, correct obstacle collision behavior, and fix the Protection Shield activation issue.
+
+**This is a focused enhancement and correction task. It is NOT a game rebuild, camera redesign, or gameplay-system replacement.**
+
+Preserve the entire existing game and all previously implemented features unless explicitly instructed otherwise.
+
+---
+
+# PHASE 1 — PROJECT INSPECTION & BASELINE ANALYSIS
+
+Before modifying anything, thoroughly inspect the existing project.
+
+Identify:
+
+1. The actual game engine and rendering architecture.
+2. Existing camera implementations and camera configuration.
+3. All available gameplay modes.
+4. Existing steering input implementations.
+5. Current steering-wheel component and input handling.
+6. Existing vehicle movement and physics.
+7. Existing vehicle models, textures, materials, and animations.
+8. Road, roadside, terrain, and environmental assets.
+9. Existing obstacle definitions and collision handlers.
+10. The Protection Shield collection and activation logic.
+11. The Electric Shield implementation.
+12. Existing HUD layout and race progress indicator.
+13. Existing responsive landscape layouts.
+14. Existing multiplayer synchronization.
+15. Existing Android performance optimizations.
+
+Review relevant Git history and inspect the previous implementations.
+
+Identify the precise cause of the Protection Shield activation problem rather than applying a superficial UI fix.
+
+Preserve all current changes and uncommitted work.
+
+Do not perform destructive Git operations.
+
+Create an implementation plan before modifying the project.
+
+---
+
+# PHASE 2 — STANDARDIZE STEERING-WHEEL CONTROLS ACROSS ALL GAME MODES
+
+This is a mandatory gameplay change.
+
+## 2.1 One Steering System for Every Mode
+
+Make the steering wheel the exclusive directional steering control across ALL existing gameplay modes.
+
+The player must control the vehicle's direction using the steering wheel only.
+
+Requirements:
+
+- Use the existing steering-wheel control.
+- Preserve its established functionality and improve it where necessary.
+- Remove or disable alternative directional steering buttons and duplicate steering controls.
+- Apply the same steering interaction across every existing racing mode.
+- Ensure the steering wheel works consistently in single-player and multiplayer.
+- Preserve acceleration and braking controls.
+- Preserve the weapon firing button.
+- Preserve turbo controls.
+- Preserve the Protection Shield and Electric Shield activation buttons.
+- Preserve One-Handed Mode, adapting its layout to the unified steering-wheel system.
+
+Do not remove unrelated gameplay buttons.
+
+## 2.2 Steering Wheel Responsiveness
+
+Improve the existing steering wheel:
+
+- Maintain its current design identity.
+- Ensure smooth and continuous rotation.
+- Support the previously requested full steering rotation range.
+- Improve touch tracking and responsiveness.
+- Avoid sudden jumps or input interruptions.
+- Ensure the steering wheel does not become stuck after touch release.
+- Support comfortable interaction on different mobile screen sizes.
+- Prevent accidental interaction with nearby gameplay controls.
+
+The vehicle must respond naturally to the steering input.
+
+## 2.3 Vehicle Handling
+
+Preserve the previously established steering and vehicle physics improvements.
+
+Do not introduce a new movement model unnecessarily.
+
+Ensure that the unified steering wheel produces consistent behavior across all gameplay modes and existing camera configurations.
+
+---
+
+# PHASE 3 — CAMERA PRESERVATION & DRIVER PERSPECTIVE VISUAL ENHANCEMENT
+
+This is one of the most important visual improvements.
+
+The objective is to make the forward driving view significantly clearer, more detailed, and more professional.
+
+## 3.1 Camera Preservation — STRICT REQUIREMENT
+
+Do not redesign the camera system.
+
+Do not add new camera modes.
+
+Do not remove existing camera modes.
+
+Do not replace the current camera implementations.
+
+Do not arbitrarily change the camera selection interface.
+
+Preserve every existing camera and its established functionality.
+
+The primary visual enhancement target is the existing Driver Perspective / first-person-style driving view.
+
+If the game has multiple camera perspectives, preserve all of them and ensure they continue functioning correctly.
+
+## 3.2 Improve Forward Visibility
+
+The player must be able to see the road and upcoming gameplay objects more clearly.
+
+Improve:
+
+- Forward visibility distance.
+- Road readability.
+- Obstacle visibility.
+- AI vehicle visibility.
+- Pickup visibility.
+- Roadside details.
+- Environmental depth.
+- Perspective and object scaling.
+- Visual separation between road elements and background scenery.
+
+Review the existing camera projection, field of view, clipping planes, draw distance, and rendering configuration.
+
+Tune them carefully based on the actual rendering architecture.
+
+The objective is to show more useful gameplay information ahead of the vehicle without making the world look distorted.
+
+## 3.3 Road & Track Graphics Enhancement
+
+Improve the quality and visual presentation of:
+
+- Asphalt roads.
+- Concrete roads.
+- Roadside barriers.
+- Road edges and curbs.
+- Snow and ice surfaces.
+- Grass and vegetation.
+- Desert terrain.
+- Forest environments.
+- Trees and environmental objects.
+- Road markings.
+- Track transitions.
+- Environmental lighting and shadows.
+
+Make surfaces visually distinguishable.
+
+For example:
+
+- Asphalt must have recognizable road texture and depth.
+- Concrete must have its own surface appearance.
+- Snow must look like snow rather than a flat white surface.
+- Ice should communicate its material characteristics.
+- Grass should have recognizable natural variation.
+- Desert terrain should look different from ordinary brown ground.
+
+Avoid flat, repetitive, or excessively simple environmental materials.
+
+## 3.4 Vehicle Graphics Enhancement
+
+Improve the rendering quality of all 12 existing vehicles.
+
+Focus on:
+
+- Body geometry and proportions.
+- Vehicle silhouettes.
+- Surface materials.
+- Paint quality.
+- Reflections where appropriate.
+- Wheels and tires.
+- Headlights and taillights.
+- Windows and glass.
+- Vehicle details.
+- Lighting and shading.
+- Visual distinction between vehicle models.
+
+All 12 vehicles must remain visually different.
+
+Do not replace the existing vehicles with identical models or simple color variations.
+
+Preserve their identities, unlock states, performance values, and existing vehicle progression.
+
+## 3.5 AI Vehicle Visibility
+
+Improve how AI opponents appear in the Driver Perspective view.
+
+The player should be able to recognize:
+
+- The vehicle directly ahead.
+- Vehicles in adjacent lanes.
+- Vehicles approaching obstacles.
+- Vehicles at different distances.
+
+Improve:
+
+- Model visibility.
+- Distance-based scaling.
+- Lighting and contrast.
+- Vehicle separation.
+- Readability against different environments.
+
+Do not make distant vehicles appear disproportionately large.
+
+Do not allow the HUD or visual effects to obscure the road and opponents.
+
+## 3.6 Obstacle Visibility
+
+Improve the appearance and visibility of all existing obstacle types.
+
+Each obstacle must have a recognizable silhouette.
+
+Avoid visual confusion between:
+
+- Cacti and fuel pickups.
+- Trees and collectible items.
+- Environmental barriers and road markings.
+- Destructible obstacles and ordinary scenery.
+- Weapons-related objects and environmental hazards.
+
+Give each object a distinct visual identity.
+
+Improve contrast and visibility without making the environment visually cluttered.
+
+## 3.7 Graphics Quality vs. Performance
+
+Do not simply increase every graphics setting to maximum.
+
+Use a balanced rendering strategy.
+
+Where supported by the existing technology:
+
+- Improve material quality.
+- Reuse optimized textures.
+- Use appropriate texture resolution.
+- Optimize shadows.
+- Use controlled reflections.
+- Apply sensible level-of-detail techniques.
+- Avoid unnecessary real-time lighting.
+- Optimize distant objects.
+- Reduce expensive background effects where they do not improve gameplay.
+
+The game must remain smooth on mid-range and lower-end Android devices.
+
+Prioritize gameplay visibility and rendering efficiency over unnecessary visual effects.
+
+---
+
+# PHASE 4 — MOVE THE RACE PROGRESS BAR TO THE BOTTOM
+
+The existing race progress indicator must be repositioned.
+
+## 4.1 New Position
+
+Move the main race progress bar from the top of the screen to the bottom of the screen.
+
+This is an explicit requirement.
+
+Do not leave the main progress bar at the top.
+
+## 4.2 Layout Requirements
+
+- Position the race progress bar in the lower portion of the gameplay HUD.
+- Use the available screen width intelligently.
+- Maintain clear visibility of race progress.
+- Display the player's position and relevant progress information where appropriate.
+- Ensure the bar does not overlap the steering wheel.
+- Ensure it does not overlap acceleration or braking controls.
+- Ensure it does not overlap weapon or shield buttons.
+- Keep it away from Android system gesture areas.
+- Respect landscape safe areas.
+- Adapt it to different phone and tablet aspect ratios.
+
+The progress bar should feel like a native part of a professional racing-game HUD.
+
+Do not simply move it downward without adjusting the surrounding layout.
+
+Reorganize the HUD only as much as necessary to achieve a clean result.
+
+## 4.3 Preserve Existing HUD Information
+
+Do not remove:
+
+- Speedometer.
+- Current race position.
+- Fuel information.
+- Turbo information.
+- Ammunition count.
+- Weapon controls.
+- Protection Shield button.
+- Electric Shield button.
+- Steering controls.
+- Camera-related existing controls.
+- Other established gameplay indicators.
+
+The objective is better organization, not information removal.
+
+---
+
+# PHASE 5 — FIX THE PROTECTION SHIELD ACTIVATION BUG
+
+This is a specific functional correction.
+
+The Protection Shield currently has an activation problem.
+
+The Electric Shield appears to work correctly, but the normal Protection Shield does not consistently provide its intended activation button.
+
+Investigate and fix the Protection Shield independently.
+
+## 5.1 Correct Collection Behavior
+
+When the player collects a Protection Shield pickup:
+
+1. The pickup must be collected successfully.
+2. Store one available Protection Shield charge.
+3. Update the player ability state.
+4. Make the Protection Shield activation button visible and usable.
+5. Do not automatically activate the shield.
+
+The shield must remain stored until the player chooses to activate it.
+
+## 5.2 Activation Button
+
+Display a dedicated Protection Shield button after successful collection.
+
+Requirements:
+
+- The button must be visually recognizable.
+- It must have a clear available state.
+- It must respond to touch.
+- It must activate the actual Protection Shield gameplay logic.
+- It must not merely play a visual animation.
+- It must not disappear before activation.
+- It must not be blocked by another HUD component.
+
+When the player presses the button:
+
+1. Validate that a shield charge exists.
+2. Consume the stored charge.
+3. Activate the Protection Shield.
+4. Apply the existing protection behavior.
+5. Start the configured duration.
+6. Update the HUD.
+7. Display the active shield effect.
+
+## 5.3 Activation and Expiration
+
+After activation:
+
+- Show the protective visual effect.
+- Protect against applicable weapon attacks.
+- Preserve the previously designed defensive behavior.
+- Display the active state.
+- Expire after the configured duration.
+- Remove the active visual effect.
+- Update the button state.
+
+If no shield charge remains, the button must not remain usable.
+
+## 5.4 Important State Management
+
+Use a consistent ability state model.
+
+For example:
+
+- Not collected.
+- Available.
+- Active.
+- Expired.
+
+Prevent:
+
+- Duplicate shield activation.
+- Activation without a collected charge.
+- Accidental automatic activation.
+- Repeated charge consumption.
+- Visual button state becoming disconnected from actual gameplay state.
+
+## 5.5 Multiplayer
+
+Ensure that the Protection Shield works correctly in multiplayer.
+
+Synchronize collection and activation states as required by the existing networking architecture.
+
+The player who collected the shield must own the corresponding stored charge.
+
+Do not allow inconsistent activation states between connected devices.
+
+---
+
+# PHASE 6 — PRESERVE THE ELECTRIC SHIELD
+
+The Electric Shield is currently functioning correctly.
+
+Do not unnecessarily redesign or replace it.
+
+Preserve its existing behavior:
+
+- Separate collectible.
+- Separate activation button.
+- Manual activation.
+- Approximately 5-second active duration.
+- Defensive protection.
+- Offensive electrical effect against nearby vehicles.
+- Protection against applicable attacks and obstacles.
+- Existing visual identity.
+
+Verify that it continues working after the HUD and control changes.
+
+The Protection Shield and Electric Shield must remain two independent abilities.
+
+Their buttons must not share state or accidentally activate one another.
+
+---
+
+# PHASE 7 — OBSTACLE DISTRIBUTION ACROSS THE MAIN TRACK AND THREE ROUTE TYPES
+
+This phase is extremely important.
+
+Correct the obstacle distribution so that each racing route has its intended gameplay identity.
+
+There are three existing route types:
+
+1. Shortcut / High-Risk Route.
+2. Long / High-Reward Route.
+3. Medium / Balanced Route.
+
+Preserve the existing branching system and route selection behavior.
+
+Do not change the hidden route identity system.
+
+Do not introduce route labels before the player commits to a route.
+
+## 7.1 Main Track — Standard Static Obstacles
+
+The ordinary main racing track must continue to contain static environmental obstacles throughout its length.
+
+Examples:
+
+- Cacti.
+- Trees where appropriate.
+- Rocks.
+- Static barriers.
+- Other existing stationary hazards.
+
+These standard obstacles must remain distributed across the normal racing course.
+
+They must not all be moved into the branching routes.
+
+Their placement must remain readable and avoid unfair unavoidable collisions.
+
+## 7.2 Shortcut Route — Moving Obstacles
+
+The shortcut route must primarily feature the previously designed moving hazards.
+
+Examples:
+
+- Side-to-side moving barriers.
+- Moving mechanical blockers.
+- Timed laser hazards.
+- Retractable ground spikes.
+- Other appropriate moving obstacles.
+
+The shortcut route should emphasize movement, timing, and reaction.
+
+Do not fill the shortcut with the same ordinary static obstacle distribution used on the main track.
+
+Its difficulty should come primarily from moving and timed hazards.
+
+Preserve its high-risk identity.
+
+## 7.3 Medium Route — Static and Moving Obstacles
+
+The medium route must contain a balanced mixture of:
+
+- Static obstacles.
+- Moving obstacles.
+- Timed hazards.
+- Moderate collectible opportunities.
+
+It should offer a mixture of obstacle types without becoming as difficult as the shortcut.
+
+Its identity remains balanced difficulty and balanced rewards.
+
+## 7.4 Long Route — Reward-Focused
+
+Preserve the long route as the longer, relatively safer route with higher collectible opportunities.
+
+Its primary focus must remain:
+
+- Coins.
+- Fuel.
+- Turbo.
+- Ammunition.
+- Other existing collectible opportunities.
+
+It may contain a limited number of ordinary environmental obstacles, but it must not become another shortcut-style hazard course.
+
+Maintain its high-reward identity.
+
+## 7.5 Distribution Rules
+
+Implement route-specific obstacle configuration.
+
+Do not apply one identical obstacle-generation rule to all routes.
+
+The system must understand which route type is being generated and apply the correct obstacle profile.
+
+Keep the rules configurable.
+
+Ensure obstacle placement is synchronized correctly in multiplayer.
+
+---
+
+# PHASE 8 — RESTORE THE ORIGINAL STANDARD COLLISION RESPONSE FOR STATIC OBSTACLES
+
+The current standard obstacle collision behavior is not what is required.
+
+The vehicle currently tends to lose speed or slow down excessively when hitting ordinary obstacles.
+
+Restore the previous intended collision response for ordinary static environmental obstacles.
+
+## 8.1 Required Collision Behavior
+
+When the vehicle collides with an ordinary static obstacle:
+
+- Trigger the collision response.
+- Move the vehicle backward by a controlled, short distance.
+- Restore it to a valid position on the road.
+- Apply a brief recovery response.
+- Allow the player to continue racing.
+
+The vehicle should not simply lose a small amount of speed and continue as though nothing happened.
+
+The collision must have a noticeable positional consequence.
+
+However, do not use an excessive backward displacement.
+
+## 8.2 Collision Recovery
+
+Implement a controlled recovery mechanism.
+
+Requirements:
+
+1. Record a suitable recent safe position or use an appropriate collision recovery offset.
+2. Detect the collision.
+3. Apply the backward recovery movement.
+4. Prevent the vehicle from becoming stuck inside the obstacle.
+5. Restore normal driving control smoothly.
+6. Ensure the camera remains synchronized with the vehicle.
+7. Preserve race progress and checkpoint state.
+
+The recovery distance must be configurable and tuned through testing.
+
+Do not teleport the player to the beginning of the race.
+
+Do not confuse this standard obstacle response with the special shortcut failure penalty.
+
+## 8.3 Collision Type Separation
+
+Maintain separate collision rules for:
+
+- Ordinary static environmental obstacles.
+- Moving obstacles.
+- Laser hazards.
+- Retractable spikes.
+- Vehicle-to-vehicle collisions.
+- Roadside contact.
+- Special shortcut hazards.
+
+Do not apply one generic collision response to every type.
+
+Preserve the existing vehicle-to-vehicle collision improvements.
+
+Preserve the existing mild roadside scraping behavior.
+
+Do not reintroduce the old excessive collision slowdown problem.
+
+## 8.4 Shield Interaction
+
+While the Protection Shield or Electric Shield is active, apply their established protection rules.
+
+Do not accidentally trigger ordinary collision recovery when an active shield is explicitly supposed to protect the vehicle from that interaction.
+
+However, preserve hard track boundaries and prevent vehicles from leaving the playable road.
+
+---
+
+# PHASE 9 — PRESERVE ALL PREVIOUSLY IMPLEMENTED GAMEPLAY SYSTEMS
+
+The following features must remain functional.
+
+Do not remove or simplify them.
+
+### Vehicle System
+
+- All 12 vehicles.
+- Vehicle-specific visual identities.
+- Vehicle performance progression.
+- Vehicle selection.
+- Unlocking and purchasing.
+- Vehicle-specific weapons.
+
+### Combat System
+
+- Machine guns.
+- Blue lasers.
+- Red lasers.
+- Plasma weapons.
+- Energy weapons.
+- Railguns.
+- Guided missiles.
+- Heavy rockets.
+- Ammunition pickups.
+- AI weapon usage.
+- Weapon damage.
+- Obstacle destruction.
+
+### Defensive Abilities
+
+- Standard Protection Shield.
+- Electric Shield.
+- Separate activation buttons.
+- Manual activation.
+- Existing durations and effects.
+
+### Racing Systems
+
+- 50 km race distance.
+- Three branching route types.
+- Random route-type assignment.
+- Hidden route identity before commitment.
+- Route-entry notifications.
+- Shortcut failure checkpoint recovery.
+- AI route selection.
+- Existing race progression and finish conditions.
+
+### Environmental Systems
+
+- Desert.
+- Forest.
+- Snow.
+- Existing road surfaces.
+- Static obstacles.
+- Moving obstacles.
+- Side-mounted lasers.
+- Retractable spikes.
+- Existing collectible distribution.
+
+### Collectibles
+
+- Coins.
+- Fuel.
+- Turbo.
+- Ammo.
+- Protection Shield.
+- Electric Shield.
+
+### Other Systems
+
+- Multiplayer.
+- One-Handed Mode.
+- Existing engine audio.
+- Existing vehicle collision improvements.
+- Existing responsive landscape layouts.
+- Android and Capacitor compatibility.
+
+Do not alter unrelated gameplay logic.
+
+---
+
+# PHASE 10 — UI/UX AND RESPONSIVE LANDSCAPE VALIDATION
+
+All new and modified HUD elements must work across supported mobile screen sizes.
+
+Test:
+
+- Compact landscape phones.
+- Standard landscape phones.
+- Large landscape phones.
+- Landscape tablets.
+- Different aspect ratios.
+
+Requirements:
+
+- No overlapping controls.
+- No clipped buttons.
+- No inaccessible shield activation buttons.
+- No progress bar outside the visible area.
+- No controls hidden behind system gesture areas.
+- No unnecessary scaling distortions.
+- No excessive screen clutter.
+- No obstruction of the driver's forward view.
+
+Use safe-area-aware positioning and responsive layout constraints.
+
+Keep touch targets comfortable and accessible.
+
+Maintain a clear visual hierarchy.
+
+Do not use fixed pixel positioning that only works on one phone model.
+
+---
+
+# PHASE 11 — PERFORMANCE & GRAPHICS VALIDATION
+
+The graphics upgrade must not compromise gameplay performance.
+
+Test:
+
+- Driver Perspective rendering.
+- All existing camera modes.
+- All three branching route types.
+- Dense obstacle sections.
+- Multiple AI vehicles ahead.
+- Weapon projectiles and effects.
+- Shield effects.
+- Snow, forest, and desert environments.
+- Full 50 km race progression.
+
+Use profiling where possible.
+
+Review:
+
+- Frame rate.
+- Memory usage.
+- Rendering cost.
+- Texture usage.
+- Shadow performance.
+- Collision processing.
+- Loading and unloading behavior.
+
+Use object reuse and appropriate level-of-detail techniques where supported.
+
+Do not add expensive visual effects without measuring their impact.
+
+The player must be able to identify upcoming obstacles and vehicles even when graphics quality is reduced for lower-end devices.
+
+---
+
+# PHASE 12 — REQUIRED TESTING & ACCEPTANCE CRITERIA
+
+Do not consider the task complete until the following requirements have been verified.
+
+## A. Steering
+
+- Steering wheel is the only directional steering control in all gameplay modes.
+- No duplicate steering arrows or directional buttons remain active.
+- Acceleration and braking still work.
+- Weapon and shield buttons still work.
+- One-Handed Mode still works.
+- Steering remains responsive.
+
+## B. Cameras
+
+- Every existing camera mode remains available.
+- No camera mode has been removed.
+- No camera mode has been unintentionally replaced.
+- Driver Perspective has improved forward visibility.
+- AI vehicles and obstacles are easier to recognize.
+- Road and environmental details are visibly improved.
+
+## C. HUD
+
+- Race progress bar is at the bottom.
+- No main progress bar remains at the top.
+- Other essential gameplay information remains available.
+- Controls do not overlap.
+- Layout works across landscape devices.
+
+## D. Protection Shield
+
+- Collecting the pickup stores one charge.
+- The button becomes available.
+- The shield does not activate automatically.
+- Pressing the button activates the shield.
+- The charge is consumed correctly.
+- Protection works correctly.
+- The ability expires correctly.
+- The button state updates correctly.
+
+## E. Electric Shield
+
+- Existing behavior is preserved.
+- Activation remains manual.
+- Its duration remains approximately 5 seconds.
+- Offensive and defensive behavior still works.
+
+## F. Obstacles
+
+- Ordinary static obstacles remain distributed across the main track.
+- Shortcut uses moving hazards as its primary challenge.
+- Medium route uses static and moving hazards.
+- Long route remains reward-focused and relatively safer.
+- Route-specific obstacle rules work correctly.
+
+## G. Collision
+
+- Static obstacle collisions trigger a short backward recovery.
+- The vehicle does not merely slow down.
+- The vehicle does not become stuck.
+- Moving hazards retain their intended collision behavior.
+- Shortcut failure still returns the player to the shortcut entrance.
+- Vehicle-to-vehicle collision behavior remains intact.
+- Roadside scraping remains reasonable.
+
+## H. Performance
+
+- No major performance regression.
+- No obvious memory leaks.
+- No excessive loading delays.
+- No broken rendering during long races.
+- No severe stuttering during combat or hazard-heavy sections.
+
+---
+
+# STRICT SCOPE RULES
+
+1. Do not rebuild the game from scratch.
+2. Do not redesign the camera system.
+3. Do not add or remove camera modes.
+4. Do not remove existing gameplay modes.
+5. Do not remove any of the 12 vehicles.
+6. Do not remove the weapon system.
+7. Do not remove the Electric Shield.
+8. Do not remove the Protection Shield.
+9. Do not remove One-Handed Mode.
+10. Do not reduce the race distance from 50 km.
+11. Do not remove the three branching routes.
+12. Do not remove the existing AI systems.
+13. Do not remove multiplayer functionality.
+14. Do not change existing rewards or progression unnecessarily.
+15. Do not redesign unrelated screens.
+16. Do not make unrelated CSS or UI changes.
+17. Do not sacrifice performance for graphics.
+18. Do not discard existing project changes.
+19. Do not introduce unnecessary dependencies.
+20. Do not claim successful testing without actually performing it.
+
+When a requested improvement requires modifying an existing component, make the smallest necessary change while preserving its other responsibilities.
+
+---
+
+# FINAL IMPLEMENTATION REPORT
+
+After completing the work, provide:
+
+1. The files and systems inspected.
+2. The steering controls standardized across gameplay modes.
+3. The camera modes preserved.
+4. The Driver Perspective graphics improvements.
+5. The vehicle and environment rendering improvements.
+6. The new bottom-positioned race progress bar.
+7. The exact Protection Shield bug and its fix.
+8. Confirmation that Electric Shield behavior remains intact.
+9. The new obstacle distribution rules.
+10. The restored static obstacle collision response.
+11. The multiplayer changes, if any.
+12. Performance measurements and tests actually performed.
+13. Remaining limitations or unverified functionality.
+
+Clearly distinguish between completed, partially completed, and untested work.
+
+**FINAL OBJECTIVE:**
+
+Deliver a more immersive and visually polished Heroes Race experience with exclusive steering-wheel directional control, improved forward visibility, professional vehicle and environment graphics, a cleaner bottom-positioned race HUD, reliable defensive ability activation, and correctly differentiated obstacle and collision behavior.
+
+Preserve the existing game, its cameras, its gameplay identity, and every previously implemented feature that is not explicitly changed by this task.

@@ -1,0 +1,1293 @@
+# HEROES RACE — COMPLETE GAME TRANSFORMATION & DEVELOPMENT MASTER PROMPT
+
+## Project-Wide Transformation, Landscape Experience, Premium Visual Redesign, Advanced Track Geometry, Vehicle Progression, Fair Racing, Offline Multiplayer, and Gameplay Systems
+
+You are working as a Senior Game Developer, Game Systems Architect, Gameplay Programmer, Mobile Game UI/UX Designer, AI Racing Engineer, and Android Integration Specialist.
+
+Your task is to perform a comprehensive transformation and improvement of the existing **Heroes Race** game.
+
+This is an existing project. You must inspect, understand, improve, and extend its current architecture rather than replacing it unnecessarily.
+
+The goal is to transform Heroes Race into a polished, modern, competitive, mobile-first arcade racing game with a consistent landscape experience, premium visual direction, meaningful vehicle progression, challenging track geometry, fair AI competition, and functional offline multiplayer.
+
+**IMPORTANT: This prompt replaces the previous separate transformation prompts. Treat all requirements in this document as one unified project specification.**
+
+---
+
+# PHASE 1 — PROJECT AUDIT AND TECHNICAL DISCOVERY
+
+Before modifying anything, thoroughly inspect the existing project.
+
+Identify:
+
+- Current application architecture.
+- Frontend framework and rendering technology.
+- Game engine or rendering implementation.
+- Existing Android and Capacitor configuration.
+- Current screen structure and navigation.
+- Vehicle data models and physics.
+- Steering and touch-input implementation.
+- Camera systems and rendering perspectives.
+- Track generation and geometry.
+- Obstacle placement and collision detection.
+- Fuel and turbo pickup systems.
+- AI opponent logic.
+- Race ranking and completion calculations.
+- Coin collection and persistence.
+- Vehicle selection and progression.
+- Existing multiplayer implementation.
+- QR generation and scanning implementation.
+- Audio controls and settings.
+- Build configuration and GitHub Actions workflows.
+
+Inspect the actual source files and trace the relevant systems before making changes.
+
+Create or update a project implementation plan if necessary.
+
+### Mandatory Development Rules
+
+1. Do not rebuild the entire project from scratch.
+2. Preserve the existing project architecture whenever practical.
+3. Do not remove existing functionality without a clear technical reason.
+4. Do not modify unrelated files or styles.
+5. Do not replace working systems with incomplete mock implementations.
+6. Avoid unnecessary dependencies and performance-heavy libraries.
+7. Reuse existing components and systems when appropriate.
+8. Maintain clean, modular, maintainable code.
+9. Test every major change before moving to the next phase.
+10. Never report a feature as completed unless it has actually been implemented and verified.
+
+If an existing feature conflicts with this specification, analyze the conflict and choose the safest implementation that satisfies the intended gameplay behavior.
+
+---
+
+# PHASE 2 — TRANSFORM THE ENTIRE GAME INTO LANDSCAPE ORIENTATION
+
+## 2.1 Mandatory Landscape Experience
+
+Transform the entire Heroes Race application into a landscape-only gaming experience.
+
+**Every screen in the game must be designed and displayed horizontally.**
+
+This requirement applies to the complete application, not just the actual racing gameplay.
+
+It includes:
+
+- Splash screen.
+- Main menu.
+- Home screen.
+- Game mode selection.
+- Vehicle selection.
+- Environment selection.
+- Settings.
+- Profile and progression screens.
+- Vehicle information screens.
+- Race preparation screens.
+- Multiplayer menu.
+- QR room creation.
+- QR scanning.
+- Multiplayer lobby.
+- Racing gameplay.
+- Pause menu.
+- Race results.
+- Reward screens.
+- Any additional screens or dialogs.
+
+Do not leave any screen in portrait orientation.
+
+## 2.2 Proper Landscape Redesign
+
+Do not simply rotate the application or apply CSS rotation to existing portrait layouts.
+
+Redesign the interface structure specifically for horizontal mobile screens.
+
+Requirements:
+
+- Use landscape-oriented layouts.
+- Reorganize content according to available horizontal space.
+- Use responsive dimensions and flexible containers.
+- Maintain appropriate spacing and visual hierarchy.
+- Respect Android safe areas and display cutouts.
+- Ensure buttons and interactive elements remain accessible.
+- Avoid horizontal overflow and clipped content.
+- Maintain readable text and appropriate component sizes.
+- Support different mobile landscape aspect ratios.
+- Test both narrow and wide landscape screens.
+
+The game should feel like it was originally designed for landscape mobile gaming.
+
+## 2.3 Native Android Orientation Configuration
+
+Inspect the existing Capacitor Android project and configure the native Android activity appropriately.
+
+Use the correct orientation configuration and verify actual device behavior.
+
+Do not assume that a manifest configuration alone guarantees identical behavior on every Android version or device.
+
+Check Android orientation behavior, including relevant large-screen and newer Android restrictions.
+
+The application must launch and navigate consistently in landscape orientation.
+
+Do not introduce an accidental portrait transition when opening the camera, QR scanner, dialogs, or other native components.
+
+---
+
+# PHASE 3 — COMPLETE VISUAL ART DIRECTION TRANSFORMATION
+
+## 3.1 Remove Pixel Art Completely
+
+Remove the Pixel Art visual style from the entire game.
+
+There must be no Pixel Art in any part of the application.
+
+This includes:
+
+- Vehicles.
+- Wheels.
+- Steering wheels.
+- Racing buttons.
+- Track surfaces.
+- Road barriers.
+- Obstacles.
+- Fuel pickups.
+- Turbo pickups.
+- Coins.
+- Backgrounds.
+- Trees and environmental objects.
+- Buildings.
+- UI cards.
+- Menus.
+- Icons.
+- HUD.
+- Animations.
+- Results screens.
+- Loading screens.
+- All visual assets.
+
+Do not simply enlarge or upscale the old Pixel Art assets.
+
+Replace or redesign them using a consistent modern visual direction.
+
+## 3.2 New Visual Direction
+
+Use the following target art direction:
+
+**Premium Stylized 3D / Semi-Realistic Arcade Racing / 2.5D Where Appropriate.**
+
+The game should look modern, attractive, energetic, and professionally designed for players approximately 14–30 years old.
+
+The desired visual qualities include:
+
+- Detailed racing vehicles.
+- Modern automotive proportions.
+- Clean body geometry.
+- Premium materials and finishes.
+- Realistic-looking lighting and shadows.
+- Controlled reflections.
+- Attractive environmental design.
+- Rich but balanced colors.
+- Clear road and obstacle visibility.
+- Modern racing-inspired interface design.
+- Smooth animations and transitions.
+- Strong depth and perspective.
+
+Avoid:
+
+- Pixel Art.
+- Childish cartoon aesthetics.
+- Flat and outdated visual assets.
+- Excessively simplistic vehicle designs.
+- Unnecessarily heavy photorealistic rendering.
+
+Use Asphalt 9 as a general quality reference for mobile arcade racing presentation, but do not copy its assets, branding, UI, or proprietary designs.
+
+## 3.3 Technical Rendering Strategy
+
+Inspect the current rendering architecture before choosing the implementation.
+
+If the existing game uses a 2D rendering system, do not automatically replace the entire engine.
+
+Consider high-resolution 2D assets, perspective transformations, lighting, shading, depth effects, and parallax to achieve a convincing 2.5D appearance.
+
+Prioritize:
+
+- Visual consistency.
+- Smooth frame rates.
+- Efficient asset loading.
+- Memory management.
+- Compatibility with mid-range Android devices.
+
+All screens and game assets must follow the same visual identity.
+
+---
+
+# PHASE 4 — COMPLETE TRACK REDESIGN AND SHARP DIRECTIONAL TURNS
+
+This phase is especially important.
+
+The existing track design must be redesigned to support actual directional navigation rather than relying mainly on gradual automatic curves.
+
+## 4.1 Track Length
+
+Target a total race track length of approximately:
+
+**10,000 meters.**
+
+The track should provide enough distance for meaningful competition, overtaking, obstacle avoidance, boost usage, and vehicle handling.
+
+Preserve the actual race progression and distance calculations.
+
+## 4.2 Introduce Sharp Right and Left Turns
+
+The track must contain clear, intentional changes in direction.
+
+The required behavior is different from a normal gradual curve.
+
+Imagine the player driving straight forward along a road.
+
+Suddenly, the road reaches a sharp corner where the road continues in a completely different direction.
+
+For example:
+
+1. The player is driving straight forward.
+2. A road boundary or barrier approaches ahead.
+3. The road ends in the current forward direction.
+4. The track continues sharply to the right.
+5. The player must steer right to follow the new direction.
+6. If the player continues straight, they should fail to follow the track and collide with the barrier or leave the drivable area, according to the game's collision rules.
+
+The same behavior must exist for left turns.
+
+**The road must not automatically bend around the corner while the player continues holding the same direction.**
+
+The player must actively change the steering direction.
+
+## 4.3 Sharp Corner Geometry
+
+Create actual directional track geometry rather than simply placing visual road decorations that look like corners.
+
+Use clear track segments connected at distinct angles.
+
+Possible corner types include:
+
+- Sharp 90-degree right turns.
+- Sharp 90-degree left turns.
+- Other carefully designed high-angle directional changes.
+- Alternating right-left corner sequences.
+- Longer straight sections between difficult turns.
+- Combinations of sharp turns and obstacle sections.
+
+The exact corner angles can vary, but the player must clearly recognize that the road changes direction.
+
+Avoid making every corner identical.
+
+Introduce variation in corner spacing, direction, and difficulty.
+
+## 4.4 Road Boundaries and Visual Communication
+
+Every sharp turn must be visually understandable.
+
+Use:
+
+- Clearly visible road boundaries.
+- Appropriate road barriers.
+- Directional road markings.
+- Corner warning indicators where appropriate.
+- Consistent environmental perspective.
+- Clear distinction between drivable road and non-drivable areas.
+
+The player must be able to anticipate the required steering direction.
+
+Do not hide sharp corners behind unfair visual obstructions.
+
+## 4.5 Steering and Collision Integration
+
+The actual track geometry, camera perspective, vehicle movement, and collision system must agree.
+
+A vehicle must not visually appear to be on the road while its collision coordinates indicate otherwise.
+
+Requirements:
+
+- The vehicle must follow the actual track direction.
+- Steering input must influence directional movement.
+- Sharp turns must require meaningful player input.
+- Road boundaries must correspond to actual collision boundaries.
+- Collisions must happen at visually consistent positions.
+- Vehicle movement must not snap unnaturally between track directions.
+- Transitions between straight sections and sharp turns must be smooth enough to remain playable.
+
+The goal is to create genuine directional racing challenges, not automatic track animation.
+
+## 4.6 Track Distribution and Difficulty
+
+Distribute different road sections throughout the approximately 10 km track.
+
+Do not place sharp corners continuously without recovery space.
+
+Use a balanced combination of:
+
+- Straight sections.
+- Sharp right turns.
+- Sharp left turns.
+- Alternating corner sequences.
+- Obstacle zones.
+- Fuel pickup zones.
+- Turbo pickup zones.
+- Coin collection zones.
+
+Difficulty should increase gradually through the race.
+
+Do not make corners impossible to navigate, especially for the early vehicles.
+
+Vehicle handling differences must influence cornering performance without making any vehicle unable to complete the track.
+
+---
+
+# PHASE 5 — FUEL AND TURBO PICKUP BEHAVIOR
+
+Redesign and validate the collection behavior of fuel and turbo pickups.
+
+These two systems must have different collection rules.
+
+## 5.1 Fuel Pickup Behavior — Persistent Collection Objects
+
+Fuel pickups must remain visible and available after a vehicle collects them.
+
+The intended behavior is:
+
+1. A fuel pickup is placed on the track.
+2. The player drives over it and collects the fuel.
+3. The fuel pickup remains visible in the same location.
+4. Other vehicles can subsequently drive over the same pickup.
+5. Each vehicle can collect the same fuel pickup according to the intended collection rules.
+
+Fuel pickups must not disappear globally after the first vehicle collects them.
+
+The collection state must be handled independently for each player or vehicle.
+
+For example, in a race with 12 competitors:
+
+- The player collects a fuel pickup.
+- That fuel pickup remains available to the other 11 competitors.
+- An AI vehicle can collect the same pickup later.
+- Another AI vehicle can also collect it.
+
+Do not allow the same vehicle to repeatedly collect the same pickup simply by driving back and forth over it.
+
+Use a per-player or per-vehicle collection tracking system.
+
+If the game has a fuel meter or fuel-related mechanic, apply the collected fuel to the correct vehicle without duplicating the reward.
+
+## 5.2 Turbo Pickup Behavior — One-Time Collection Per Object
+
+Turbo pickups must behave differently.
+
+When a vehicle collects a turbo pickup:
+
+1. The vehicle detects the collision with that specific turbo object.
+2. The turbo is collected.
+3. The turbo object immediately disappears from the track.
+4. The same turbo object must no longer be collectible by any other vehicle.
+5. Other turbo pickups located elsewhere on the track remain visible and available.
+
+For example:
+
+- There are six turbo pickups distributed across the track.
+- The player collects the second turbo pickup.
+- The second pickup disappears.
+- The other five pickups remain visible.
+- If another vehicle reaches the second pickup later, it must not receive the same turbo.
+
+Each turbo object must have its own unique collection state.
+
+Do not accidentally hide all turbo pickups when one is collected.
+
+Do not confuse collecting a turbo pickup with deactivating the entire turbo system.
+
+The player's turbo ability must continue to function normally after collection.
+
+## 5.3 Pickup State Architecture
+
+Implement separate, explicit collection rules:
+
+**Fuel:**
+- Persistent world object.
+- Independently collectible by multiple racers.
+- One collection per racer per pickup instance.
+
+**Turbo:**
+- Shared world object.
+- Disappears immediately after the first successful collection.
+- Collectible by only one racer.
+
+Ensure the visual state, collision state, and collection state remain synchronized.
+
+Avoid race-condition bugs when multiple vehicles approach the same turbo pickup at nearly the same time.
+
+In multiplayer, synchronize the shared turbo pickup state so both devices agree that the pickup has been consumed.
+
+Fuel collection must remain independent for each player.
+
+---
+
+# PHASE 6 — VEHICLE PROGRESSION SYSTEM: 12 DISTINCT VEHICLES
+
+Create a meaningful progression system for all 12 vehicles.
+
+The first vehicle should be a basic entry-level racing car.
+
+The last vehicle should be the most advanced and premium vehicle.
+
+Each vehicle must provide a real gameplay and visual improvement.
+
+## 6.1 Closely Balanced Maximum Speeds
+
+Use approximately 400 km/h as the baseline maximum speed.
+
+Speed progression should remain relatively close.
+
+Illustrative values:
+
+- Vehicle 1: 400 km/h.
+- Vehicle 2: 410 km/h.
+- Vehicle 3: 415 km/h.
+- Vehicle 4: 420 km/h.
+- Vehicle 5: 425 km/h.
+- Vehicle 6: 430 km/h.
+- Continue with controlled incremental improvements.
+- Vehicle 12: A modestly faster premium vehicle.
+
+These values are examples. Inspect the actual physics system and establish the best final progression.
+
+Requirements:
+
+- Avoid enormous speed gaps.
+- Avoid making early vehicles obsolete.
+- Ensure displayed speeds match actual in-game behavior.
+- Keep boost and turbo mechanics compatible with all vehicles.
+- Preserve meaningful differences between vehicles.
+
+## 6.2 Independent Vehicle Performance Attributes
+
+Each vehicle must have its own configurable performance profile.
+
+Include:
+
+1. Maximum speed.
+2. Acceleration.
+3. Steering responsiveness.
+4. Steering precision.
+5. Handling stability.
+6. Cornering performance.
+7. Grip and recovery.
+8. Boost efficiency, where supported.
+
+Do not increase every statistic by the same percentage.
+
+Vehicles should have distinct performance identities.
+
+## 6.3 Progressive Steering and Handling
+
+The first vehicle should have basic but functional steering.
+
+As the player progresses, steering should become more refined.
+
+Early vehicles:
+
+- Basic steering response.
+- Moderate cornering stability.
+- Ordinary directional precision.
+
+Mid-tier vehicles:
+
+- Better steering responsiveness.
+- Improved cornering.
+- More stable directional control.
+
+Advanced vehicles:
+
+- Smooth steering.
+- Higher precision.
+- Improved high-speed stability.
+- Better handling through difficult turns.
+
+Final vehicles:
+
+- Premium steering characteristics.
+- Excellent directional control.
+- Refined responsiveness.
+- Superior cornering and recovery performance.
+
+All vehicles must remain controllable.
+
+Do not introduce sudden direction reversals, steering instability, or excessive sensitivity.
+
+Preserve the existing input normalization and smoothing architecture where appropriate.
+
+## 6.4 Visual Vehicle Progression
+
+Every vehicle must look different.
+
+Do not reuse the same vehicle asset and simply change its color.
+
+Create 12 visually distinct designs.
+
+Suggested progression:
+
+- Vehicles 1–3: Basic but attractive entry-level designs.
+- Vehicles 4–6: More advanced styling and improved proportions.
+- Vehicles 7–9: Premium racing designs with aggressive aerodynamic details.
+- Vehicles 10–12: High-end racing designs with distinctive silhouettes, sophisticated materials, and premium visual finishes.
+
+Vary:
+
+- Body shape.
+- Front and rear design.
+- Headlights.
+- Taillights.
+- Spoilers.
+- Wheels.
+- Aerodynamic components.
+- Paint finishes.
+- Surface details.
+
+All vehicles must follow the new non-Pixel-Art visual direction.
+
+## 6.5 Vehicle Selection Interface
+
+Improve the vehicle selection screen.
+
+Display accurate performance attributes:
+
+- Maximum speed.
+- Acceleration.
+- Steering responsiveness.
+- Handling stability.
+- Cornering performance.
+- Overall performance rating.
+
+Use modern stat bars or another appropriate comparison system.
+
+Ensure the player understands the real advantages of each vehicle.
+
+Do not display fake or exaggerated specifications.
+
+---
+
+# PHASE 7 — FAIR RACE BALANCING AND 12-CAR COMPETITION
+
+The standard race must support 12 competitors:
+
+- One human player.
+- Eleven AI opponents.
+
+## 7.1 Competitive Viability of the First Vehicle
+
+The first vehicle must remain capable of winning.
+
+A player should not be forced into the last positions simply because they selected the first vehicle.
+
+A reasonably skilled player should have a fair opportunity to finish within the top seven.
+
+A highly skilled player should be able to reach the podium or win even with Vehicle 1.
+
+These are balancing goals, not guaranteed results.
+
+## 7.2 Natural Competition
+
+Race outcomes must depend on:
+
+- Vehicle characteristics.
+- Player skill.
+- Steering accuracy.
+- Sharp-turn navigation.
+- Obstacle avoidance.
+- Collision management.
+- Turbo usage.
+- Fuel collection.
+- Overtaking decisions.
+- AI driving quality.
+
+A skilled player with Vehicle 1 must be able to defeat a less skilled opponent with Vehicle 12.
+
+Premium vehicles should provide meaningful advantages without guaranteeing victory.
+
+## 7.3 AI Opponent Behavior
+
+Review and improve AI driving.
+
+Requirements:
+
+- Different AI skill levels.
+- Different vehicle performance configurations.
+- Realistic overtaking.
+- Proper navigation through sharp turns.
+- Obstacle avoidance.
+- Natural driving mistakes.
+- Appropriate fuel collection.
+- Appropriate turbo collection.
+- Fair competitive behavior.
+
+Do not artificially increase AI speed beyond its configured vehicle capabilities.
+
+Do not force the player to win.
+
+Do not make AI opponents disappear far ahead early in the race.
+
+Avoid sudden unexplained speed changes.
+
+Avoid aggressive rubber-banding.
+
+The AI should compete naturally through its actual driving decisions.
+
+## 7.4 Starting Position
+
+Randomize the player's starting position across different races.
+
+Examples include positions 1, 3, 6, and 11.
+
+Use a fair starting grid and ensure all 12 competitors are placed correctly.
+
+Do not always place the player in the same position.
+
+## 7.5 1v1 Opponent Variation
+
+In 1v1 mode, vary the opponent's vehicle across different races.
+
+The opponent must not always use the same vehicle or automatically match the player's speed.
+
+Select opponents from the existing vehicle lineup while respecting their actual performance configurations.
+
+Allow genuine competitive outcomes.
+
+---
+
+# PHASE 8 — RACE HUD, CAMERAS, CONTROLS, AND DRIVING EXPERIENCE
+
+Improve the racing interface without obstructing the gameplay view.
+
+## 8.1 HUD Layout
+
+The current HUD must not cover important road elements, vehicles, obstacles, fuel pickups, or turbo pickups.
+
+Reorganize the landscape HUD as follows:
+
+- Race start and finish indicators near the upper area.
+- Camera switching control around the side-middle area.
+- Audio control near the side or lower-middle area.
+- Speedometer near the bottom.
+- Steering and gameplay controls positioned for comfortable landscape use.
+
+Keep controls visually clear and appropriately spaced.
+
+Avoid placing important information directly over the road's critical viewing area.
+
+## 8.2 Steering Controls
+
+Increase the size of left and right steering controls.
+
+The steering wheel or directional controls should be large enough for comfortable mobile interaction.
+
+Improve touch responsiveness.
+
+Requirements:
+
+- Consistent response to left and right input.
+- Smooth steering interpolation.
+- Proper input normalization.
+- No sudden direction reversal.
+- No unexpected steering reset.
+- Support short taps and continuous holding.
+- Preserve the existing One-Handed Mode layout and behavior.
+
+Increase control sizes without changing the established One-Handed Mode arrangement unnecessarily.
+
+## 8.3 Braking and Acceleration
+
+Keep controls clear and accessible.
+
+Make the braking control appropriately sized.
+
+Preserve existing acceleration and braking mechanics.
+
+Do not remove or replace the current one-handed control system.
+
+## 8.4 Camera Systems
+
+Preserve the ability to select different camera perspectives.
+
+Do not force the player to use Driver Perspective.
+
+Improve camera positioning and perspective accuracy.
+
+### Driver Perspective
+
+- Improve road depth perception.
+- Improve obstacle visibility.
+- Ensure other vehicles are positioned correctly.
+- Make road boundaries understandable.
+- Maintain consistency between visual distance and collision distance.
+
+### Rear-View Mirror
+
+Add a functional rear-view mirror at the upper portion of the screen in Driver Perspective only.
+
+It must show the road and competitors behind the player's vehicle.
+
+The mirror should:
+
+- Update during gameplay.
+- Display relevant rear traffic.
+- Remain visually readable.
+- Avoid obstructing important forward visibility.
+- Use efficient rendering appropriate for mobile devices.
+
+Do not display the rear-view mirror in unrelated camera modes.
+
+## 8.5 Graphics Quality
+
+Improve the visual clarity of:
+
+- Steering wheel.
+- Vehicles.
+- Road barriers.
+- Obstacles.
+- Fuel pickups.
+- Turbo pickups.
+- Other important racing objects.
+
+Avoid blurry or excessively pixelated graphics.
+
+All elements must follow the new visual direction.
+
+---
+
+# PHASE 9 — COINS AND PODIUM REWARD SYSTEM
+
+Preserve the existing track-based coin collection system.
+
+The race should contain approximately 20–50 collectible coins in the standard full race, distributed in manageable groups of three or five.
+
+Coins must be distributed fairly across the track.
+
+Avoid overcrowding.
+
+Each coin must be collected only once per player.
+
+The collected amount must be displayed in the HUD and results screen.
+
+## 9.1 Podium Rewards
+
+Introduce the following additional rewards based on the player's final race position:
+
+| Position | Reward |
+|---|---:|
+| 1st Place | 150 Coins |
+| 2nd Place | 100 Coins |
+| 3rd Place | 50 Coins |
+| 4th–12th Place | 0 Coins |
+
+For 1v1 mode:
+
+- First place: 150 coins.
+- Second place: 100 coins.
+- No third-place reward.
+
+## 9.2 Separate Track Coins and Podium Rewards
+
+Track coins and podium rewards must be calculated separately.
+
+Example:
+
+- Track coins collected: 30.
+- Final position: 1st.
+- Podium reward: 150.
+- Total earned: 180 coins.
+
+The final results screen must display:
+
+- Final position.
+- Race time.
+- Track coins collected.
+- Podium reward.
+- Total coins earned.
+- Updated permanent balance.
+
+## 9.3 Reward Integrity
+
+Ensure:
+
+- Rewards are granted once per completed race.
+- Reopening the results screen does not duplicate rewards.
+- Restarting or abandoning a race does not generate an undeserved reward.
+- Permanent coin balance is preserved.
+- Multiplayer synchronization does not trigger duplicate transactions.
+
+Use a reliable race-completion state and reward guard.
+
+---
+
+# PHASE 10 — OFFLINE QR MULTIPLAYER
+
+Implement a complete QR-based offline multiplayer experience.
+
+The feature must support two Android devices connecting and playing together without requiring an internet connection.
+
+## 10.1 Multiplayer Entry Point
+
+Add a clear button in the game mode selection screen:
+
+**Start a Race with a Friend**
+
+When selected, display two options:
+
+1. Create a Room — Generate My QR Code.
+2. Join a Room — Scan My Friend's QR Code.
+
+The interface must be understandable and consistent with the landscape visual design.
+
+## 10.2 Host Flow — Create a Room
+
+The first player selects Create a Room.
+
+The host device must:
+
+1. Initialize a multiplayer session.
+2. Generate a unique session identifier.
+3. Generate a temporary invitation token.
+4. Display a QR code containing the invitation information.
+5. Display a waiting screen.
+6. Show connection status.
+7. Allow the host to cancel the session.
+
+The QR code must represent a temporary invitation, not a persistent user identity.
+
+## 10.3 Guest Flow — Join a Room
+
+The second player selects Join a Room.
+
+The guest device must:
+
+1. Request camera permission when necessary.
+2. Explain why the camera is needed.
+3. Open an in-app QR scanner.
+4. Scan the host's QR code.
+5. Validate the session identifier and invitation token.
+6. Check the invitation expiration.
+7. Discover and connect to the host device.
+8. Enter the multiplayer lobby after successful connection.
+
+The guest must scan the host's QR code.
+
+Do not require the guest to generate a separate QR code to join an existing room.
+
+Handle camera permission denial, permanent denial, and settings navigation correctly.
+
+## 10.4 QR Invitation Expiration
+
+Refresh the host invitation approximately every five minutes while waiting for a guest.
+
+Display a countdown.
+
+When an invitation expires:
+
+- The previous QR invitation must become invalid.
+- A new invitation must be generated.
+- The host must display the updated QR code.
+
+However, do not disconnect an already established multiplayer session simply because the invitation expires.
+
+## 10.5 Actual Offline Networking
+
+QR codes are only for exchanging temporary connection information.
+
+They are not the actual multiplayer transport mechanism.
+
+Use an appropriate native Android peer-to-peer networking implementation.
+
+Evaluate Google Nearby Connections or another suitable local networking solution.
+
+Because the project uses web technology with Capacitor, inspect whether a native Android plugin is required.
+
+Do not assume Web Bluetooth alone is sufficient.
+
+The connection must work without internet access.
+
+## 10.6 Multiplayer Lobby
+
+After successful connection, both devices must enter a synchronized lobby.
+
+Display:
+
+- Host and guest identities or player labels.
+- Connection status.
+- Selected vehicles.
+- Selected environment.
+- Ready state.
+- Start-race control.
+- Room/session status.
+
+Both devices must agree on the race configuration before starting.
+
+## 10.7 Multiplayer Race Synchronization
+
+Implement actual synchronization for the racing session.
+
+Consider:
+
+- Player positions.
+- Vehicle movement.
+- Race progression.
+- Track pickup states.
+- Shared turbo collection.
+- Independent fuel collection.
+- Race completion.
+- Final ranking.
+- Podium rewards.
+
+Avoid treating a locally simulated opponent as a connected human player.
+
+The host should have a clearly defined authority model for important shared race events.
+
+Handle disconnections and session termination gracefully.
+
+Do not claim that multiplayer works until it has been tested on two physical Android devices.
+
+---
+
+# PHASE 11 — ENVIRONMENTS AND RACING CONTENT
+
+Preserve and improve the game's environmental variety.
+
+Include distinct environments such as:
+
+- Snowy environment.
+- Desert environment.
+- Forest environment.
+
+Each environment must have its own visual identity and appropriate obstacles.
+
+Examples:
+
+- Snowy roads with suitable environmental hazards.
+- Desert roads with desert-specific objects.
+- Forest roads with trees and environment-specific obstacles.
+
+The environments must remain visually consistent with the new premium art direction.
+
+Obstacles should be distributed across the left, center, and right portions of the track.
+
+Avoid completely empty lanes.
+
+Avoid impossible obstacle combinations.
+
+The player must have fair opportunities to avoid obstacles through steering and braking.
+
+Increase the length and content variety of the race without compromising performance.
+
+---
+
+# PHASE 12 — RACING PHYSICS, COLLISIONS, AND GAMEPLAY QUALITY
+
+Review and improve the physics and collision systems.
+
+Requirements:
+
+- Vehicle movement must feel responsive.
+- Steering must remain smooth.
+- Acceleration must be consistent with vehicle specifications.
+- Braking must behave predictably.
+- Collisions must provide clear feedback.
+- Vehicle collisions must not automatically cause an unfair instant loss.
+- Recovery after collisions must feel natural.
+- Vehicle movement must remain synchronized with the camera and track geometry.
+
+Ensure that collisions with barriers, obstacles, and other vehicles correspond to their actual visual positions.
+
+Do not allow vehicles to pass through road boundaries because of incorrect collision calculations.
+
+The new sharp-turn geometry must work correctly with the vehicle physics.
+
+---
+
+# PHASE 13 — AUDIO AND INTERACTION FEEDBACK
+
+Improve the audio experience.
+
+Inspect the existing audio implementation and improve:
+
+- Engine sounds.
+- Acceleration sounds.
+- Braking sounds.
+- Collision sounds.
+- Turbo activation.
+- Coin collection.
+- Fuel collection.
+- Menu interactions.
+- Race completion.
+
+Keep sound effects appropriately balanced.
+
+Preserve the audio toggle control.
+
+Avoid unnecessary continuous audio processing.
+
+Provide clear visual and audio feedback for important gameplay events.
+
+---
+
+# PHASE 14 — MOBILE PERFORMANCE AND RESPONSIVE QUALITY
+
+The game targets Android mobile devices, including mid-range hardware.
+
+Optimize:
+
+- Rendering.
+- Asset loading.
+- Memory usage.
+- Physics calculations.
+- AI updates.
+- Collision detection.
+- Camera rendering.
+- Rear-view mirror updates.
+- Multiplayer synchronization.
+- UI animations.
+
+Avoid unnecessary allocations during gameplay.
+
+Use efficient rendering and update strategies.
+
+Maintain stable frame rates during full 12-player races.
+
+Ensure all screens remain responsive in landscape orientation across different screen sizes.
+
+Do not sacrifice gameplay correctness for visual effects.
+
+---
+
+# PHASE 15 — TESTING AND QUALITY ASSURANCE
+
+Do not consider the project complete based only on successful compilation.
+
+Perform structured testing.
+
+## 15.1 Landscape Testing
+
+Verify that every application screen is landscape.
+
+Test:
+
+- Initial launch.
+- Main menu.
+- Vehicle selection.
+- Environment selection.
+- Settings.
+- Multiplayer menu.
+- QR scanner.
+- Multiplayer lobby.
+- Gameplay.
+- Pause.
+- Results.
+
+Verify that no screen unexpectedly returns to portrait orientation.
+
+## 15.2 Track Testing
+
+Verify:
+
+- Approximately 10,000 meters of track progression.
+- Actual sharp right turns.
+- Actual sharp left turns.
+- Alternating directional corners.
+- Correct road boundaries.
+- Correct collision geometry.
+- Consistent camera perspective.
+- Fair corner difficulty.
+- Proper obstacle placement.
+
+Specifically test what happens when the player ignores a sharp turn and continues driving straight.
+
+The player must not be automatically redirected along the new road direction.
+
+## 15.3 Fuel and Turbo Testing
+
+Test the following scenario:
+
+- Multiple vehicles approach the same fuel pickup.
+- The first vehicle collects it.
+- The pickup remains visible.
+- Other vehicles can collect it independently.
+- The same vehicle cannot repeatedly collect the same fuel pickup.
+
+Then test turbo:
+
+- Multiple vehicles approach the same turbo pickup.
+- The first successful collection removes that specific pickup.
+- Other vehicles cannot collect it afterward.
+- Other turbo pickups remain visible.
+- The turbo ability remains functional.
+
+Test simultaneous collection attempts to avoid synchronization errors.
+
+## 15.4 Vehicle Progression Testing
+
+Test all 12 vehicles.
+
+Compare:
+
+- Maximum speed.
+- Acceleration.
+- Steering responsiveness.
+- Cornering.
+- Stability.
+- Recovery.
+- Visual differentiation.
+
+Verify that the first vehicle can compete and that premium vehicles provide genuine but controlled advantages.
+
+## 15.5 AI and Race Balance Testing
+
+Test:
+
+- Vehicle 1 against 11 AI opponents.
+- Mid-tier vehicles against 11 AI opponents.
+- Vehicle 12 against 11 AI opponents.
+- Skilled driving with Vehicle 1.
+- Poor driving with Vehicle 1.
+- Poor driving with Vehicle 12.
+- Different starting positions.
+- Different AI vehicle combinations.
+- Sharp-turn navigation by AI opponents.
+
+Measure race times, finishing positions, and performance differences.
+
+## 15.6 Coin Reward Testing
+
+Verify:
+
+- First place receives 150 coins.
+- Second place receives 100 coins.
+- Third place receives 50 coins.
+- Fourth place and below receive no podium reward.
+- Track coins are calculated separately.
+- The permanent balance is updated correctly.
+- Rewards cannot be duplicated.
+
+Test both standard races and 1v1 mode.
+
+## 15.7 Multiplayer Testing
+
+Test on two physical Android devices.
+
+Verify:
+
+- Host creates a room.
+- QR code appears.
+- Guest scans the host invitation.
+- Camera permissions work.
+- The devices discover each other.
+- The devices connect without internet.
+- Both players enter the same lobby.
+- Both players can become ready.
+- The race starts correctly.
+- Shared turbo pickups synchronize.
+- Fuel collection remains independent.
+- Race results synchronize.
+- Disconnection is handled properly.
+
+If physical-device testing is unavailable, clearly state which parts were tested through simulation or code inspection and which parts remain unverified.
+
+---
+
+# PHASE 16 — BUILD AND DELIVERY
+
+Inspect the existing Android build configuration and GitHub Actions workflow.
+
+Maintain the project's current build architecture.
+
+Ensure the application can produce the expected Android APK.
+
+The requested APK output name is:
+
+**car.apk**
+
+Inspect signing configurations before attempting a release build.
+
+Do not use hardcoded paths to keystores that do not exist in the build environment.
+
+For local or testing builds, use the appropriate debug signing configuration.
+
+For release builds, use a properly configured release keystore and secure GitHub Secrets where applicable.
+
+Do not expose signing credentials.
+
+Verify the generated APK and confirm that the expected file exists before reporting success.
+
+Do not claim that an APK was generated unless the build completed successfully.
+
+---
+
+# FINAL ACCEPTANCE CRITERIA
+
+The project is considered successfully transformed only when the following requirements are satisfied:
+
+1. The entire game operates in landscape orientation.
+2. All screens have been redesigned for landscape layouts.
+3. Pixel Art has been completely removed.
+4. The new premium stylized racing art direction is consistent.
+5. The track is approximately 10 km long.
+6. The track contains real sharp right and left directional turns.
+7. Players must actively steer to follow sharp turns.
+8. Road geometry, camera perspective, and collision detection are consistent.
+9. Fuel pickups remain available for other racers after one player collects them.
+10. Each racer can collect each fuel pickup only once.
+11. Each turbo pickup disappears after its first successful collection.
+12. Other turbo pickups remain available.
+13. All 12 vehicles have distinct visual designs.
+14. Vehicle speeds remain relatively close.
+15. Vehicle handling and performance improve progressively.
+16. The first vehicle remains competitively viable.
+17. The 12-player race supports one human player and 11 AI opponents.
+18. AI competition is fair and does not rely on excessive rubber-banding.
+19. The player's starting position varies between races.
+20. The 1v1 opponent vehicle varies between races.
+21. Podium rewards are correctly implemented: 150, 100, and 50 coins.
+22. Track coins and podium rewards are calculated separately.
+23. Rewards are granted only once.
+24. The HUD and controls are optimized for landscape gameplay.
+25. Camera systems remain selectable.
+26. Driver Perspective includes a functional rear-view mirror.
+27. Offline QR multiplayer has a complete host and guest flow.
+28. Actual peer-to-peer networking is implemented rather than simulated.
+29. Multiplayer pickup and race-state synchronization works correctly.
+30. The game remains optimized for mid-range Android devices.
+31. The Android APK build is verified.
+
+# FINAL DEVELOPMENT INSTRUCTIONS
+
+Work in controlled implementation phases.
+
+For every phase:
+
+1. Inspect the relevant source files.
+2. Explain the implementation approach briefly.
+3. Modify only the necessary files.
+4. Test the changed functionality.
+5. Fix any regressions before proceeding.
+6. Preserve all previously working features.
+
+Do not skip technical verification.
+
+Do not create fake UI interactions.
+
+Do not use placeholder systems as final implementations.
+
+Do not silently remove functionality.
+
+Do not claim physical-device testing when only emulator or code-level testing was performed.
+
+If a requested feature requires a native Android plugin, implement it properly within the existing Capacitor architecture or document the exact technical limitation.
+
+The final objective is to deliver a complete, polished, modern, competitive, landscape-first Android racing game.
+
+**Heroes Race must feel like a professionally developed mobile arcade racing game, with real directional driving challenges, meaningful vehicle progression, fair competition, reliable offline multiplayer, and a consistent premium visual identity.**

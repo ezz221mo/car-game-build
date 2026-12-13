@@ -1,0 +1,36 @@
+name: Apply source patch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Apply patch payload
+        run: |
+          python3 - <<'PY'
+          import json, base64, os, glob
+          candidates = glob.glob('*patch*.json') + glob.glob('**/*patch*.json', recursive=True)
+          print('payload candidates:', candidates)
+          path = candidates[0]
+          data = json.load(open(path))
+          for f in data['files']:
+              p = f['path']
+              d = os.path.dirname(p)
+              if d:
+                  os.makedirs(d, exist_ok=True)
+              open(p, 'wb').write(base64.b64decode(f['b64']))
+              print('wrote', p, os.path.getsize(p))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "ezz221mo"
+          git config user.email "ezz78356@gmail.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "v2 carbon-neon: visible race modes, 3 new biomes, tyre-slip physics, full visual overhaul" || echo "nothing to commit"
+          git push origin HEAD:${{ github.ref_name }}

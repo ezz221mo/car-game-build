@@ -1,0 +1,1398 @@
+# HEROES RACE — ADVANCED COMBAT RACING, WEAPON SYSTEM, DEFENSIVE ABILITIES, BRANCHING TRACKS & 50 KM RACE EXPANSION
+
+## ROLE & EXPECTATIONS
+
+Act as a multidisciplinary senior development team consisting of:
+
+- Senior Game Developer specializing in arcade racing mechanics, vehicle physics, combat systems, AI opponents, and procedural track generation.
+- Senior Web/Game Frontend Developer specializing in interactive rendering, game UI architecture, mobile input systems, and performance.
+- Senior UI/UX Designer specializing in mobile racing-game interfaces, HUD systems, responsive layouts, and gameplay feedback.
+- Senior Game Performance Engineer specializing in Android optimization, memory management, object pooling, and real-time rendering.
+
+You are working on the existing **Heroes Race** project.
+
+Your mission is to implement a substantial new gameplay expansion while preserving the existing game architecture, visual identity, established features, and previously implemented improvements.
+
+This is an enhancement of an existing game, NOT a complete rebuild.
+
+The new expansion introduces:
+
+1. A unique weapon system for all 12 vehicles.
+2. AI-controlled opponents capable of using their own weapons.
+3. A collectible ammunition system.
+4. A standard defensive shield.
+5. A second, offensive electric shield.
+6. Three dynamically generated branching racing routes.
+7. New environmental hazards and timed obstacles.
+8. A major race-distance expansion from approximately 10 km to 50 km.
+9. A redesigned racing HUD and vehicle cards to support the new systems.
+
+Every feature must be implemented as part of one coherent gameplay system.
+
+---
+
+# PHASE 1 — PROJECT AUDIT & TECHNICAL RESEARCH
+
+Before implementing anything, thoroughly inspect the existing project.
+
+### 1.1 Inspect the Existing Architecture
+
+Identify:
+
+- Actual game engine and rendering technology.
+- Existing track-generation and track-management systems.
+- Current track length and race progression calculations.
+- Vehicle physics and movement systems.
+- All 12 vehicle definitions and their performance attributes.
+- Existing AI opponent behavior.
+- Existing collision and obstacle systems.
+- Current pickup and collectible architecture.
+- Existing turbo and fuel systems.
+- Multiplayer networking and synchronization.
+- Existing HUD and responsive UI architecture.
+- Android and Capacitor integration, if applicable.
+- Current performance limitations and memory usage.
+
+Do not assume the project uses a particular game engine or framework.
+
+Trace the actual implementation before choosing technical solutions.
+
+### 1.2 Review Existing Work
+
+Inspect the relevant Git history and current project state.
+
+Preserve all existing changes, including uncommitted work.
+
+Do not use destructive Git operations.
+
+### 1.3 Technical Research
+
+Before implementation, research professional approaches for:
+
+- Branching racing tracks and risk/reward route design.
+- Procedural or data-driven track generation.
+- Real-time projectile systems.
+- Vehicle combat and collision responses.
+- AI weapon targeting and decision-making.
+- Temporary defensive abilities.
+- Timed environmental hazards.
+- Long-distance track management.
+- Android rendering and physics optimization.
+- Object pooling and memory management.
+
+Use authoritative technical documentation and reliable game-development resources.
+
+Apply the research to the actual technology stack. Do not introduce an engine-specific solution that is incompatible with the existing project.
+
+### 1.4 Implementation Plan
+
+Create an implementation plan that identifies:
+
+- Systems that can be reused.
+- Systems that require modification.
+- New components and assets required.
+- Dependencies between features.
+- Potential multiplayer synchronization issues.
+- Performance risks.
+
+Do not start rewriting major systems before understanding their dependencies.
+
+---
+
+# PHASE 2 — COMPLETE WEAPON SYSTEM FOR ALL 12 VEHICLES
+
+## 2.1 Core Weapon Concept
+
+Introduce a new combat system into the racing gameplay.
+
+Every one of the 12 vehicles must have its own weapon identity.
+
+The weapon type, appearance, firing behavior, projectile effects, and damage characteristics should be associated with the vehicle.
+
+Do not give every vehicle the same weapon with a different color.
+
+The weapon system must work for:
+
+- The human player.
+- All AI-controlled opponents.
+- Single-player races.
+- Multiplayer races.
+
+### 2.2 Vehicle-Specific Weapons
+
+Implement the following initial weapon distribution:
+
+| Vehicle | Weapon | Weapon Identity |
+|---|---|---|
+| Vehicle 1 | Standard Machine Gun | Conventional bullets |
+| Vehicle 2 | Blue Laser | Fast blue laser shots |
+| Vehicle 3 | Red Laser | More powerful red laser |
+| Vehicle 4 | Plasma Cannon | Energy projectiles |
+| Vehicle 5 | Energy Blaster | High-impact energy shots |
+| Vehicle 6 | Advanced Energy Blaster | Improved energy projectiles |
+| Vehicle 7 | Electric Projectile / Railgun | High-speed electrical attack |
+| Vehicle 8 | Advanced Railgun | Stronger electrical projectile |
+| Vehicle 9 | Guided Missiles | Guided explosive projectiles |
+| Vehicle 10 | Advanced Guided Missiles | Improved missile system |
+| Vehicle 11 | Heavy Rockets | Powerful explosive projectiles |
+| Vehicle 12 | Advanced Heavy Rockets | Highest-tier rocket weapon |
+
+This is the initial design direction. Inspect the actual vehicle models and progression system before finalizing weapon visuals and balance.
+
+Each vehicle must retain its own visual identity.
+
+### 2.3 Weapon Performance & Damage
+
+Create a configurable weapon balance system.
+
+Each weapon must have defined values for:
+
+- Damage against environmental obstacles.
+- Damage against other vehicles.
+- Projectile speed.
+- Firing interval.
+- Effective range.
+- Ammunition capacity.
+- Targeting behavior.
+- Visual and audio feedback.
+
+Higher-tier weapons should generally require fewer hits to destroy obstacles.
+
+Initial balancing direction:
+
+- Vehicle 1 machine gun: approximately 8–12 shots against standard destructible obstacles.
+- Vehicle 2 laser: approximately 5–7 shots.
+- Vehicle 3 laser: approximately 4–5 shots.
+- Vehicle 4 plasma: approximately 3–4 shots.
+- Vehicles 5–6: approximately 2–3 shots.
+- Vehicles 7–8: tune according to their unique damage mechanics.
+- Vehicles 9–12: powerful rockets capable of destroying standard destructible obstacles with one direct hit.
+
+These are initial tuning targets, not arbitrary hardcoded values.
+
+Test and calibrate the actual damage system.
+
+### 2.4 Weapon Firing Controls
+
+Add a dedicated firing button to the gameplay HUD.
+
+Requirements:
+
+- The player can fire by pressing the button.
+- The button must be visually distinct from steering, acceleration, braking, and turbo controls.
+- Display remaining ammunition near the button.
+- Prevent firing when ammunition is empty.
+- Support repeated firing according to each weapon's firing rate.
+- Prevent accidental continuous firing when the user intends a single shot, unless the weapon supports automatic firing.
+- Use responsive mobile touch controls.
+- Preserve existing One-Handed Mode and ensure the new control does not break it.
+
+### 2.5 Target Selection
+
+Implement a reliable targeting system.
+
+- Weapons should primarily target opponents or obstacles in front of the vehicle.
+- Avoid targeting vehicles behind the player.
+- Use a reasonable targeting cone and distance.
+- Guided missiles may have a limited homing behavior.
+- Do not make projectiles unrealistically change direction.
+- Avoid targeting errors when multiple opponents overlap.
+- Prevent projectiles from hitting unrelated objects through incorrect target selection.
+
+### 2.6 Vehicle-to-Vehicle Weapon Damage
+
+When a projectile hits an opponent:
+
+- Produce an appropriate weapon impact effect.
+- Apply controlled damage and a temporary racing disadvantage.
+- Apply a reasonable reduction in speed or handling where appropriate.
+- Allow the affected vehicle to recover and continue racing.
+- Avoid permanently eliminating opponents from ordinary races.
+- Avoid excessive backward displacement.
+- Prevent repeated hits from creating an infinite stun or permanent immobilization.
+
+A powerful rocket should produce a more significant impact than a standard bullet.
+
+However, weapon power must not make winning automatic.
+
+The weapon system must remain competitive and fair.
+
+### 2.7 Obstacle Destruction
+
+Weapons must also interact with destructible environmental obstacles.
+
+Examples:
+
+- Cacti.
+- Destructible barriers.
+- Suitable rocks or environmental obstacles.
+- Other objects explicitly configured as destructible.
+
+Each destructible obstacle must have its own health or durability value.
+
+When its durability reaches zero:
+
+- Play a suitable destruction effect.
+- Remove it from the active collision system.
+- Make the road passable.
+- Reuse its visual object where possible through pooling.
+
+Not every environmental object must be destructible. Clearly distinguish destructible objects from solid track boundaries and non-destructible hazards.
+
+### 2.8 Ammunition Pickup System
+
+Introduce a new collectible called **Ammo Canister**.
+
+It must be visually distinguishable from fuel and turbo pickups.
+
+Visual requirements:
+
+- Compact collectible design.
+- Approximately the same visual scale as the existing fuel or turbo pickups.
+- Distinct silhouette and color.
+- Clear ammunition-related visual identity.
+- Attractive but lightweight visual effects.
+
+Collection behavior:
+
+1. The player collects the Ammo Canister.
+2. The ammunition capacity for the currently selected vehicle's weapon is restored to its configured maximum.
+3. The HUD ammunition counter updates immediately.
+4. The player can then use the weapon.
+5. Ammunition decreases with each shot.
+
+Initial example:
+
+- Vehicle 1 has a capacity of 60 bullets.
+
+Other vehicles should have appropriately configured ammunition capacities according to their weapon type and balance.
+
+### 2.9 Random Ammunition Distribution
+
+For every complete race:
+
+- Generate a random total number of Ammo Canister pickups between 4 and 12.
+- Do not use the same fixed number every race.
+- Distribute them across the full course.
+- Avoid clustering all ammunition pickups in one section.
+- Avoid placing them exclusively in one racing lane.
+- Ensure the distribution is fair across different route choices.
+
+Use deterministic, synchronized spawn data in multiplayer so that all players see the same shared pickups.
+
+Do not confuse ammunition distribution with fuel or turbo distribution.
+
+Preserve existing fuel and turbo behavior.
+
+---
+
+# PHASE 3 — AI WEAPON USAGE & COMBAT BEHAVIOR
+
+All AI opponents must participate in the weapon system.
+
+The AI must not be limited to racing while the player is the only participant capable of attacking.
+
+### 3.1 AI Weapon Ownership
+
+Each AI vehicle must use the weapon associated with its actual vehicle.
+
+For example:
+
+- An AI using Vehicle 1 uses the machine gun.
+- An AI using Vehicle 3 uses its red laser.
+- An AI using Vehicle 9 uses guided missiles.
+- An AI using Vehicle 12 uses heavy rockets.
+
+AI weapons must use the same underlying ammunition, damage, and firing rules as player weapons.
+
+### 3.2 AI Combat Decisions
+
+AI opponents should consider:
+
+- Whether an opponent is within firing range.
+- Whether the target is in front of them.
+- Whether the target is sufficiently close.
+- Whether ammunition is available.
+- Whether a clear firing opportunity exists.
+- Whether an obstacle is blocking the road.
+- Whether firing is more beneficial than preserving ammunition.
+
+Do not allow AI opponents to fire continuously without strategic reasoning.
+
+### 3.3 Fairness
+
+- AI opponents must not have unlimited ammunition.
+- AI opponents must collect ammunition using the same pickup rules.
+- AI opponents must obey firing cooldowns.
+- AI weapons must not have hidden damage advantages.
+- AI must not automatically hit every shot.
+- AI targeting must allow reasonable misses.
+- AI behavior must remain challenging without becoming frustrating.
+
+AI difficulty must remain consistent with the existing vehicle progression and race balancing system.
+
+### 3.4 Multiplayer
+
+For multiplayer:
+
+- Synchronize weapon firing events.
+- Synchronize projectile ownership and relevant projectile state.
+- Synchronize ammunition counts.
+- Synchronize hit registration and damage.
+- Prevent duplicate hit events.
+- Prevent multiple devices from independently destroying the same target.
+- Use a consistent authoritative game-state approach compatible with the existing multiplayer architecture.
+
+Do not introduce an internet-based dependency if the current multiplayer system is designed for offline local connectivity.
+
+---
+
+# PHASE 4 — STANDARD DEFENSIVE SHIELD
+
+Introduce a new rare collectible called **Protection Shield**.
+
+This is a defensive ability.
+
+### 4.1 Pickup Behavior
+
+- Spawn it as a rare collectible along the track.
+- Make its appearance clearly different from Ammo, Fuel, Turbo, and other pickups.
+- Keep its size appropriate for a collectible.
+- Do not make it appear excessively frequently.
+
+When collected:
+
+- Do not activate the shield automatically.
+- Store one available shield charge.
+- Display a dedicated shield activation button.
+- The button should appear or become available only when the player has collected the shield.
+
+### 4.2 Activation
+
+When the player presses the shield button:
+
+- Activate the protective shield.
+- Show a clear visual effect around the vehicle.
+- Display a suitable active-state indicator.
+- Start the configured shield duration.
+- Consume the stored shield charge.
+
+The initial design should use a short, balanced temporary protection duration. Make the duration configurable and tune it through testing.
+
+### 4.3 Protection Behavior
+
+While active, the shield should protect the vehicle against:
+
+- Bullets.
+- Lasers.
+- Plasma projectiles.
+- Missiles.
+- Rockets.
+- Weapon-based attacks.
+- Applicable vehicle combat damage.
+
+The shield should also prevent the player from being disadvantaged by protected attack interactions.
+
+Do not allow ordinary attacks to bypass the shield.
+
+When the duration expires:
+
+- Remove the protective visual effect.
+- Restore normal damage behavior.
+- Hide or disable the activation button if no charge remains.
+
+---
+
+# PHASE 5 — ELECTRIC SHIELD: DEFENSIVE & OFFENSIVE ABILITY
+
+Introduce a second rare collectible called **Electric Shield**.
+
+This is not merely another standard protective shield.
+
+It combines defense with an offensive electrical effect.
+
+### 5.1 Pickup & Activation
+
+- Introduce a separate Electric Shield collectible.
+- Give it a clearly recognizable electrical visual identity.
+- Keep it rare.
+- Do not activate it immediately when collected.
+- Store one available charge.
+- Display a separate Electric Shield activation button.
+
+The player must explicitly press the button to activate it.
+
+The standard shield and electric shield must have separate buttons and separate stored charges.
+
+### 5.2 Duration
+
+Set the initial Electric Shield duration to approximately **5 seconds**.
+
+Make the duration configurable.
+
+The electric effect must start immediately after activation and expire cleanly after the configured duration.
+
+### 5.3 Defensive Capabilities
+
+During the active period:
+
+- Protect the vehicle from bullets.
+- Protect it from lasers and energy projectiles.
+- Protect it from missiles and rockets.
+- Prevent applicable weapon damage.
+- Prevent the vehicle from suffering ordinary obstacle collision penalties.
+- Allow the vehicle to pass through eligible obstacles safely during the active period.
+- Prevent the vehicle from losing the race because of protected obstacle interactions.
+
+Ensure that the electric shield does not accidentally disable track boundaries or cause the vehicle to leave the playable area.
+
+### 5.4 Offensive Capabilities
+
+The electric shield must also affect nearby opponents.
+
+When another vehicle comes into contact with the active electrical field:
+
+- Produce a visible electrical impact.
+- Apply a controlled temporary disruption to that opponent.
+- Reduce its speed or temporarily affect its handling.
+- Prevent permanent destruction.
+- Allow the affected opponent to recover.
+
+The electric shield should feel powerful, but not unfair.
+
+### 5.5 Visual Design
+
+The effect should communicate both defense and electricity.
+
+Use:
+
+- A recognizable electrical aura.
+- Controlled electric arcs.
+- A visible activation effect.
+- A clear expiration effect.
+
+Avoid excessive particle counts or expensive real-time effects.
+
+### 5.6 AI & Multiplayer
+
+AI opponents may collect and activate both shield types.
+
+Their activation must be based on actual gameplay conditions.
+
+For multiplayer:
+
+- Synchronize pickup collection.
+- Synchronize shield activation.
+- Synchronize activation duration.
+- Synchronize protection state.
+- Synchronize electric contact effects.
+- Prevent inconsistent shield states between devices.
+
+---
+
+# PHASE 6 — THREE BRANCHING RACING ROUTES
+
+This is one of the most important additions.
+
+Transform the racing course from a mostly continuous single-route experience into a dynamic branching racing system.
+
+The player must encounter route forks where three different paths are available.
+
+The three paths must have distinct gameplay characteristics.
+
+## 6.1 Three Route Types
+
+### ROUTE A — SHORTCUT / HIGH-RISK ROUTE
+
+<escape> </escape>
+
+This is the shortest route.
+
+However, it must also be the most difficult and dangerous.
+
+Characteristics:
+
+- Significantly shorter than the alternative routes.
+- Dense environmental hazards.
+- Multiple obstacle types.
+- Difficult timing challenges.
+- Narrow or challenging sections where appropriate.
+- Limited rewards compared with the long route.
+- High risk of losing time if the player makes a mistake.
+
+This route is intended for skilled players who want to gain a major advantage.
+
+### Shortcut Failure Penalty
+
+This is a critical requirement.
+
+If the player collides with a qualifying hazard or fails a designated shortcut obstacle:
+
+1. Trigger a clear failure response.
+2. Reset the player's position to the entrance checkpoint of that shortcut.
+3. Require the player to attempt the shortcut again.
+4. Preserve the overall race session and previously completed race progress.
+5. Do not reset the entire 50 km race.
+
+A collision near the end of the shortcut must still return the player to the shortcut entrance checkpoint.
+
+The penalty should be meaningful and consistent.
+
+Do not teleport the player to the beginning of the entire race.
+
+Use a reliable checkpoint and recovery system that does not break vehicle physics, camera position, or multiplayer synchronization.
+
+### ROUTE B — LONG / HIGH-REWARD ROUTE
+
+This is the longest and relatively safest route.
+
+Characteristics:
+
+- Longer driving distance.
+- Fewer dangerous environmental hazards.
+- More opportunities to collect Coins.
+- More opportunities to collect Fuel.
+- More opportunities to collect Turbo.
+- Reasonable opportunities to collect Ammo.
+- Suitable for players who prefer a safer but longer racing strategy.
+
+The long route should reward players who choose it with meaningful collectible opportunities.
+
+Do not make it completely obstacle-free.
+
+It should still provide an interesting racing experience.
+
+### ROUTE C — MEDIUM / BALANCED ROUTE
+
+This route sits between the other two.
+
+Characteristics:
+
+- Medium route length.
+- Moderate obstacle density.
+- A combination of static and moving hazards.
+- Moderate collectible availability.
+- A reasonable mixture of Coins, Fuel, Turbo, and Ammo.
+- Moderate difficulty.
+
+It should provide a balanced choice for players who do not want the extreme risk of the shortcut or the additional distance of the long route.
+
+## 6.2 Route Randomization & Hidden Route Identity
+
+This requirement is especially important.
+
+Do not place signs or labels before the fork announcing:
+
+- Shortcut.
+- Long Route.
+- Medium Route.
+- Easy.
+- Difficult.
+- High Rewards.
+
+The player must not know which route type they are entering before making their choice.
+
+At each branching point:
+
+1. Present three physically distinguishable roads.
+2. Randomly assign the three route types to the available road branches.
+3. Allow the player to choose a direction.
+4. Do not reveal the route category before the player commits.
+5. After the player enters the selected route, display a brief notification.
+
+Examples:
+
+- "You entered the High-Risk Shortcut!"
+- "You entered the Long Reward Route!"
+- "You entered the Balanced Route!"
+
+The notification should appear after the player has committed to the selected path, not before.
+
+It should disappear automatically without blocking gameplay.
+
+### Important Clarification
+
+Randomize the assignment of route types to physical branch directions.
+
+Do not randomly teleport or automatically assign the player to a route.
+
+The player must make the actual steering decision.
+
+### 6.3 Reconnection & Race Continuity
+
+The three paths must reconnect to the main racing course through properly designed merging sections.
+
+Requirements:
+
+- Avoid abrupt teleportation when paths reconnect.
+- Preserve vehicle movement and speed.
+- Avoid overlapping cars or impossible collision states.
+- Avoid spawning vehicles inside obstacles.
+- Preserve race positions and progress.
+- Ensure the AI can select different routes.
+- Ensure all routes lead toward the same overall finish objective.
+
+Use carefully designed merge points and checkpoints.
+
+The route-length differences should be meaningful without creating unintended race-progression errors.
+
+---
+
+# PHASE 7 — NEW ENVIRONMENTAL HAZARDS & OBSTACLE MECHANICS
+
+The branching routes must contain varied environmental challenges.
+
+Do not make every obstacle a static object placed in the middle of the road.
+
+Introduce different hazard behaviors.
+
+## 7.1 Side-Mounted Laser Emitters
+
+Create environmental laser hazards mounted along the right and left sides of the track.
+
+Behavior:
+
+- The player drives normally for a period.
+- A laser emitter activates from the roadside.
+- A laser beam crosses or targets a defined section of the track.
+- The player must react and avoid entering the beam's active zone.
+- After a suitable interval, another laser hazard may appear.
+- The system must not keep firing continuously.
+
+Design requirements:
+
+- Clear visual warning before activation.
+- Distinct emitter and beam appearance.
+- Readable timing.
+- Fair reaction window at high speeds.
+- Collision or damage behavior consistent with the existing obstacle system.
+
+Do not make the laser hazards impossible to avoid.
+
+## 7.2 Moving Side-to-Side Obstacles
+
+Introduce obstacles that move horizontally across the road.
+
+Example behavior:
+
+- The obstacle starts near one side.
+- It moves toward the other side.
+- It continues moving within defined road boundaries.
+- The player must identify the movement pattern and pass safely.
+
+Possible designs include:
+
+- Moving barriers.
+- Mechanical blockers.
+- Sliding obstacle platforms.
+
+Requirements:
+
+- Smooth movement.
+- Predictable movement boundaries.
+- Readable motion patterns.
+- Proper collision detection.
+- No sudden teleportation.
+- No excessive movement speed that makes avoidance impossible.
+
+## 7.3 Retractable Ground Spikes
+
+Introduce a new obstacle type consisting of spikes that emerge from the ground.
+
+Behavior:
+
+1. The spikes remain hidden.
+2. They suddenly rise from the road.
+3. They remain active for approximately 3 seconds.
+4. They retract into the ground.
+5. The system repeats the cycle after a configurable interval.
+
+The player must be able to recognize the warning and react.
+
+Requirements:
+
+- Clear warning before emergence.
+- Smooth rising animation.
+- Approximately 3 seconds of active time.
+- Smooth retraction.
+- Configurable cycle interval.
+- Reliable collision activation and deactivation.
+- No invisible collision while the spikes are hidden.
+
+Do not make the obstacle activate in a way that guarantees a collision with a player who had no reasonable reaction time.
+
+## 7.4 Additional Hazard Variations
+
+Introduce a limited number of additional obstacle variations that complement the three main hazard types.
+
+Suitable examples:
+
+- Rotating mechanical barriers.
+- Timed swinging obstacles.
+- Falling rocks in appropriate environments.
+- Moving road blockers.
+- Short-duration energy barriers.
+
+Use these variations selectively.
+
+Do not overload the track with too many simultaneous hazards.
+
+Each obstacle must have a distinct appearance and recognizable behavior.
+
+## 7.5 Environment-Specific Design
+
+Adapt hazards to the existing environments.
+
+Examples:
+
+- Desert: cacti, sand-related hazards, mechanical barriers, and retractable spikes.
+- Forest: falling branches, moving obstacles, and environmental blockers.
+- Snow: slippery hazard sections, ice-related obstacles, and mechanical barriers.
+
+Do not introduce environmental hazards that visually contradict the existing environment.
+
+Preserve the established environmental art direction.
+
+## 7.6 Hazard Fairness
+
+All hazards must account for:
+
+- Vehicle speed.
+- Reaction distance.
+- Camera perspective.
+- Obstacle visibility.
+- Lane position.
+- Multiplayer synchronization.
+
+Provide adequate warning and visibility.
+
+Do not place unavoidable hazards directly in front of a vehicle at high speed.
+
+---
+
+# PHASE 8 — EXPAND THE RACE DISTANCE FROM 10 KM TO 50 KM
+
+The existing race distance is approximately 10,000 meters.
+
+Change the intended full race distance to:
+
+<escape>50,000 meters — 50 KM</escape>
+
+This is a major gameplay expansion.
+
+Do not simply multiply a displayed distance value by five while leaving the actual track unchanged.
+
+The actual race progression and course structure must support the new distance.
+
+### 8.1 Race Progression
+
+Update all relevant systems:
+
+- Track progression.
+- Race distance calculations.
+- Progress indicators.
+- Finish-line conditions.
+- Race timers.
+- Checkpoints.
+- AI progress.
+- Pickup distribution.
+- Environmental hazard distribution.
+- Branching route generation.
+- Multiplayer race synchronization.
+- Race results.
+
+The game must correctly track a complete 50 km race.
+
+### 8.2 Track Generation & World Management
+
+Do not load an unnecessarily large 50 km world into memory all at once.
+
+Use an architecture appropriate to the existing project.
+
+Where applicable:
+
+- Generate or load track sections progressively.
+- Keep nearby sections active.
+- Release or recycle distant sections.
+- Preload upcoming sections before they become visible.
+- Preserve continuity between track segments.
+- Avoid visible loading interruptions.
+- Avoid sudden object spawning in front of the player.
+- Preserve route branching and merge points.
+
+Use data-driven track segments or procedural generation if compatible with the existing architecture.
+
+### 8.3 Track Variety
+
+A 50 km race must not feel like the same short section repeated five times.
+
+Use controlled variation in:
+
+- Road layout.
+- Curves.
+- Straight sections.
+- Environmental scenery.
+- Branching route placement.
+- Hazard combinations.
+- Collectible distribution.
+- Track segment appearance.
+
+Preserve the existing environment themes and art direction.
+
+### 8.4 Branching Routes Across the 50 KM Course
+
+Introduce multiple branching opportunities across the full course.
+
+Do not place all route choices in one small section.
+
+Distribute them in a controlled manner so that route selection remains an important racing decision.
+
+Each branching event must be generated and synchronized correctly.
+
+Avoid excessive branching that creates unnecessary complexity or performance costs.
+
+### 8.5 Race Length & Pacing
+
+The longer race must remain engaging.
+
+Distribute:
+
+- Fuel pickups.
+- Turbo pickups.
+- Coins.
+- Ammo Canisters.
+- Protection Shields.
+- Electric Shields.
+- Environmental hazards.
+- Branching opportunities.
+
+Avoid long empty sections.
+
+Avoid overwhelming the player with constant hazards or pickups.
+
+Balance the full race experience across all 50 km.
+
+---
+
+# PHASE 9 — NEW PICKUP SPAWN MANAGEMENT
+
+Create a unified, configurable pickup management system while preserving the existing behavior of established collectibles.
+
+It must support:
+
+- Fuel.
+- Turbo.
+- Coins.
+- Ammo Canisters.
+- Protection Shields.
+- Electric Shields.
+
+Each pickup type must have independent rules.
+
+### Requirements
+
+1. Each pickup has its own spawn configuration.
+2. Each pickup has its own collection behavior.
+3. Each pickup has a clear visual identity.
+4. Each pickup has a controlled spawn frequency.
+5. Pickup distribution must work across all route types.
+6. Multiplayer pickup collection must be synchronized.
+7. Collected shared pickups must not be collected repeatedly by different players.
+8. Randomized pickup positions must remain consistent across connected devices.
+
+### Rare Defensive Pickups
+
+Protection Shields and Electric Shields must be substantially rarer than ordinary pickups.
+
+Do not spawn both defensive pickups excessively.
+
+Make their appearance meaningful.
+
+The player should feel that collecting one is a valuable opportunity.
+
+---
+
+# PHASE 10 — UI/UX, HUD & VEHICLE CARD INTEGRATION
+
+The new systems require UI updates.
+
+These must be implemented professionally without damaging the existing design.
+
+## 10.1 Gameplay HUD
+
+Update the gameplay interface to support:
+
+- Existing steering controls.
+- Acceleration.
+- Braking.
+- Turbo.
+- Fuel.
+- Speedometer.
+- Race position.
+- Track progress.
+- Camera controls.
+- Weapon firing.
+- Ammunition count.
+- Protection Shield activation.
+- Electric Shield activation.
+- Active ability indicators.
+- Route-entry notifications.
+
+### Layout Requirements
+
+- Preserve landscape orientation.
+- Preserve responsive behavior across small and large phones and tablets.
+- Respect Android safe areas.
+- Prevent controls from overlapping.
+- Keep important gameplay information visible.
+- Do not obscure the road.
+- Maintain comfortable touch targets.
+- Keep the HUD visually organized.
+- Make weapon and shield buttons visually distinguishable.
+
+The weapon button must remain separate from both defensive ability buttons.
+
+The standard shield button and electric shield button must never be visually confused.
+
+### Button States
+
+Support:
+
+- Not collected.
+- Available for activation.
+- Active.
+- Cooldown or expired, where applicable.
+- Empty ammunition.
+
+Use clear visual feedback.
+
+Do not display active ability buttons as usable when the player has no stored charge.
+
+## 10.2 Vehicle Selection Cards
+
+Update the existing vehicle cards to display the vehicle's weapon identity.
+
+For each vehicle, show:
+
+- Existing vehicle name and appearance.
+- Existing speed and performance information.
+- Weapon name.
+- Weapon icon or visual representation.
+- Short weapon description.
+- Weapon category.
+- Relevant ammunition information where appropriate.
+
+Examples:
+
+- Machine Gun.
+- Blue Laser.
+- Red Laser.
+- Plasma Cannon.
+- Guided Missiles.
+- Heavy Rockets.
+
+Do not remove existing vehicle information.
+
+Do not overcrowd the cards.
+
+Use a clear information hierarchy.
+
+Make the weapon identity a meaningful part of the vehicle selection experience.
+
+### 10.3 New Collectible Visuals
+
+Create distinct visuals for:
+
+- Ammo Canister.
+- Protection Shield.
+- Electric Shield.
+
+All three must be visually distinguishable from existing Fuel, Turbo, and Coin pickups.
+
+### 10.4 Visual Feedback
+
+Use suitable lightweight effects for:
+
+- Weapon firing.
+- Projectile impacts.
+- Obstacle destruction.
+- Shield activation.
+- Electric Shield activation.
+- Shield expiration.
+- Laser hazard activation.
+- Spike emergence.
+- Shortcut failure.
+- Route-entry notifications.
+
+Keep effects polished and readable without excessive screen clutter.
+
+---
+
+# PHASE 11 — MULTIPLAYER COMPATIBILITY
+
+All new systems must work with the existing multiplayer architecture.
+
+This includes:
+
+- All 12 vehicles.
+- Vehicle-specific weapons.
+- Player weapon firing.
+- AI weapon firing.
+- Ammunition collection.
+- Ammunition consumption.
+- Projectile impacts.
+- Vehicle damage.
+- Protection Shield collection and activation.
+- Electric Shield collection and activation.
+- Environmental hazard states.
+- Branching route assignments.
+- Route selection.
+- Checkpoints.
+- Shortcut failure and recovery.
+- Pickup collection.
+- Race progression.
+- 50 km finish conditions.
+
+### Multiplayer Rules
+
+1. All connected players must see consistent shared track and hazard states.
+2. Shared pickups must have unique identifiers.
+3. A shared pickup must only be collected once.
+4. Weapon damage must not be applied multiple times for one impact.
+5. Shield activation and expiration must be synchronized.
+6. Branching route assignments must be consistent across devices.
+7. Players may choose different routes where the track design allows it.
+8. AI opponents must follow the same route and combat rules.
+9. Recovery checkpoints must not create inconsistent player positions.
+10. Preserve the existing offline multiplayer approach.
+
+Do not introduce a requirement for an internet connection.
+
+If a multiplayer mechanic requires a change to the existing synchronization model, explain the dependency and implement the minimum necessary modification.
+
+---
+
+# PHASE 12 — PERFORMANCE & ANDROID OPTIMIZATION
+
+Performance is a mandatory acceptance criterion.
+
+The new systems introduce more projectiles, obstacles, effects, pickups, AI decisions, and track sections.
+
+Do not allow these additions to cause stuttering, memory leaks, or unstable frame rates.
+
+### 12.1 Object Pooling
+
+Where appropriate, use object pooling for frequently reused objects:
+
+- Bullets.
+- Lasers.
+- Missiles.
+- Rockets.
+- Impact effects.
+- Explosion effects.
+- Collectibles.
+- Temporary obstacle effects.
+- Repeated track objects.
+
+Avoid continuously creating and destroying large numbers of objects during gameplay.
+
+### 12.2 Rendering Optimization
+
+- Avoid unnecessary draw calls.
+- Reuse materials and assets where appropriate.
+- Limit expensive real-time lighting and shadows.
+- Control particle counts.
+- Avoid excessive transparency and overlapping effects.
+- Use visibility and distance-based rendering.
+- Avoid rendering distant objects that cannot contribute meaningfully to the current view.
+
+### 12.3 Physics Optimization
+
+- Use efficient collision shapes.
+- Avoid unnecessary complex mesh collisions.
+- Do not continuously simulate distant inactive obstacles.
+- Limit expensive collision checks.
+- Ensure projectile collision detection remains reliable at high speeds.
+- Prevent excessive physics updates.
+
+### 12.4 Track Memory Management
+
+- Reuse track segments where possible.
+- Load upcoming sections progressively.
+- Release distant inactive sections.
+- Avoid retaining unnecessary historical objects.
+- Avoid memory leaks during long races.
+- Monitor memory growth during a complete 50 km race.
+
+### 12.5 Adaptive Quality
+
+If supported by the existing architecture, introduce sensible performance scaling for lower-end Android devices.
+
+Possible adjustments:
+
+- Reduce distant visual detail.
+- Reduce nonessential particle effects.
+- Simplify shadows.
+- Reduce inactive background animations.
+- Maintain important gameplay visibility and collision accuracy.
+
+Never reduce gameplay fairness or hide important hazards to improve performance.
+
+### 12.6 Performance Testing
+
+Test the game during:
+
+- Normal racing.
+- Heavy weapon usage.
+- Multiple simultaneous projectiles.
+- Multiple active environmental hazards.
+- Shield activation.
+- Branching route transitions.
+- Multiplayer combat.
+- Long-distance 50 km races.
+
+Monitor frame rate, CPU usage, memory usage, and loading behavior where tooling permits.
+
+Do not claim that the game is optimized without actual profiling or meaningful device testing.
+
+---
+
+# PHASE 13 — GAMEPLAY BALANCING
+
+The new systems must create strategic gameplay, not an unfair advantage for the strongest vehicle.
+
+### 13.1 Vehicle Progression
+
+Preserve the existing 12-vehicle progression system.
+
+Each vehicle must have:
+
+- Its own weapon identity.
+- A meaningful damage profile.
+- A balanced ammunition capacity.
+- A suitable firing rate.
+- Appropriate defensive interactions.
+
+Higher-tier vehicles may have more powerful weapons, but this must not make lower-tier vehicles completely useless.
+
+### 13.2 Weapon Balance
+
+Balance weapons according to:
+
+- Damage.
+- Firing speed.
+- Ammunition capacity.
+- Projectile behavior.
+- Targeting accuracy.
+- Range.
+- Reload or cooldown behavior.
+
+A powerful rocket should be valuable because of its impact, not because the player can fire unlimited rockets.
+
+### 13.3 AI Balance
+
+AI opponents must:
+
+- Use weapons intelligently.
+- Collect ammunition.
+- Use defensive abilities appropriately.
+- Navigate branching paths.
+- Avoid hazards when possible.
+- Make mistakes sometimes.
+- Remain competitive.
+
+Do not create AI that is impossible to defeat.
+
+Do not guarantee the player's victory.
+
+### 13.4 Route Balance
+
+The three route types must provide meaningful strategic choices:
+
+- Shortcut: less distance, extreme risk.
+- Long route: more distance, better collectible opportunities, comparatively safer.
+- Medium route: moderate distance, moderate hazards, moderate rewards.
+
+No route should become an obviously dominant choice in every situation.
+
+Tune the routes through repeated race testing.
+
+---
+
+# PHASE 14 — TESTING & ACCEPTANCE CRITERIA
+
+Do not consider this task complete merely because the project compiles.
+
+Test the actual gameplay systems.
+
+## A. Weapon System
+
+- Verify all 12 vehicles have their correct weapon identities.
+- Verify each weapon fires correctly.
+- Verify each weapon has its configured ammunition capacity.
+- Verify ammunition decreases correctly.
+- Verify Ammo Canister collection refills ammunition.
+- Verify weapons interact correctly with destructible obstacles.
+- Verify weapons affect AI vehicles correctly.
+- Verify higher-tier weapons have appropriate damage.
+- Verify weapon controls work in landscape mode.
+
+## B. AI Combat
+
+- Verify AI opponents use their vehicle-specific weapons.
+- Verify AI collects ammunition.
+- Verify AI does not fire with empty ammunition.
+- Verify AI targeting works.
+- Verify AI can miss.
+- Verify AI combat does not create unfair race outcomes.
+
+## C. Standard Shield
+
+- Verify the pickup is collectible.
+- Verify collection creates an available activation charge.
+- Verify the activation button appears correctly.
+- Verify pressing the button activates protection.
+- Verify protection works against all applicable weapon attacks.
+- Verify the shield expires correctly.
+
+## D. Electric Shield
+
+- Verify collection and manual activation.
+- Verify the separate activation button.
+- Verify the approximately 5-second duration.
+- Verify weapon protection.
+- Verify obstacle protection and safe passage.
+- Verify electrical effects against nearby vehicles.
+- Verify opponents recover after temporary disruption.
+
+## E. Branching Routes
+
+Test all three route types.
+
+- Verify three physical paths appear at each branching point.
+- Verify route assignments are randomized.
+- Verify there are no route-category signs before entry.
+- Verify the notification appears only after entering the route.
+- Verify the player controls route selection.
+- Verify all paths reconnect correctly.
+- Verify route progress remains correct.
+- Verify AI can navigate the branches.
+
+## F. Shortcut Penalty
+
+- Test obstacle collision early in the shortcut.
+- Test collision in the middle.
+- Test collision near the end.
+- Verify all qualifying failures return the player to the shortcut entrance checkpoint.
+- Verify the rest of the 50 km race is preserved.
+
+## G. Environmental Hazards
+
+- Test side-mounted lasers.
+- Test moving obstacles.
+- Test retractable spikes.
+- Verify the 3-second spike active period.
+- Verify warning signals.
+- Verify collision timing.
+- Verify the obstacles remain visible at high speed.
+- Verify no hidden or permanently active collision states.
+
+## H. 50 KM Race
+
+- Verify the actual race distance is approximately 50,000 meters.
+- Verify progress indicators.
+- Verify AI race progress.
+- Verify route transitions.
+- Verify collectible distribution.
+- Verify finish conditions.
+- Verify race results.
+- Verify memory remains stable during the full race.
+
+## I. Multiplayer
+
+- Test all new weapon interactions.
+- Test both defensive abilities.
+- Test shared ammunition pickups.
+- Test route choices.
+- Test environmental hazards.
+- Test shortcut failure and recovery.
+- Verify consistent state across connected devices.
+
+## J. UI/UX
+
+- Test the new HUD on compact landscape phones.
+- Test larger landscape phones.
+- Test tablets.
+- Test touch controls.
+- Test all new ability button states.
+- Test vehicle selection cards.
+- Verify that no UI elements overlap or leave the screen.
+- Verify that the road remains sufficiently visible.
+
+---
+
+# STRICT IMPLEMENTATION RULES
+
+These requirements are mandatory.
+
+1. Do not rebuild Heroes Race from scratch.
+2. Do not replace the existing game architecture unnecessarily.
+3. Do not delete existing features.
+4. Do not remove any of the 12 vehicles.
+5. Do not remove existing camera modes.
+6. Do not remove One-Handed Mode.
+7. Do not remove existing multiplayer functionality.
+8. Do not remove existing environments.
+9. Do not remove existing Fuel, Turbo, or Coin systems.
+10. Do not change existing race reward values without explicit justification.
+11. Do not change unrelated steering, collision, or engine-audio improvements from previous work.
+12. Do not redesign the entire interface.
+13. Do not introduce unrelated features outside this scope.
+14. Do not add an internet dependency to offline multiplayer.
+15. Do not sacrifice performance for visual effects.
+16. Do not use unnecessary external dependencies.
+17. Preserve Android compatibility and the existing Capacitor configuration.
+18. Preserve existing user data and progression.
+19. Keep all new systems configurable and maintainable.
+20. Do not make assumptions about the game engine without inspecting the project.
+
+If any existing feature must be modified to support the new systems, make the smallest necessary change and document it.
+
+If a requested feature conflicts with an existing technical limitation, explain the conflict and propose a compatible implementation instead of silently removing functionality.
+
+---
+
+# FINAL DELIVERY REPORT
+
+After implementation, provide a detailed report covering:
+
+1. Existing architecture inspected.
+2. New systems implemented.
+3. All 12 vehicle weapon configurations.
+4. Weapon damage and ammunition balancing.
+5. AI combat behavior.
+6. Standard Shield implementation.
+7. Electric Shield implementation.
+8. Three branching route implementations.
+9. Random route assignment behavior.
+10. Environmental hazard types and timing.
+11. Shortcut checkpoint and recovery behavior.
+12. 50 km track implementation.
+13. Pickup distribution changes.
+14. HUD and vehicle-card changes.
+15. Multiplayer synchronization changes.
+16. Performance optimizations.
+17. Actual tests performed and their results.
+18. Remaining limitations or unverified functionality.
+
+Clearly distinguish between:
+
+- Fully implemented and tested.
+- Implemented but not fully tested.
+- Not implemented, with a technical explanation.
+
+Do not claim successful builds, tests, or multiplayer validation unless they were actually performed.
+
+The final objective is to evolve Heroes Race into a polished, technically stable, feature-rich combat racing experience where racing skill, route selection, vehicle progression, weapon strategy, defensive abilities, and environmental awareness all matter.
+
+**Preserve the identity of Heroes Race. Improve the existing game rather than replacing it.**

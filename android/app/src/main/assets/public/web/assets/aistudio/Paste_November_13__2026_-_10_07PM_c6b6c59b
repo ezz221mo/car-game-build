@@ -1,0 +1,1454 @@
+Ezzaldin Mohmmed:
+Champions Race – Major Gameplay, Racing Simulation, Vehicle Collection, Audio & UI Upgrade
+
+You are acting as a Senior Game Developer, Gameplay Systems Engineer, 2D Racing Game Designer, Pixel Art Artist, Physics Engineer, Audio Engineer, and Mobile Game Optimization Specialist.
+
+Your task is to significantly upgrade the existing Android racing game:
+
+سباق الأبطال (Champions Race)
+
+This is an existing 2D Pixel Art racing game built with web technologies and packaged for Android using Capacitor.
+
+You must implement all the requirements below directly in the existing project.
+
+This is a substantial upgrade involving the racing simulation, vehicle system, track rendering, speed mechanics, cockpit experience, audio, vehicle selection screen, and overall visual quality.
+
+The objective is to make the game feel much more professional, exciting, responsive, and closer to a polished arcade racing game.
+
+---
+
+PART 1 – PROJECT INSPECTION AND IMPLEMENTATION RULES
+
+Before modifying anything:
+
+1. Inspect the complete project structure.
+2. Identify the actual game engine, rendering technology, physics implementation, animation system, audio implementation, and input handling.
+3. Inspect the existing car selection system, vehicle data, racing simulation, AI behavior, track generation, camera system, cockpit view, HUD, speed boost mechanics, and race results screen.
+4. Identify existing reusable components and assets.
+5. Understand how the current six-car racing system works before expanding it to twelve cars.
+6. Identify potential performance limitations on Android devices.
+
+Critical implementation rules
+
+- Preserve the existing project architecture whenever possible.
+- Do not rebuild the game from scratch.
+- Do not unnecessarily migrate the project to another game engine.
+- Do not remove existing gameplay features.
+- Preserve the three existing environments: Ice, Desert, and Green Forest.
+- Preserve the existing fuel collection system and its fairness improvements.
+- Preserve the two existing camera modes: Top-Down and Cockpit.
+- Preserve the existing steering wheel and its touch interaction.
+- Preserve the existing collision mechanics.
+- Preserve the existing race completion and results systems.
+- Maintain the existing Android and Capacitor build workflow.
+- Do not introduce unrelated changes.
+- Do not use placeholder graphics or fake functionality as a substitute for implementation.
+
+Implementation priority
+
+Follow this order:
+
+1. Remove the permanently visible race timer and move race duration to the results screen.
+2. Expand the racing system from 6 to 12 cars.
+3. Improve the shared road and track rendering.
+4. Improve speed boost mechanics and distribution.
+5. Improve the cockpit view and steering wheel.
+6. Improve obstacle and speed pickup visibility.
+7. Upgrade vehicle graphics and create 12 distinct vehicle designs.
+8. Upgrade vehicle selection UI into a horizontal carousel.
+9. Improve driving physics, acceleration, steering, and movement.
+10. Upgrade sound design and audio behavior.
+11. Perform comprehensive testing and generate the final Android build.
+
+---
+
+PART 2 – RACE TIMER: REMOVE THE LIVE TIMER AND SHOW TOTAL RACE TIME IN RESULTS
+
+The current game displays a continuously running race timer.
+
+I no longer want this timer to appear anywhere during active gameplay.
+
+Required behavior
+
+- Completely remove the visible live race timer from the gameplay interface.
+- Do not display it in the center.
+- Do not display it on the left or right.
+- Do not display it in the Top-Down camera.
+- Do not display it in the Cockpit camera.
+- Do not leave an empty timer container or unnecessary UI space.
+
+However, the game must continue tracking race duration internally.
+
+Final race results screen
+
+When the entire race finishes, display the total time taken to complete the race inside the final results card.
+
+The results screen should include:
+
+Ezzaldin Mohmmed:
+- The race completion time.
+- The winning car and its driver or racer identity, where applicable.
+- All twelve final race positions.
+- The complete ranking from 1st through 12th.
+- The selected vehicle of each racer, where appropriate.
+- Existing race statistics and results information.
+
+Format the race duration clearly, for example:
+
+"02:34.58"
+
+Use minutes, seconds, and optionally milliseconds or centiseconds.
+
+Important
+
+The race duration must represent the actual elapsed time from the official race start to race completion.
+
+Do not calculate the duration using an estimated value or a fixed placeholder.
+
+The timer must be hidden during gameplay but accurately available to the results system.
+
+---
+
+PART 3 – EXPAND THE RACE FROM 6 TO 12 CARS
+
+Expand the existing racing system from six cars to twelve cars.
+
+This must be a real gameplay expansion, not simply displaying twelve decorative car sprites.
+
+All twelve cars must participate in the race simulation.
+
+3.1 Starting Grid Formation
+
+Organize the twelve cars into three consecutive starting rows:
+
+- Row 1: Four cars.
+- Row 2: Four cars.
+- Row 3: Four cars.
+
+Total: 12 racing cars.
+
+The starting formation should look organized and visually balanced.
+
+The cars should be arranged four across, with four more behind them, and another four behind those.
+
+Important road-width requirement
+
+Preserve the existing road width.
+
+Do not automatically make the road extremely wide just to fit twelve cars.
+
+Instead:
+
+- Calculate appropriate horizontal spacing.
+- Adjust the car sprite scale if necessary.
+- Keep the cars visually separated.
+- Avoid overlapping car sprites.
+- Maintain consistent vertical spacing between starting rows.
+- Ensure all twelve vehicles fit within the available road boundaries.
+
+The result should look like a professional racing starting grid.
+
+3.2 Race Countdown and Simultaneous Start
+
+Implement or improve the starting countdown.
+
+The starting sequence should be:
+
+3 → 2 → 1 → GO!
+
+During the countdown:
+
+- All twelve cars must remain in their starting positions.
+- The countdown should be clearly visible.
+- Add suitable countdown sound effects.
+- Use a visually engaging GO animation or indicator.
+
+When GO appears:
+
+- All twelve cars begin racing.
+- AI cars start moving according to their individual behavior.
+- The player can control their selected car immediately.
+- The race timer starts internally at the official GO moment.
+- No car should receive an unfair early start.
+
+3.3 Twelve-Car Race Simulation
+
+All twelve cars must participate in the same race.
+
+Implement:
+
+- Individual car positions.
+- Independent movement and steering.
+- AI driving behavior.
+- Overtaking behavior.
+- Collision handling.
+- Speed differences.
+- Race progress tracking.
+- Position and ranking calculations.
+- Race completion detection.
+
+The final ranking must correctly identify all twelve finishing positions.
+
+Do not continue using hardcoded six-car assumptions in the race logic, results screen, or vehicle selection system.
+
+Search the entire project for six-car limitations and update every relevant system.
+
+3.4 AI Behavior and Race Balance
+
+Improve the AI behavior so that twelve cars can compete naturally.
+
+AI cars should:
+
+- Follow the same shared racing road.
+- Avoid unnecessary overlapping.
+- React to nearby vehicles.
+- Attempt overtaking when there is sufficient space.
+- Avoid constantly driving in identical patterns.
+- Respond appropriately to obstacles.
+- Use speed boosts when available, if supported by the existing mechanics.
+- Have balanced and believable performance.
+
+Do not make the first two cars permanently dominant.
+
+Race results should be determined by actual race progression and performance.
+
+The player should have a reasonable opportunity to finish in any position, including first place.
+
+---
+
+PART 4 – ONE SHARED RACING ROAD, NOT SEPARATE ROADS OR INDIVIDUAL LANES
+
+This is a very important visual and gameplay correction.
+
+The current road presentation makes the racing area appear divided into several individual roads or separate paths.
+
+Ezzaldin Mohmmed:
+I do not want every car to look like it has its own road.
+
+I want all twelve cars to compete on ONE shared asphalt racing road.
+
+4.1 Road Design
+
+Create one continuous shared road.
+
+The road should have:
+
+- A consistent asphalt surface.
+- A recognizable central white road marking.
+- Clean road boundaries.
+- Appropriate road-edge details.
+- Natural environmental scenery on both sides.
+- A coherent racing-track appearance.
+
+The road must look like one real road used by all racing cars.
+
+Do not create six separate narrow roads.
+
+Do not create individual road paths for each vehicle.
+
+Do not visually separate each car into its own isolated corridor.
+
+Movement and overtaking
+
+Cars must still be able to:
+
+- Move left.
+- Move right.
+- Change their lateral position.
+- Overtake other cars.
+- Avoid obstacles.
+- Compete for available road space.
+
+The difference is that all cars must share the same continuous road surface.
+
+Their lateral movement must happen within the boundaries of that shared road.
+
+Road markings
+
+Use appropriate white road markings, such as:
+
+- A clear central white marking.
+- Subtle road-edge lines.
+- Additional realistic road details where appropriate.
+
+Avoid excessive lane markings that make the road appear divided into multiple independent roads.
+
+4.2 Apply to Both Camera Modes
+
+This road redesign must work in:
+
+1. Top-Down View.
+2. Cockpit View.
+
+In Top-Down View:
+
+- The player should clearly see the single shared asphalt road.
+- All twelve cars should appear on the same road.
+- The road should remain visually consistent as it scrolls.
+
+In Cockpit View:
+
+- The player should see the same road from the driver's perspective.
+- The road must extend naturally toward the horizon.
+- The central road marking must be clearly visible.
+- Other cars must appear on the same shared road.
+- Obstacles must remain positioned correctly relative to the road.
+
+Do not implement two unrelated road systems for the two camera modes.
+
+Both views must represent the same underlying race track.
+
+4.3 Preserve Existing Gameplay Elements
+
+Keep the existing:
+
+- Environmental obstacles.
+- Fuel pickups.
+- Speed boost pickups.
+- Road progression.
+- Race distance.
+- Collision mechanics.
+
+They must all work correctly with the redesigned shared road.
+
+---
+
+PART 5 – SPEED BOOST SYSTEM: STRONGER STACKING, LONGER DURATION, AND LIMITED PICKUPS
+
+Improve the existing speed boost pickup system.
+
+The current speed boost mechanic needs better progression, balance, and visual distribution.
+
+The objective is to make collecting multiple speed boosts exciting and rewarding.
+
+5.1 Stacking Speed Boosts
+
+Currently, collecting speed boosts increases speed, but I want consecutive pickups to produce a stronger acceleration effect.
+
+Example:
+
+Assume the normal driving speed is approximately:
+
+"214 km/h"
+
+After collecting the first speed boost:
+
+"260 km/h"
+
+After collecting a second speed boost while the first boost is still active:
+
+"300 km/h"
+
+These are illustrative targets, not mandatory hardcoded values.
+
+Implement a configurable stacking system that increases the effective speed when the player collects additional boosts.
+
+Required behavior
+
+- The first pickup increases speed noticeably.
+- A second consecutive pickup increases speed further.
+- Additional pickups can increase speed through controlled boost levels.
+- The system should feel rewarding and responsive.
+- Avoid sudden unrealistic speed jumps.
+- Introduce a reasonable maximum speed cap.
+- Make the boost progression configurable.
+
+If the player collects another boost before the previous boost expires, the new pickup should strengthen the active boost instead of simply resetting it to the original boost level.
+
+5.2 Speed Boost Duration
+
+Increase the duration of the speed boost.
+
+The current duration is approximately three seconds.
+
+Increase it to a configurable duration between five and seven seconds.
+
+Suggested initial configuration:
+
+Ezzaldin Mohmmed:
+- First boost: 5 seconds.
+- Additional stacked boost: increase the boost level and optionally extend its remaining duration.
+- Maximum duration: configurable and balanced.
+
+The boost should not disappear immediately after collection.
+
+The player should have enough time to feel and use the increased speed.
+
+5.3 Limited Speed Boost Pickup Count
+
+Speed boost pickups must become less frequent.
+
+I want approximately:
+
+5 to 6 speed boost pickups across the entire race track.
+
+Requirements:
+
+- Distribute them across different sections of the track.
+- Do not place them next to one another.
+- Maintain meaningful distances between pickups.
+- Avoid placing all pickups at the beginning.
+- Avoid excessive spawning.
+- Do not make the track visually crowded with speed boosts.
+
+The system should create occasional exciting opportunities rather than constantly giving the player maximum speed.
+
+5.4 Fair Distribution
+
+Make sure the speed boost system does not unfairly favor only the leading car.
+
+Consider the existing fair-distribution architecture used for fuel pickups.
+
+Every racing car should have a reasonable opportunity to encounter speed boosts during the race.
+
+The final distribution should remain limited and balanced.
+
+5.5 Speed Feedback and Visual Effects
+
+Improve the feedback when the player collects a speed boost.
+
+Add appropriate effects such as:
+
+- A short acceleration animation.
+- A subtle speed trail.
+- A suitable engine sound change.
+- A brief visual indication of the active boost.
+- A clear speed increase on the HUD.
+- Appropriate environmental motion or speed-line effects.
+
+Do not use excessive screen effects that make the road or obstacles difficult to see.
+
+---
+
+PART 6 – SPEED DISPLAY: CENTERED AT THE BOTTOM OF THE SCREEN
+
+Improve the speedometer position.
+
+The current speed display must be centered horizontally at the bottom of the screen.
+
+This must apply to both camera modes.
+
+6.1 Top-Down View
+
+In Top-Down View:
+
+- Keep the left and right steering controls in their existing correct positions.
+- Position the current speed display in the exact horizontal center at the bottom.
+- Keep it visually separated from the controls.
+- Ensure it does not overlap with important gameplay elements.
+
+6.2 Cockpit View
+
+In Cockpit View:
+
+- Keep the steering wheel on the LEFT.
+- Keep the existing fuel control on the RIGHT.
+- Position the speed display in the CENTER of the lower dashboard/HUD area.
+- Make it visually appear integrated with the cockpit dashboard.
+- Keep the speed information readable.
+- Do not place the speed display underneath the steering wheel or fuel control.
+
+Speed information
+
+Display the current speed in km/h.
+
+Example:
+
+"214 KM/H"
+
+The value must update based on the actual vehicle speed.
+
+It must respond immediately to:
+
+- Acceleration.
+- Deceleration.
+- Speed boosts.
+- Collisions.
+- Other existing movement effects.
+
+Do not display a fixed or decorative speed value.
+
+---
+
+PART 7 – COCKPIT VIEW: IMPROVED DRIVER EXPERIENCE
+
+Improve the existing Cockpit View substantially.
+
+The current cockpit experience needs more detailed graphics, smoother steering interaction, and better visibility.
+
+7.1 Steering Wheel Graphics
+
+Redesign the steering wheel while preserving its existing touch functionality.
+
+The steering wheel should look like a detailed racing steering wheel.
+
+Add recognizable details such as:
+
+- A clearly defined outer rim.
+- A central hub.
+- Steering spokes.
+- Inner grip details.
+- Small control buttons where appropriate.
+- Shading and highlights.
+- Clear pixel outlines.
+- A coherent material appearance.
+
+It should look like a professionally designed Pixel Art racing steering wheel.
+
+Do not make it excessively complicated or visually noisy.
+
+Maintain the existing Pixel Art style.
+
+7.2 Steering Wheel Animation and Smoothness
+
+The steering wheel currently feels difficult and somewhat rough to move.
+
+Improve the interaction.
+
+Required behavior:
+
+Ezzaldin Mohmmed:
+- The wheel must respond immediately to touch input.
+- Dragging left must steer left.
+- Dragging right must steer right.
+- Wheel rotation must follow touch movement smoothly.
+- Use appropriate steering sensitivity.
+- Apply a gradual return-to-center animation after release.
+- Avoid sudden jumps in wheel rotation.
+- Avoid overly stiff or excessively sensitive steering.
+- Make the steering movement feel natural.
+
+Use smooth interpolation or a suitable spring/damping model.
+
+The player must be able to make small corrections as well as stronger steering movements.
+
+The car should respond smoothly to the wheel instead of instantly jumping between positions.
+
+7.3 More Professional Cockpit Design
+
+Improve the overall cockpit environment.
+
+Consider:
+
+- Better dashboard proportions.
+- A recognizable windshield frame.
+- Improved dashboard shading.
+- More detailed steering column.
+- Better cockpit depth.
+- Subtle interior shadows.
+- Clear separation between foreground controls and the road.
+
+The cockpit should look like the player is actually sitting inside a racing car.
+
+Do not allow the cockpit graphics to block the road.
+
+---
+
+PART 8 – OBSTACLE AND SPEED PICKUP VISIBILITY IN COCKPIT VIEW
+
+Currently, obstacles and speed pickups are difficult to see in Cockpit View.
+
+The player cannot always recognize them early enough to react.
+
+This must be fixed.
+
+8.1 Obstacle Visibility
+
+Improve the rendering of obstacles from the driver's perspective.
+
+Requirements:
+
+- Obstacles must be clearly recognizable.
+- They must have appropriate size and proportions.
+- Their position relative to the road must be accurate.
+- Their depth and distance must be visually understandable.
+- They must become more visible as the player approaches them.
+- They must not disappear behind cockpit elements.
+- They must not be hidden by environmental scenery.
+
+Use appropriate perspective scaling:
+
+- Distant obstacles should appear smaller.
+- Approaching obstacles should gradually increase in size.
+- Nearby obstacles should be clearly visible.
+- Their position should match their actual collision position.
+
+The visual representation must accurately match the underlying collision system.
+
+8.2 Speed Boost Visibility
+
+Apply similar improvements to speed boost pickups.
+
+The player must be able to recognize speed boost objects from a distance.
+
+Requirements:
+
+- Use a clear and distinctive visual design.
+- Give speed boosts a recognizable silhouette.
+- Use suitable contrast against the road.
+- Use subtle visual highlights or animation.
+- Scale them appropriately based on distance.
+- Make them clearly collectible.
+
+Do not use excessive glowing effects that obscure their shape.
+
+8.3 Environmental Obstacles
+
+Preserve the environment-specific obstacle rules:
+
+- Ice: Snowmen and icy hazards.
+- Desert: Sand-related hazards.
+- Green Forest: Trees.
+
+Make each obstacle visually clear in both camera modes.
+
+8.4 Perspective and Collision Accuracy
+
+The most important requirement is consistency between visuals and gameplay.
+
+If an obstacle appears directly in front of the player's car, the collision system must recognize the same position.
+
+Do not allow:
+
+- Invisible collisions.
+- Visual collisions without actual collision detection.
+- Obstacles appearing far away while their collision boxes are already close.
+- Objects passing through the cockpit view incorrectly.
+
+The Cockpit View must provide fair and readable gameplay.
+
+---
+
+PART 9 – MAJOR VEHICLE GRAPHICS UPGRADE: TWELVE DISTINCT CAR DESIGNS
+
+This is another major visual requirement.
+
+I do not want twelve cars that are essentially the same vehicle with twelve different paint colors.
+
+I want twelve genuinely different racing vehicle designs.
+
+The cars should have distinct shapes, proportions, body structures, and visual identities.
+
+9.1 Vehicle Design Direction
+
+Use a professional Formula-style racing design direction.
+
+The twelve vehicles may all belong to the same broad Formula Racing category, but their actual designs must be visibly different.
+
+Create variations in:
+
+Ezzaldin Mohmmed:
+- Front wing shape.
+- Rear wing design.
+- Nose shape.
+- Front and rear body proportions.
+- Sidepod structure.
+- Tire size and appearance.
+- Wheel design.
+- Cockpit structure.
+- Engine cover.
+- Rear diffuser.
+- Aerodynamic details.
+- Body panels.
+- Decorative elements.
+
+Some cars can have more aggressive aerodynamic styling.
+
+Others can have compact bodies, wider front wings, distinctive rear structures, or unique sidepod designs.
+
+Creative direction
+
+You may introduce creative racing-inspired details, such as:
+
+- Wing-like aerodynamic structures.
+- Distinctive rear fins.
+- Aggressive front splitters.
+- Unusual wheel configurations.
+- Futuristic bodywork.
+- Racing-inspired mechanical details.
+
+However, the cars must remain recognizable as racing vehicles.
+
+Do not make every car look like a dinosaur, dragon, animal, or fantasy creature.
+
+The primary objective is unique racing car design, not fantasy character design.
+
+9.2 Pixel Art Quality
+
+All twelve cars must maintain the existing Pixel Art visual direction.
+
+Requirements:
+
+- Clear pixel outlines.
+- Consistent pixel density.
+- Detailed bodywork.
+- Visible wheels.
+- Clear front and rear structures.
+- Recognizable aerodynamic components.
+- Appropriate shading.
+- Highlights and shadows.
+- Consistent proportions.
+- Strong visual identity.
+
+Make the cars look more polished and professional than the existing designs.
+
+Do not use blurry images or stretched sprites.
+
+9.3 Vehicle Names and Identities
+
+Every car must have a unique name.
+
+Do not identify cars only by color.
+
+Create twelve memorable racing-inspired names.
+
+Suggested naming direction:
+
+- Race 41
+- Turbo 99
+- Falcon X
+- Velocity R
+- Nitro V8
+- Apex 07
+- Storm GT
+- Phantom RS
+- Titan R
+- Vortex 12
+- Blaze F1
+- Thunder X
+
+These are examples only. You may create better names.
+
+Each car should have:
+
+- A unique name.
+- A distinct vehicle design.
+- A unique visual identity.
+- Its own vehicle preview.
+- Its own selectable vehicle data.
+
+Names should be displayed clearly in the vehicle selection interface.
+
+9.4 Meaningful Differences
+
+The twelve vehicles should not differ only in appearance if the existing game supports vehicle statistics.
+
+Consider introducing balanced differences in:
+
+- Acceleration.
+- Maximum speed.
+- Steering responsiveness.
+- Handling stability.
+- Boost efficiency.
+
+Keep these differences relatively balanced.
+
+Do not create one vehicle that is objectively superior in every category.
+
+If vehicle statistics are not currently supported, prioritize visual differences and do not introduce unnecessary complexity.
+
+9.5 Consistency Across the Game
+
+Every vehicle must render correctly in:
+
+- Vehicle selection.
+- Starting grid.
+- Top-Down gameplay.
+- Cockpit-related views where applicable.
+- Race results.
+- Any existing vehicle preview component.
+
+Do not create twelve selection-only illustrations while the actual race continues using the same six old vehicle sprites.
+
+The selected vehicle must be the same vehicle used during gameplay.
+
+---
+
+PART 10 – VEHICLE SELECTION SCREEN: HORIZONTAL CAROUSEL WITH TOUCH SWIPING
+
+Redesign the existing vehicle selection screen.
+
+The current layout displays vehicles in a two-column card grid:
+
+- Two cards on the first row.
+- Two cards underneath.
+- More rows below.
+
+I no longer want this layout.
+
+I want a clean horizontal vehicle selection experience.
+
+10.1 Horizontal Layout
+
+Display the twelve vehicle cards in ONE horizontal row.
+
+The user should be able to swipe horizontally to browse all twelve cars.
+
+Do not use a two-column grid.
+
+Do not arrange the vehicles into multiple vertical rows.
+
+Use a horizontally scrollable carousel or equivalent touch-friendly layout.
+
+10.2 Touch Interaction
+
+Support natural finger swiping on Android.
+
+Requirements:
+
+- Swipe left to browse forward through the vehicle collection.
+
+Ezzaldin Mohmmed:
+- Swipe right to browse backward.
+- Allow the user to reach all twelve vehicles.
+- Use smooth scrolling.
+- Use snapping or controlled card alignment.
+- Avoid accidental vertical scrolling.
+- Keep card spacing consistent.
+- Ensure the carousel works on small mobile screens.
+
+The carousel should feel like browsing a collection of racing vehicles.
+
+10.3 Vehicle Cards
+
+Each vehicle card should include:
+
+- Vehicle preview.
+- Unique vehicle name.
+- Selected/unselected visual state.
+- Relevant vehicle statistics if supported.
+- Clear selection feedback.
+
+The selected vehicle must be visually distinguishable.
+
+Do not use color alone to indicate selection.
+
+10.4 Header and Empty Space Above the Carousel
+
+Use the available empty space above the vehicle carousel to display a professional heading.
+
+Suggested Arabic heading:
+
+اختر سيارة السباق المناسبة لك
+
+Suggested supporting text:
+
+استعرض السيارات واختر تصميمك المفضل قبل الانطلاق.
+
+The heading must be visually balanced and properly aligned with the Arabic interface.
+
+Keep the layout clean.
+
+Do not allow the heading to occupy too much vertical space.
+
+10.5 Start Race Action
+
+Add or preserve a clearly visible start-race button.
+
+Suggested Arabic text:
+
+ابدأ السباق
+
+The button must:
+
+- Use the currently selected vehicle.
+- Start the existing race flow.
+- Preserve the selected vehicle throughout the race.
+- Work correctly with all twelve vehicle designs.
+
+10.6 Selection Behavior
+
+- Only one player vehicle can be selected at a time.
+- Changing selection must immediately update the selected preview.
+- The selected car must be the one used during gameplay.
+- The selection must not reset unexpectedly when swiping.
+- Do not make the user select a vehicle by color.
+- All twelve vehicles must be accessible.
+
+---
+
+PART 11 – PROFESSIONAL DRIVING PHYSICS AND MOVEMENT
+
+Improve the overall driving feel.
+
+The cars should feel more responsive, smoother, and more convincing.
+
+The goal is a polished arcade racing experience with believable driving behavior.
+
+11.1 Acceleration and Deceleration
+
+Improve the relationship between:
+
+- Current speed.
+- Acceleration.
+- Deceleration.
+- Speed boosts.
+- Steering.
+- Collisions.
+
+Avoid instant unrealistic changes in speed.
+
+Use appropriate acceleration and deceleration curves.
+
+The vehicle should gradually accelerate and decelerate where appropriate.
+
+11.2 Steering Physics
+
+Improve steering behavior.
+
+Requirements:
+
+- Smooth left and right movement.
+- Consistent steering response.
+- Appropriate steering sensitivity.
+- Controlled lateral movement.
+- Natural return toward the desired driving direction.
+- No sudden position jumps.
+- No excessive sideways sliding.
+
+11.3 Vehicle Motion
+
+Add appropriate visual feedback:
+
+- Subtle body movement.
+- Small suspension-like reactions.
+- Appropriate wheel animation where possible.
+- Controlled movement during collisions.
+- Slight body tilt or lean during strong steering.
+- Better movement transitions during acceleration.
+
+These effects must remain subtle and compatible with Pixel Art.
+
+11.4 Arcade Realism
+
+The game should remain an accessible arcade racing game.
+
+Do not attempt to simulate every detail of a professional motorsport simulator.
+
+Prioritize:
+
+- Responsiveness.
+- Readability.
+- Stable movement.
+- Fair collisions.
+- Consistent speed.
+- Enjoyable control.
+- Performance on Android.
+
+11.5 Frame-Rate Independent Movement
+
+Make sure the movement system is not dependent on a fixed number of frames per second.
+
+Use elapsed time or delta-time-based movement calculations.
+
+The same control input should produce consistent movement across different device performance levels.
+
+Avoid physics instability when the frame rate drops.
+
+---
+
+PART 12 – COMPLETE AUDIO SYSTEM UPGRADE
+
+The current sound experience is not good enough.
+
+Improve the audio system throughout the game.
+
+The goal is to make the game sound more professional, responsive, and immersive.
+
+12.1 Engine Sound
+
+Create or integrate a suitable racing engine sound system.
+
+The engine sound should respond dynamically to vehicle behavior.
+
+Requirements:
+
+Ezzaldin Mohmmed:
+- Engine sound changes with vehicle speed.
+- Engine pitch increases during acceleration.
+- Engine pitch decreases during deceleration.
+- Engine sound responds to speed boosts.
+- Different engine states should be distinguishable.
+- Avoid abrupt or unpleasant pitch changes.
+- Avoid repetitive audio loops that sound obviously artificial.
+
+The engine should sound like a racing vehicle rather than a generic continuous noise.
+
+12.2 Additional Sound Effects
+
+Improve or add suitable sound effects for:
+
+- Race countdown.
+- GO/start signal.
+- Engine acceleration.
+- Engine deceleration.
+- Gear shifting, if supported.
+- Tire friction or tire squeal during strong steering.
+- Car-to-car collisions.
+- Obstacle collisions.
+- Fuel collection.
+- Speed boost collection.
+- Speed boost activation.
+- Race completion.
+- Winning and final results.
+
+Each sound should have appropriate volume and timing.
+
+12.3 Speed-Responsive Audio
+
+The sound system must react to the actual vehicle state.
+
+Examples:
+
+- Normal speed: normal engine pitch.
+- Accelerating: gradually increasing engine pitch.
+- High speed: stronger and higher engine sound.
+- Active speed boost: enhanced engine sound or a subtle boost layer.
+- Deceleration: gradually decreasing engine pitch.
+- Collision: short impact sound.
+
+Do not simply play the same engine audio file repeatedly for every situation.
+
+12.4 Audio Mixing
+
+Use proper audio management.
+
+Requirements:
+
+- Avoid multiple engine loops playing simultaneously for the same car.
+- Prevent overlapping sound effects from becoming excessively loud.
+- Use smooth volume transitions.
+- Keep important gameplay sounds audible.
+- Avoid clipping and distortion.
+- Control sound effect volume independently where appropriate.
+- Ensure sound playback works correctly on Android WebView.
+
+12.5 Audio Settings
+
+If the game already has sound settings, preserve and improve them.
+
+Otherwise, add simple sound controls where appropriate:
+
+- Master volume.
+- Sound effects volume.
+- Music volume, if background music exists.
+- Mute/unmute.
+
+Do not force music or sound to play before the user has interacted with the game.
+
+Respect Android and browser audio playback restrictions.
+
+12.6 Audio Library Recommendations
+
+Inspect the current audio implementation before selecting a library.
+
+Recommended options:
+
+Howler.js
+
+- Suitable for managing game sound effects.
+- Supports audio sprites.
+- Supports playback control and volume management.
+- Supports Web Audio with HTML5 Audio fallback.
+
+Web Audio API
+
+- Use for dynamic engine audio processing.
+- Use gain nodes for volume control.
+- Use filters where appropriate.
+- Use pitch/rate control and audio modulation where technically suitable.
+- Use stereo panning or spatial audio when appropriate.
+
+Do not install both systems unnecessarily.
+
+Howler.js may handle general audio playback while the Web Audio API handles more advanced dynamic audio behavior.
+
+Choose the simplest reliable architecture.
+
+---
+
+PART 13 – RECOMMENDED LIBRARIES AND TECHNICAL IMPLEMENTATION
+
+Before installing any library, inspect the current dependencies and game engine.
+
+Do not install every library listed below automatically.
+
+Choose only the tools that solve an actual problem in the existing project.
+
+13.1 Physics and Collision
+
+If the project already uses Phaser:
+
+- Prefer the existing Phaser Arcade Physics system for suitable arcade movement and collision handling.
+- Use its existing collision and overlap systems.
+- Avoid introducing a second physics engine unnecessarily.
+
+Official documentation:
+
+https://docs.phaser.io/phaser/concepts/physics/arcade
+
+If the project uses custom Canvas-based physics:
+
+- First evaluate whether the existing implementation can be improved.
+- Use stable delta-time-based updates.
+- Improve collision detection and movement interpolation.
+- Consider Matter.js only if the project genuinely requires more advanced rigid-body behavior.
+
+Matter.js documentation:
+
+https://brm.io/matter-js/docs/
+
+Do not migrate to Matter.js just to implement simple racing movement.
+
+13.2 Rendering and Pixel Art
+
+Ezzaldin Mohmmed:
+If the project already uses PixiJS:
+
+- Improve the existing sprite and texture pipeline.
+- Use spritesheets where appropriate.
+- Optimize sprite rendering.
+- Use appropriate texture resolution.
+- Preserve crisp Pixel Art rendering.
+
+PixiJS documentation:
+
+https://pixijs.com/8.x/guides
+
+PixiJS performance recommendations:
+
+https://pixijs.com/8.x/guides/concepts/performance-tips
+
+If the project uses Phaser or a custom Canvas renderer, do not introduce PixiJS as a second rendering engine without a strong technical reason.
+
+13.3 Audio
+
+Recommended:
+
+- Howler.js: https://howlerjs.com/
+- Web Audio API: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API
+
+Use the appropriate combination for engine sounds, effects, and audio management.
+
+13.4 UI and Animation
+
+If the project uses GSAP or another animation library, reuse the existing system.
+
+GSAP documentation:
+
+https://gsap.com/docs/v3/
+
+Use animation tools for:
+
+- Vehicle carousel transitions.
+- Selection feedback.
+- Camera transitions.
+- HUD animations.
+- Countdown effects.
+- Results screen transitions.
+
+Do not use UI animation libraries as a replacement for the actual game physics or simulation loop.
+
+13.5 Capacitor and Android
+
+Preserve the existing Capacitor architecture.
+
+Official documentation:
+
+https://capacitorjs.com/docs/android
+
+Test all new touch interactions, sound behavior, rendering, and performance in Android WebView.
+
+Do not assume that something working in desktop Chrome automatically works correctly on Android.
+
+---
+
+PART 14 – PERFORMANCE AND MOBILE OPTIMIZATION
+
+The game must remain smooth after adding twelve cars, more detailed sprites, additional effects, and improved audio.
+
+Requirements:
+
+- Use efficient sprite rendering.
+- Reuse assets where possible.
+- Avoid unnecessary object creation during every frame.
+- Avoid excessive physics calculations.
+- Avoid unnecessary DOM updates inside the game loop.
+- Clean up temporary visual effects.
+- Properly manage audio instances.
+- Avoid memory leaks.
+- Use texture atlases or spritesheets where beneficial.
+- Load assets efficiently.
+- Avoid excessive filters and full-screen effects.
+- Profile performance before making optimization changes.
+
+Pay special attention to lower-end Android devices.
+
+Do not sacrifice essential gameplay readability for visual effects.
+
+The game should remain responsive and playable.
+
+---
+
+PART 15 – COMPREHENSIVE TESTING AND FINAL CHECKLIST
+
+After implementing everything, test the actual game.
+
+Do not mark a requirement as complete merely because code was written.
+
+Verify that each feature works.
+
+A. Race Timer
+
+- [ ] Live race timer is completely removed from gameplay UI.
+- [ ] No timer appears in Top-Down View.
+- [ ] No timer appears in Cockpit View.
+- [ ] Race duration is tracked internally.
+- [ ] Actual completion time appears in the final results card.
+- [ ] Time formatting is correct.
+
+B. Twelve-Car Racing System
+
+- [ ] The game contains twelve actual racing vehicles.
+- [ ] Four cars appear in the first starting row.
+- [ ] Four cars appear in the second starting row.
+- [ ] Four cars appear in the third starting row.
+- [ ] Cars do not overlap in the starting grid.
+- [ ] The road width remains appropriate.
+- [ ] Countdown works correctly.
+- [ ] All twelve cars start at the same official GO moment.
+- [ ] All twelve cars participate in the race.
+- [ ] AI movement works correctly.
+- [ ] Overtaking works.
+- [ ] Collision handling works.
+- [ ] All twelve finishing positions are calculated correctly.
+- [ ] The results screen displays all twelve cars.
+
+C. Shared Road
+
+- [ ] The game uses one continuous shared asphalt road.
+- [ ] The road is not divided into separate individual roads.
+- [ ] All cars compete on the same road.
+- [ ] Cars can move left and right.
+- [ ] Cars can overtake.
+- [ ] Road boundaries work correctly.
+- [ ] Central white road marking is visible.
+- [ ] Top-Down View displays the shared road correctly.
+- [ ] Cockpit View displays the same road correctly.
+- [ ] Obstacles and pickups are positioned correctly.
+
+D. Speed Boost System
+
+Ezzaldin Mohmmed:
+- [ ] First speed boost increases speed.
+- [ ] Second consecutive speed boost produces a stronger effect.
+- [ ] Additional boosts follow the configured stacking system.
+- [ ] Maximum speed is controlled.
+- [ ] Boost duration is approximately 5–7 seconds.
+- [ ] Boost duration does not end prematurely.
+- [ ] Approximately 5–6 speed boost pickups appear across the track.
+- [ ] Pickups are distributed across different track sections.
+- [ ] Pickups are not excessively close together.
+- [ ] Distribution is fair.
+- [ ] Visual effects work correctly.
+- [ ] Engine audio responds to speed boosts.
+
+E. Speed Display
+
+- [ ] Speed display is horizontally centered at the bottom.
+- [ ] Speed display works in Top-Down View.
+- [ ] Speed display works in Cockpit View.
+- [ ] Current speed updates accurately.
+- [ ] Speed display does not overlap with controls.
+- [ ] Speed is displayed in km/h.
+
+F. Cockpit View
+
+- [ ] Steering wheel graphics are improved.
+- [ ] Steering wheel details are clearly visible.
+- [ ] Touch steering works correctly.
+- [ ] Left steering works.
+- [ ] Right steering works.
+- [ ] Steering movement is smooth.
+- [ ] Steering returns naturally toward center.
+- [ ] Cockpit design is more detailed.
+- [ ] Dashboard is properly positioned.
+- [ ] Road remains clearly visible.
+- [ ] Obstacles are clearly visible.
+- [ ] Speed pickups are clearly visible.
+- [ ] Perspective scaling works correctly.
+- [ ] Visual and collision positions are synchronized.
+
+G. Twelve Unique Vehicle Designs
+
+- [ ] Twelve vehicles exist.
+- [ ] Every vehicle has a unique name.
+- [ ] Every vehicle has a distinct design.
+- [ ] Vehicles do not differ only by paint color.
+- [ ] Front and rear designs are recognizable.
+- [ ] Wheels and aerodynamic details are visible.
+- [ ] Pixel Art style is consistent.
+- [ ] Every vehicle appears correctly in selection.
+- [ ] Selected vehicles appear correctly in gameplay.
+- [ ] Vehicle identities appear correctly in results.
+
+H. Vehicle Selection UI
+
+- [ ] Vehicles appear in one horizontal row.
+- [ ] No two-column grid remains.
+- [ ] All twelve cars are accessible.
+- [ ] Horizontal finger swiping works.
+- [ ] Scrolling is smooth.
+- [ ] Cards have consistent spacing.
+- [ ] Selected card is clearly highlighted.
+- [ ] Arabic heading is displayed correctly.
+- [ ] Supporting text is displayed correctly.
+- [ ] Start Race button works.
+- [ ] Selected vehicle is used in the race.
+
+I. Driving Physics
+
+- [ ] Acceleration is smooth.
+- [ ] Deceleration is smooth.
+- [ ] Steering is responsive.
+- [ ] Lateral movement is stable.
+- [ ] Collisions behave correctly.
+- [ ] Speed boosts integrate with movement.
+- [ ] Vehicle movement is frame-rate independent.
+- [ ] No sudden movement jumps occur.
+
+J. Audio
+
+- [ ] Engine audio works.
+- [ ] Engine pitch responds to speed.
+- [ ] Acceleration changes the engine sound.
+- [ ] Deceleration changes the engine sound.
+- [ ] Speed boosts affect engine audio.
+- [ ] Collision sounds work.
+- [ ] Pickup sounds work.
+- [ ] Countdown sounds work.
+- [ ] Race completion sounds work.
+- [ ] No excessive overlapping audio occurs.
+- [ ] Volume controls work where implemented.
+- [ ] Audio works on Android devices.
+
+K. Android Compatibility and Performance
+
+- [ ] Game runs correctly in Android WebView.
+- [ ] Touch controls work.
+- [ ] Vehicle carousel swiping works.
+- [ ] Audio playback works.
+- [ ] Both camera modes work.
+- [ ] Twelve cars render correctly.
+- [ ] No critical rendering errors occur.
+- [ ] No critical JavaScript errors occur.
+- [ ] Performance remains stable.
+- [ ] No major memory leaks occur.
+
+---
+
+PART 16 – FINAL BUILD AND DELIVERY
+
+After all implementation and testing are complete:
+
+1. Review all modified files.
+2. Check for broken imports and missing assets.
+3. Verify all twelve vehicle assets.
+4. Verify all vehicle selection data.
+
+Ezzaldin Mohmmed:
+5. Verify the twelve-car race logic.
+6. Verify both camera modes.
+7. Run the available project tests.
+8. Run the production build.
+9. Preserve the existing Android and GitHub Actions build workflow.
+10. Generate the final Android APK.
+11. Verify that the APK exists and is not empty.
+12. Verify the APK signing status.
+13. Ensure the APK can be installed and launched.
+
+Do not change the existing APK generation process unnecessarily.
+
+If a build fails, inspect the actual error and fix the underlying issue.
+
+Do not claim a successful build unless it actually completed successfully.
+
+FINAL REPORT
+
+Provide a complete final report containing:
+
+1. Implemented Features
+
+List all completed changes.
+
+2. Vehicle Collection
+
+List all twelve vehicle names and summarize their distinct visual designs.
+
+3. Racing System
+
+Explain the twelve-car starting formation, shared road, AI behavior, and race ranking system.
+
+4. Speed System
+
+Explain the speed boost stacking, duration, pickup count, and balancing.
+
+5. Cockpit and Camera
+
+Summarize the improvements to the steering wheel, cockpit, road visibility, and HUD.
+
+6. Audio
+
+List the implemented engine sounds, effects, and audio improvements.
+
+7. Libraries
+
+List the libraries actually installed or reused and explain why each was needed.
+
+8. Modified Files
+
+List the important files changed and their purposes.
+
+9. Testing Results
+
+Show the checklist results honestly.
+
+10. Build Status
+
+State whether the final Android build succeeded and provide the generated APK artifact name or location if available.
+
+11. Remaining Issues
+
+Identify any features that could not be completed or any remaining bugs.
+
+12. Final Status
+
+Clearly state whether the game is ready for testing or requires further development.
+
+---
+
+FINAL DEVELOPMENT OBJECTIVE
+
+Deliver a substantially upgraded version of سباق الأبطال.
+
+The final game should feature:
+
+- Twelve competing racing cars.
+- A professional four-by-three starting grid.
+- One shared asphalt racing road.
+- Improved AI racing behavior.
+- Stronger and more rewarding speed boosts.
+- A clean and centered speed display.
+- A significantly improved cockpit experience.
+- Better obstacle visibility.
+- Twelve distinct and recognizable racing car designs.
+- A smooth horizontal vehicle selection carousel.
+- More believable driving physics.
+- Professional engine sounds and racing effects.
+- Stable performance on Android.
+
+Most importantly: implement these systems as one coherent racing game. Do not treat them as disconnected visual changes.
+
+The game must remain fully playable, balanced, visually consistent, and compatible with the existing Android project.
+
+Take the time needed to inspect, implement, test, and verify every requirement before declaring the work complete.
