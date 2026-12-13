@@ -141,7 +141,7 @@ export const ResultsScreenV2: React.FC<ResultsScreenV2Props> = ({
   };
 
   return (
-    <div dir="rtl" className="relative flex h-full w-full flex-col overflow-hidden px-3 pt-2 pb-2 sm:px-4">
+    <div dir="rtl" className="absolute inset-0 z-30 flex h-full w-full flex-col overflow-hidden px-3 pt-2 pb-2 sm:px-4">
       <div aria-hidden className="pointer-events-none absolute inset-0 hr-bg-stage" />
 
       {/* Outcome hero */}
